@@ -1,0 +1,537 @@
+{
+ "format": 1,
+ "id": "scharfschuetzen-duell",
+ "name": "Scharfschützen-Duell",
+ "version": "1.0",
+ "author": "Claude für Dominik",
+ "description": "Zwei neue Scharfschützengewehre – Kar98k Zf. 6×42 (6-fach) und Mosin-Nagant PE (4-fach) – und die kleine Karte „Ruinen-Duell“: zwei zerschossene Häuserzeilen mit vielen Fensterplätzen, dazwischen Niemandsland mit Trümmern, Kratern und Wracks.",
+ "weapons": [
+  {
+   "id": "kar98zf6",
+   "base": "kar98s",
+   "name": "Kar98k Zf. 6×42",
+   "classes": [
+    "sniper"
+   ],
+   "group": "Scharfschützengewehre",
+   "faction": "de",
+   "stats": {
+    "adsZoom": 6,
+    "adsTime": 0.46,
+    "move": 0.9,
+    "spreadHip": 8,
+    "recoilV": 6.4
+   },
+   "info": {
+    "caliber": "7,92 × 57 mm",
+    "country": "Deutschland",
+    "year": 1942,
+    "mv": 760,
+    "desc": "Kar98k mit 6-fachem Zielfernrohr für Weitschüsse. Starke Vergrößerung, dafür langsamer im Anschlag und schwerer zu tragen."
+   },
+   "model": "kar98s"
+  },
+  {
+   "id": "mosinpe",
+   "base": "mosins",
+   "name": "Mosin-Nagant PE (4-fach)",
+   "classes": [
+    "sniper"
+   ],
+   "group": "Scharfschützengewehre",
+   "faction": "su",
+   "stats": {
+    "adsZoom": 4,
+    "adsTime": 0.34,
+    "bolt": 1.1,
+    "reserve": 35
+   },
+   "info": {
+    "caliber": "7,62 × 54 mm R",
+    "country": "Sowjetunion",
+    "year": 1932,
+    "mv": 865,
+    "desc": "Frühes sowjetisches Scharfschützengewehr mit 4-fachem PE-Zielfernrohr. Etwas stärker vergrößernd als das PU und schneller repetiert."
+   },
+   "model": "mosins"
+  }
+ ],
+ "maps": [
+  {
+   "id": "ruinen_duell",
+   "name": "Ruinen-Duell",
+   "theme": "stalingrad",
+   "size": 160,
+   "seed": 1942,
+   "time": "dawn",
+   "weather": "clear",
+   "keepGenerated": false,
+   "vehicles": false,
+   "objects": [
+    {
+     "t": "tenement",
+     "x": -50,
+     "z": -50,
+     "r": 1,
+     "w": 12,
+     "d": 10,
+     "f": 4,
+     "s": "plasterGrey",
+     "ruin": 0.45
+    },
+    {
+     "t": "tenement",
+     "x": 50,
+     "z": 50,
+     "r": 3,
+     "w": 12,
+     "d": 10,
+     "f": 4,
+     "s": "plasterGrey",
+     "ruin": 0.45
+    },
+    {
+     "t": "house",
+     "x": -50,
+     "z": -30,
+     "r": 1,
+     "w": 10,
+     "d": 8,
+     "f": 3,
+     "roof": "none",
+     "s": "brick",
+     "ruin": 0.5
+    },
+    {
+     "t": "house",
+     "x": 50,
+     "z": 30,
+     "r": 3,
+     "w": 10,
+     "d": 8,
+     "f": 3,
+     "roof": "none",
+     "s": "brick",
+     "ruin": 0.5
+    },
+    {
+     "t": "house",
+     "x": -50,
+     "z": -10,
+     "r": 1,
+     "w": 10,
+     "d": 8,
+     "f": 2,
+     "roof": "flat",
+     "s": "plasterGrey",
+     "ruin": 0.35
+    },
+    {
+     "t": "house",
+     "x": 50,
+     "z": 10,
+     "r": 3,
+     "w": 10,
+     "d": 8,
+     "f": 2,
+     "roof": "flat",
+     "s": "plasterGrey",
+     "ruin": 0.35
+    },
+    {
+     "t": "tenement",
+     "x": -50,
+     "z": 10,
+     "r": 1,
+     "w": 12,
+     "d": 10,
+     "f": 3,
+     "s": "brick",
+     "ruin": 0.5
+    },
+    {
+     "t": "tenement",
+     "x": 50,
+     "z": -10,
+     "r": 3,
+     "w": 12,
+     "d": 10,
+     "f": 3,
+     "s": "brick",
+     "ruin": 0.5
+    },
+    {
+     "t": "house",
+     "x": -50,
+     "z": 30,
+     "r": 1,
+     "w": 10,
+     "d": 8,
+     "f": 3,
+     "roof": "none",
+     "s": "brick",
+     "ruin": 0.4
+    },
+    {
+     "t": "house",
+     "x": 50,
+     "z": -30,
+     "r": 3,
+     "w": 10,
+     "d": 8,
+     "f": 3,
+     "roof": "none",
+     "s": "brick",
+     "ruin": 0.4
+    },
+    {
+     "t": "house",
+     "x": -50,
+     "z": 50,
+     "r": 1,
+     "w": 10,
+     "d": 8,
+     "f": 2,
+     "roof": "none",
+     "s": "plasterGrey",
+     "ruin": 0.6
+    },
+    {
+     "t": "house",
+     "x": 50,
+     "z": -50,
+     "r": 3,
+     "w": 10,
+     "d": 8,
+     "f": 2,
+     "roof": "none",
+     "s": "plasterGrey",
+     "ruin": 0.6
+    },
+    {
+     "t": "tank",
+     "x": -20,
+     "z": -25
+    },
+    {
+     "t": "tank",
+     "x": 20,
+     "z": 25
+    },
+    {
+     "t": "truck",
+     "x": -10,
+     "z": -8
+    },
+    {
+     "t": "truck",
+     "x": 10,
+     "z": 8
+    },
+    {
+     "t": "rubblehill",
+     "x": -12,
+     "z": 32
+    },
+    {
+     "t": "rubblehill",
+     "x": 12,
+     "z": -32
+    },
+    {
+     "t": "crater",
+     "x": -25,
+     "z": 10
+    },
+    {
+     "t": "crater",
+     "x": 25,
+     "z": -10
+    },
+    {
+     "t": "crater",
+     "x": -8,
+     "z": -45
+    },
+    {
+     "t": "crater",
+     "x": 8,
+     "z": 45
+    },
+    {
+     "t": "crater",
+     "x": -30,
+     "z": -58
+    },
+    {
+     "t": "crater",
+     "x": 30,
+     "z": 58
+    },
+    {
+     "t": "hedgehog",
+     "x": -28,
+     "z": -15
+    },
+    {
+     "t": "hedgehog",
+     "x": 28,
+     "z": 15
+    },
+    {
+     "t": "hedgehog",
+     "x": -15,
+     "z": 52
+    },
+    {
+     "t": "hedgehog",
+     "x": 15,
+     "z": -52
+    },
+    {
+     "t": "hedgehog",
+     "x": -32,
+     "z": 40
+    },
+    {
+     "t": "hedgehog",
+     "x": 32,
+     "z": -40
+    },
+    {
+     "t": "rubble",
+     "x": -36,
+     "z": -2,
+     "s": 1.2,
+     "seed": 5
+    },
+    {
+     "t": "rubble",
+     "x": 36,
+     "z": 2,
+     "s": 1.2,
+     "seed": 5
+    },
+    {
+     "t": "rubble",
+     "x": -22,
+     "z": 55,
+     "s": 1.2,
+     "seed": 8
+    },
+    {
+     "t": "rubble",
+     "x": 22,
+     "z": -55,
+     "s": 1.2,
+     "seed": 8
+    },
+    {
+     "t": "rubble",
+     "x": -38,
+     "z": 22,
+     "s": 1.2,
+     "seed": 11
+    },
+    {
+     "t": "rubble",
+     "x": 38,
+     "z": -22,
+     "s": 1.2,
+     "seed": 11
+    },
+    {
+     "t": "dragonteeth",
+     "x": -4,
+     "z": -24,
+     "n": 4
+    },
+    {
+     "t": "dragonteeth",
+     "x": 4,
+     "z": 24,
+     "n": 4
+    },
+    {
+     "t": "barricade",
+     "x": -34,
+     "z": -40,
+     "r": 1,
+     "len": 6,
+     "seed": 3
+    },
+    {
+     "t": "barricade",
+     "x": 34,
+     "z": 40,
+     "r": 3,
+     "len": 6,
+     "seed": 3
+    },
+    {
+     "t": "sandbags",
+     "x": -38,
+     "z": 6,
+     "r": 1,
+     "len": 4,
+     "h": 1
+    },
+    {
+     "t": "sandbags",
+     "x": 38,
+     "z": -6,
+     "r": 3,
+     "len": 4,
+     "h": 1
+    },
+    {
+     "t": "deadtree",
+     "x": -15,
+     "z": 16,
+     "s": 1
+    },
+    {
+     "t": "deadtree",
+     "x": 15,
+     "z": -16,
+     "s": 1
+    },
+    {
+     "t": "adcolumn",
+     "x": -40,
+     "z": -20
+    },
+    {
+     "t": "adcolumn",
+     "x": 40,
+     "z": 20
+    },
+    {
+     "t": "lamp",
+     "x": -40,
+     "z": 40
+    },
+    {
+     "t": "lamp",
+     "x": 40,
+     "z": -40
+    },
+    {
+     "t": "spawnA",
+     "x": -66,
+     "z": -4
+    },
+    {
+     "t": "spawnB",
+     "x": 66,
+     "z": 4
+    },
+    {
+     "t": "spawnA",
+     "x": -66,
+     "z": 0
+    },
+    {
+     "t": "spawnB",
+     "x": 66,
+     "z": 0
+    },
+    {
+     "t": "spawnA",
+     "x": -66,
+     "z": 4
+    },
+    {
+     "t": "spawnB",
+     "x": 66,
+     "z": -4
+    },
+    {
+     "t": "spawnA",
+     "x": -69,
+     "z": -2
+    },
+    {
+     "t": "spawnB",
+     "x": 69,
+     "z": 2
+    },
+    {
+     "t": "spawnA",
+     "x": -69,
+     "z": 2
+    },
+    {
+     "t": "spawnB",
+     "x": 69,
+     "z": -2
+    },
+    {
+     "t": "flagA",
+     "x": -62,
+     "z": 20
+    },
+    {
+     "t": "flagB",
+     "x": 62,
+     "z": -20
+    },
+    {
+     "t": "bombA",
+     "x": -62,
+     "z": -20
+    },
+    {
+     "t": "bombB",
+     "x": 62,
+     "z": 20
+    },
+    {
+     "t": "spawnDM",
+     "x": -62,
+     "z": -64
+    },
+    {
+     "t": "spawnDM",
+     "x": 62,
+     "z": 64
+    },
+    {
+     "t": "spawnDM",
+     "x": -30,
+     "z": 28
+    },
+    {
+     "t": "spawnDM",
+     "x": 30,
+     "z": -28
+    },
+    {
+     "t": "spawnDM",
+     "x": -22,
+     "z": -5
+    },
+    {
+     "t": "spawnDM",
+     "x": 22,
+     "z": 5
+    },
+    {
+     "t": "spawnDM",
+     "x": -62,
+     "z": 40
+    },
+    {
+     "t": "spawnDM",
+     "x": 62,
+     "z": -40
+    },
+    {
+     "t": "hq",
+     "x": 0,
+     "z": 0
+    }
+   ]
+  }
+ ]
+}
