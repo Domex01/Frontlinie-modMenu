@@ -2,6 +2,22 @@
   "format": 1,
   "mods": [
     {
+      "id": "bahnhof",
+      "name": "Bahnhof-Paket",
+      "version": "1.0",
+      "author": "Claude für Dominik",
+      "description": "9 neue Bahn-Objekte für eigene Karten – Gleis (20 m), Prellbock, Formsignal, Stellwerk, Kesselwagen, Personenwagen, Wasserkran, Gepäckkarren, Schwellenstapel – und die Karte „Rangierbahnhof Ost“: vier Gleise mit abgestellten Zügen zwischen den Basen.",
+      "file": "mods/bahnhof/bahnhof-1.0.zip",
+      "size": 19525,
+      "sha256": "31d93e1701d6f7d315495ee3e89fb1efa5e790b3edeeb2bcb18ea1dac463255e",
+      "weapons": 0,
+      "maps": 1,
+      "props": 9,
+      "suggestion": null,
+      "created": "2026-12-09T21:20:48.503Z",
+      "updated": "2026-12-09T21:20:48.510Z"
+    },
+    {
       "id": "feldlager",
       "name": "Asset-Paket „Feldlager“",
       "version": "1.0",
@@ -98,5 +114,5 @@
       "updated": "2026-12-09T12:19:51.740Z"
     }
   ],
-  "updated": "2026-12-09T12:19:52.038Z"
+  "updated": "2026-12-09T21:20:48.510Z"
 }

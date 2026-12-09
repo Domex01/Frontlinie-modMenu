@@ -1,0 +1,1004 @@
+{
+ "format": 1,
+ "id": "bahnhof",
+ "name": "Bahnhof-Paket",
+ "version": "1.0",
+ "author": "Claude für Dominik",
+ "description": "9 neue Bahn-Objekte für eigene Karten – Gleis (20 m), Prellbock, Formsignal, Stellwerk, Kesselwagen, Personenwagen, Wasserkran, Gepäckkarren, Schwellenstapel – und die Karte „Rangierbahnhof Ost“: vier Gleise mit abgestellten Zügen zwischen den Basen.",
+ "props": [
+  {
+   "id": "gleis",
+   "name": "Gleis (20 m)",
+   "obj": "models/gleis.obj",
+   "size": 20,
+   "collide": false
+  },
+  {
+   "id": "prellbock",
+   "name": "Prellbock",
+   "obj": "models/prellbock.obj",
+   "size": 2.6,
+   "collide": true,
+   "material": "metal"
+  },
+  {
+   "id": "formsignal",
+   "name": "Formsignal",
+   "obj": "models/formsignal.obj",
+   "size": 7,
+   "collide": false
+  },
+  {
+   "id": "stellwerk",
+   "name": "Stellwerk",
+   "obj": "models/stellwerk.obj",
+   "size": 9.2,
+   "collide": true,
+   "material": "stone"
+  },
+  {
+   "id": "kesselwagen",
+   "name": "Kesselwagen",
+   "obj": "models/kesselwagen.obj",
+   "size": 11,
+   "collide": true,
+   "material": "metal"
+  },
+  {
+   "id": "personenwagen",
+   "name": "Personenwagen",
+   "obj": "models/personenwagen.obj",
+   "size": 15,
+   "collide": true,
+   "material": "metal"
+  },
+  {
+   "id": "wasserkran",
+   "name": "Wasserkran",
+   "obj": "models/wasserkran.obj",
+   "size": 4.2,
+   "collide": false
+  },
+  {
+   "id": "gepaeckkarren",
+   "name": "Gepäckkarren",
+   "obj": "models/gepaeckkarren.obj",
+   "size": 3.3,
+   "collide": true,
+   "material": "wood"
+  },
+  {
+   "id": "schwellenstapel",
+   "name": "Schwellenstapel",
+   "obj": "models/schwellenstapel.obj",
+   "size": 2.5,
+   "collide": true,
+   "material": "wood"
+  }
+ ],
+ "maps": [
+  {
+   "id": "rangierbahnhof_ost",
+   "name": "Rangierbahnhof Ost",
+   "theme": "railyard",
+   "seed": 1944,
+   "time": "dusk",
+   "weather": "snow",
+   "keepGenerated": false,
+   "vehicles": true,
+   "objects": [
+    {
+     "t": "prop",
+     "model": "gleis",
+     "x": -15,
+     "z": -80,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "gleis",
+     "x": -15,
+     "z": -60,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "gleis",
+     "x": -15,
+     "z": -40,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "gleis",
+     "x": -15,
+     "z": -20,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "gleis",
+     "x": -15,
+     "z": 0,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "gleis",
+     "x": -15,
+     "z": 20,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "gleis",
+     "x": -15,
+     "z": 40,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "gleis",
+     "x": -15,
+     "z": 60,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "gleis",
+     "x": -15,
+     "z": 80,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "prellbock",
+     "x": -15,
+     "z": -89,
+     "ry": 180
+    },
+    {
+     "t": "prop",
+     "model": "prellbock",
+     "x": -15,
+     "z": 89,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "gleis",
+     "x": -5,
+     "z": -80,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "gleis",
+     "x": -5,
+     "z": -60,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "gleis",
+     "x": -5,
+     "z": -40,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "gleis",
+     "x": -5,
+     "z": -20,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "gleis",
+     "x": -5,
+     "z": 0,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "gleis",
+     "x": -5,
+     "z": 20,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "gleis",
+     "x": -5,
+     "z": 40,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "gleis",
+     "x": -5,
+     "z": 60,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "gleis",
+     "x": -5,
+     "z": 80,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "prellbock",
+     "x": -5,
+     "z": -89,
+     "ry": 180
+    },
+    {
+     "t": "prop",
+     "model": "prellbock",
+     "x": -5,
+     "z": 89,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "gleis",
+     "x": 5,
+     "z": -80,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "gleis",
+     "x": 5,
+     "z": -60,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "gleis",
+     "x": 5,
+     "z": -40,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "gleis",
+     "x": 5,
+     "z": -20,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "gleis",
+     "x": 5,
+     "z": 0,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "gleis",
+     "x": 5,
+     "z": 20,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "gleis",
+     "x": 5,
+     "z": 40,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "gleis",
+     "x": 5,
+     "z": 60,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "gleis",
+     "x": 5,
+     "z": 80,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "prellbock",
+     "x": 5,
+     "z": -89,
+     "ry": 180
+    },
+    {
+     "t": "prop",
+     "model": "prellbock",
+     "x": 5,
+     "z": 89,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "gleis",
+     "x": 15,
+     "z": -80,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "gleis",
+     "x": 15,
+     "z": -60,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "gleis",
+     "x": 15,
+     "z": -40,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "gleis",
+     "x": 15,
+     "z": -20,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "gleis",
+     "x": 15,
+     "z": 0,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "gleis",
+     "x": 15,
+     "z": 20,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "gleis",
+     "x": 15,
+     "z": 40,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "gleis",
+     "x": 15,
+     "z": 60,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "gleis",
+     "x": 15,
+     "z": 80,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "prellbock",
+     "x": 15,
+     "z": -89,
+     "ry": 180
+    },
+    {
+     "t": "prop",
+     "model": "prellbock",
+     "x": 15,
+     "z": 89,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "personenwagen",
+     "x": -15,
+     "z": -55,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "personenwagen",
+     "x": 15,
+     "z": 55,
+     "ry": 180
+    },
+    {
+     "t": "prop",
+     "model": "personenwagen",
+     "x": -15,
+     "z": -38.5,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "personenwagen",
+     "x": 15,
+     "z": 38.5,
+     "ry": 180
+    },
+    {
+     "t": "prop",
+     "model": "kesselwagen",
+     "x": -15,
+     "z": 30,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "kesselwagen",
+     "x": 15,
+     "z": -30,
+     "ry": 180
+    },
+    {
+     "t": "prop",
+     "model": "kesselwagen",
+     "x": -5,
+     "z": -10,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "kesselwagen",
+     "x": 5,
+     "z": 10,
+     "ry": 180
+    },
+    {
+     "t": "prop",
+     "model": "kesselwagen",
+     "x": -5,
+     "z": 60,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "kesselwagen",
+     "x": 5,
+     "z": -60,
+     "ry": 180
+    },
+    {
+     "t": "prop",
+     "model": "formsignal",
+     "x": -10,
+     "z": -75,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "formsignal",
+     "x": 10,
+     "z": 75,
+     "ry": 180
+    },
+    {
+     "t": "prop",
+     "model": "formsignal",
+     "x": -20,
+     "z": 0,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "formsignal",
+     "x": 20,
+     "z": 0,
+     "ry": 180
+    },
+    {
+     "t": "prop",
+     "model": "wasserkran",
+     "x": -10,
+     "z": 75,
+     "ry": 90
+    },
+    {
+     "t": "prop",
+     "model": "wasserkran",
+     "x": 10,
+     "z": -75,
+     "ry": 270
+    },
+    {
+     "t": "prop",
+     "model": "stellwerk",
+     "x": -30,
+     "z": 40,
+     "ry": 90
+    },
+    {
+     "t": "prop",
+     "model": "stellwerk",
+     "x": 30,
+     "z": -40,
+     "ry": 270
+    },
+    {
+     "t": "prop",
+     "model": "gepaeckkarren",
+     "x": -52,
+     "z": 22,
+     "ry": 30
+    },
+    {
+     "t": "prop",
+     "model": "gepaeckkarren",
+     "x": 52,
+     "z": -22,
+     "ry": 210
+    },
+    {
+     "t": "prop",
+     "model": "schwellenstapel",
+     "x": -28,
+     "z": -15,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "schwellenstapel",
+     "x": 28,
+     "z": 15,
+     "ry": 180
+    },
+    {
+     "t": "prop",
+     "model": "schwellenstapel",
+     "x": -28,
+     "z": 60,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "schwellenstapel",
+     "x": 28,
+     "z": -60,
+     "ry": 180
+    },
+    {
+     "t": "prop",
+     "model": "schwellenstapel",
+     "x": -10,
+     "z": 40,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "schwellenstapel",
+     "x": 10,
+     "z": -40,
+     "ry": 180
+    },
+    {
+     "t": "prop",
+     "model": "schwellenstapel",
+     "x": -36,
+     "z": -5,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "schwellenstapel",
+     "x": 36,
+     "z": 5,
+     "ry": 180
+    },
+    {
+     "t": "house",
+     "x": -55,
+     "z": -45,
+     "r": 0,
+     "w": 20,
+     "d": 12,
+     "f": 2,
+     "roof": "flat",
+     "s": "brick",
+     "ruin": 0
+    },
+    {
+     "t": "house",
+     "x": 55,
+     "z": 45,
+     "r": 2,
+     "w": 20,
+     "d": 12,
+     "f": 2,
+     "roof": "flat",
+     "s": "brick",
+     "ruin": 0
+    },
+    {
+     "t": "house",
+     "x": -60,
+     "z": 30,
+     "r": 0,
+     "w": 12,
+     "d": 8,
+     "f": 2,
+     "roof": "gable",
+     "s": "brick",
+     "ruin": 0
+    },
+    {
+     "t": "house",
+     "x": 60,
+     "z": -30,
+     "r": 2,
+     "w": 12,
+     "d": 8,
+     "f": 2,
+     "roof": "gable",
+     "s": "brick",
+     "ruin": 0
+    },
+    {
+     "t": "watertower",
+     "x": -35,
+     "z": -70
+    },
+    {
+     "t": "watertower",
+     "x": 35,
+     "z": 70
+    },
+    {
+     "t": "coal",
+     "x": -42,
+     "z": 72,
+     "s": 2
+    },
+    {
+     "t": "coal",
+     "x": 42,
+     "z": -72,
+     "s": 2
+    },
+    {
+     "t": "cratestack",
+     "x": -42,
+     "z": -25,
+     "n": 3
+    },
+    {
+     "t": "cratestack",
+     "x": 42,
+     "z": 25,
+     "n": 3
+    },
+    {
+     "t": "lamp",
+     "x": -25,
+     "z": -30
+    },
+    {
+     "t": "lamp",
+     "x": 25,
+     "z": 30
+    },
+    {
+     "t": "lamp",
+     "x": -25,
+     "z": 80
+    },
+    {
+     "t": "lamp",
+     "x": 25,
+     "z": -80
+    },
+    {
+     "t": "lamp",
+     "x": -45,
+     "z": 10
+    },
+    {
+     "t": "lamp",
+     "x": 45,
+     "z": -10
+    },
+    {
+     "t": "sandbags",
+     "x": -72,
+     "z": -14,
+     "r": 1,
+     "len": 4,
+     "h": 1
+    },
+    {
+     "t": "sandbags",
+     "x": 72,
+     "z": 14,
+     "r": 3,
+     "len": 4,
+     "h": 1
+    },
+    {
+     "t": "sandbags",
+     "x": -72,
+     "z": 14,
+     "r": 1,
+     "len": 4,
+     "h": 1
+    },
+    {
+     "t": "sandbags",
+     "x": 72,
+     "z": -14,
+     "r": 3,
+     "len": 4,
+     "h": 1
+    },
+    {
+     "t": "pineSnow",
+     "x": -92,
+     "z": -60
+    },
+    {
+     "t": "pineSnow",
+     "x": 92,
+     "z": 60
+    },
+    {
+     "t": "pineSnow",
+     "x": -92,
+     "z": 50
+    },
+    {
+     "t": "pineSnow",
+     "x": 92,
+     "z": -50
+    },
+    {
+     "t": "pineSnow",
+     "x": -70,
+     "z": 88
+    },
+    {
+     "t": "pineSnow",
+     "x": 70,
+     "z": -88
+    },
+    {
+     "t": "pineSnow",
+     "x": -85,
+     "z": -85
+    },
+    {
+     "t": "pineSnow",
+     "x": 85,
+     "z": 85
+    },
+    {
+     "t": "vehicle",
+     "k": "truck",
+     "team": 0,
+     "x": -75,
+     "z": 40
+    },
+    {
+     "t": "vehicle",
+     "k": "truck",
+     "team": 1,
+     "x": 75,
+     "z": -40
+    },
+    {
+     "t": "vehicle",
+     "k": "light",
+     "team": 0,
+     "x": -75,
+     "z": -30
+    },
+    {
+     "t": "vehicle",
+     "k": "light",
+     "team": 1,
+     "x": 75,
+     "z": 30
+    },
+    {
+     "t": "spawnA",
+     "x": -88,
+     "z": -8
+    },
+    {
+     "t": "spawnB",
+     "x": 88,
+     "z": 8
+    },
+    {
+     "t": "spawnA",
+     "x": -88,
+     "z": 0
+    },
+    {
+     "t": "spawnB",
+     "x": 88,
+     "z": 0
+    },
+    {
+     "t": "spawnA",
+     "x": -88,
+     "z": 8
+    },
+    {
+     "t": "spawnB",
+     "x": 88,
+     "z": -8
+    },
+    {
+     "t": "spawnA",
+     "x": -84,
+     "z": -4
+    },
+    {
+     "t": "spawnB",
+     "x": 84,
+     "z": 4
+    },
+    {
+     "t": "spawnA",
+     "x": -84,
+     "z": 4
+    },
+    {
+     "t": "spawnB",
+     "x": 84,
+     "z": -4
+    },
+    {
+     "t": "flagA",
+     "x": -78,
+     "z": 0
+    },
+    {
+     "t": "flagB",
+     "x": 78,
+     "z": 0
+    },
+    {
+     "t": "bombA",
+     "x": -40,
+     "z": -30
+    },
+    {
+     "t": "bombB",
+     "x": 40,
+     "z": 30
+    },
+    {
+     "t": "spawnDM",
+     "x": -60,
+     "z": 0
+    },
+    {
+     "t": "spawnDM",
+     "x": 60,
+     "z": 0
+    },
+    {
+     "t": "spawnDM",
+     "x": -30,
+     "z": -85
+    },
+    {
+     "t": "spawnDM",
+     "x": 30,
+     "z": 85
+    },
+    {
+     "t": "spawnDM",
+     "x": 0,
+     "z": -40
+    },
+    {
+     "t": "spawnDM",
+     "x": 0,
+     "z": 40
+    },
+    {
+     "t": "spawnDM",
+     "x": -45,
+     "z": 15
+    },
+    {
+     "t": "spawnDM",
+     "x": 45,
+     "z": -15
+    },
+    {
+     "t": "hq",
+     "x": 0,
+     "z": 0
+    },
+    {
+     "t": "cratestack",
+     "x": -58,
+     "z": 8,
+     "n": 3
+    },
+    {
+     "t": "cratestack",
+     "x": 58,
+     "z": -8,
+     "n": 3
+    },
+    {
+     "t": "prop",
+     "model": "schwellenstapel",
+     "x": -50,
+     "z": -62,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "schwellenstapel",
+     "x": 50,
+     "z": 62,
+     "ry": 180
+    },
+    {
+     "t": "house",
+     "x": -60,
+     "z": 62,
+     "r": 0,
+     "w": 8,
+     "d": 8,
+     "f": 1,
+     "roof": "none",
+     "s": "brick",
+     "ruin": 0.5
+    },
+    {
+     "t": "house",
+     "x": 60,
+     "z": -62,
+     "r": 2,
+     "w": 8,
+     "d": 8,
+     "f": 1,
+     "roof": "none",
+     "s": "brick",
+     "ruin": 0.5
+    },
+    {
+     "t": "sandbags",
+     "x": -36,
+     "z": 20,
+     "r": 0,
+     "len": 4,
+     "h": 1
+    },
+    {
+     "t": "sandbags",
+     "x": 36,
+     "z": -20,
+     "r": 2,
+     "len": 4,
+     "h": 1
+    },
+    {
+     "t": "prop",
+     "model": "schwellenstapel",
+     "x": -62,
+     "z": -22,
+     "ry": 90
+    },
+    {
+     "t": "prop",
+     "model": "schwellenstapel",
+     "x": 62,
+     "z": 22,
+     "ry": 270
+    }
+   ]
+  }
+ ]
+}
