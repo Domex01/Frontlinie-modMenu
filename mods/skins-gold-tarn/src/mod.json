@@ -1,111 +1,145 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "skins-gold-tarn",
-  "name": "Skin-Pack „Gold & Tarn“",
-  "version": "1.0",
+  "name": "Skin-Pack „Tarnanstriche 1944“",
+  "version": "1.1",
   "author": "Claude für Dominik",
-  "description": "Dunklere Feld-Uniformen für alle Fraktionen, neue Fahrzeug-Tarnfarben und fünf Waffen-Skins (Gold, Chrom, Schnee, Wüste, Tarngrün).",
+  "description": "Uniformen in den Farben von 1943–45 (M43-Feldjacke, Battledress, Gymnastjorka, späte Feldbluse), Fahrzeuglacke nach Vorschrift (Olive Drab, Dunkelgelb, Panzergrau, 4BO, Winterkalk) und sechs Waffen-Anstriche: Wintertarn, Dunkelgelb, parkerisiert, vernickelt und eine vergoldete Ehrenwaffe.",
   "skins": {
     "factions": {
       "us": {
-        "uniform": "#4a5130",
-        "pants": "#3d4228",
-        "helmet": "#404a2c",
-        "gear": "#6a5c38"
+        "uniform": "#57553a",
+        "pants": "#5c5038",
+        "helmet": "#4a5122",
+        "gear": "#7f7250"
       },
       "uk": {
-        "uniform": "#6a5e3a",
-        "pants": "#5a4f30",
-        "helmet": "#4e4c30"
+        "uniform": "#6c5f3f",
+        "pants": "#675a3b",
+        "helmet": "#55543b",
+        "gear": "#8b8160"
       },
       "su": {
-        "uniform": "#5e6a3c",
-        "pants": "#4e5832",
-        "helmet": "#3e4a2a"
+        "uniform": "#7c7652",
+        "pants": "#5d5a3f",
+        "helmet": "#3f4a2c",
+        "gear": "#6b5536"
       },
       "de": {
-        "uniform": "#46503e",
-        "pants": "#3c4436",
-        "helmet": "#363c32",
-        "gear": "#24221c"
+        "uniform": "#57594b",
+        "pants": "#505145",
+        "helmet": "#4b4f46",
+        "gear": "#2a2520"
       },
       "jp": {
-        "uniform": "#7a6c40",
-        "pants": "#6c5e36"
+        "uniform": "#7c6d46",
+        "pants": "#6f6241",
+        "helmet": "#5d5b3d",
+        "gear": "#6a5333"
       }
     },
     "vehiclePaint": {
-      "olive": "#4e5a34",
-      "sand": "#b89a5e",
-      "grey": "#5c6268",
-      "green": "#5a6e40"
+      "olive": "#4b5320",
+      "sand": "#b9a067",
+      "grey": "#3d4144",
+      "green": "#4b5b34",
+      "white": "#d6d7cf"
     }
   },
   "weapons": [
     {
-      "id": "kar98_gold",
+      "id": "kar98_winter",
       "base": "kar98",
-      "name": "Kar98k „Gold“",
+      "name": "Kar98k Wintertarn",
+      "model": {
+        "base": "kar98",
+        "recolor": {
+          "walnut": "#d9d7cd",
+          "blued": "#bfc0b8"
+        }
+      },
+      "info": {
+        "desc": "Mit Kalkfarbe weiß gestrichen – so tarnten Soldaten ihre Gewehre im Winter an der Ostfront."
+      }
+    },
+    {
+      "id": "mp40_winter",
+      "base": "mp40",
+      "name": "MP 40 Wintertarn",
+      "model": {
+        "base": "mp40",
+        "recolor": {
+          "blued": "#cfd0c8",
+          "black": "#bcbdb5",
+          "bakelite": "#c6c7bf"
+        }
+      },
+      "info": {
+        "desc": "Weißer Kalkanstrich über der Brünierung, an Kanten abgerieben."
+      }
+    },
+    {
+      "id": "stg44_dunkelgelb",
+      "base": "stg44",
+      "name": "StG 44 Dunkelgelb",
+      "model": {
+        "base": "stg44",
+        "recolor": {
+          "blued": "#a8915c",
+          "parker": "#9e8856",
+          "black": "#7c6c46"
+        }
+      },
+      "info": {
+        "desc": "Truppenanstrich in Dunkelgelb (RAL 7028), wie ab 1943 auf Fahrzeugen."
+      }
+    },
+    {
+      "id": "thompson_m1a1",
+      "base": "thompson",
+      "name": "Thompson M1A1 parkerisiert",
+      "model": {
+        "base": "thompson",
+        "recolor": {
+          "blued": "#50564f",
+          "parker": "#5a5f56",
+          "walnut": "#6e4c2c"
+        }
+      },
+      "info": {
+        "desc": "Kriegsfertigung: graugrün phosphatiert statt brüniert, Schaft aus Nussbaum."
+      }
+    },
+    {
+      "id": "colt_nickel",
+      "base": "colt",
+      "name": "M1911A1 vernickelt",
+      "model": {
+        "base": "pistol",
+        "recolor": {
+          "blued": "#c4c6c4",
+          "parker": "#c4c6c4",
+          "walnut": "#e2d8c4"
+        }
+      },
+      "info": {
+        "desc": "Vernickelte Offizierspistole mit Elfenbein-Griffschalen."
+      }
+    },
+    {
+      "id": "kar98_ehren",
+      "base": "kar98",
+      "name": "Kar98k Ehrenwaffe",
       "model": {
         "base": "kar98",
         "recolor": {
           "walnut": "#7a4a1e",
-          "blued": "#d4af37",
-          "steel": "#f0d060"
+          "blued": "#c9a646",
+          "steel": "#e2c35a"
         }
-      }
-    },
-    {
-      "id": "colt_chrom",
-      "base": "colt",
-      "name": "Colt M1911 „Chrom“",
-      "model": {
-        "base": "pistol",
-        "recolor": {
-          "blued": "#c8ccd0",
-          "parker": "#c8ccd0",
-          "walnut": "#e8e0d0"
-        }
-      }
-    },
-    {
-      "id": "mp40_schnee",
-      "base": "mp40",
-      "name": "MP 40 „Schnee“",
-      "model": {
-        "base": "mp40",
-        "recolor": {
-          "blued": "#e8eaec",
-          "black": "#d0d4d8",
-          "bakelite": "#c8ccd0"
-        }
-      }
-    },
-    {
-      "id": "thompson_wueste",
-      "base": "thompson",
-      "name": "Thompson „Wüste“",
-      "model": {
-        "base": "thompson",
-        "recolor": {
-          "blued": "#b89a64",
-          "walnut": "#8a6a3a",
-          "parker": "#a88a58"
-        }
-      }
-    },
-    {
-      "id": "stg44_tarn",
-      "base": "stg44",
-      "name": "StG 44 „Tarngrün“",
-      "model": {
-        "base": "stg44",
-        "recolor": {
-          "blued": "#4a5a34",
-          "parker": "#5a6a3c",
-          "black": "#3a4428",
-          "walnut": "#4a3a24"
-        }
+      },
+      "info": {
+        "desc": "Vergoldete Ausführung mit dunklem Nussbaum – ein Geschenk- und Ehrengewehr."
       }
     }
   ]

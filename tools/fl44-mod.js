@@ -16,7 +16,8 @@ const VEH_TYPES = {}, VEH_MODELS = {}; for (const v of RF.fahrzeuge) { VEH_TYPES
 const FACTIONS = Object.fromEntries(Object.keys(RFR.fraktionen).map(k => [k, {}])), VEH_PAINT = Object.fromEntries(RFR.fahrzeugLackierungen.map(k => [k, {}]));
 const GunMats = Object.fromEntries(RM.waffenMaterialien.map(k => [k, () => 0]));
 // ---- aus 25_mods.js ----
-const MOD_FORMAT = 1;
+const MOD_FORMAT = 2; // 2: Baukasten-Modelle (kit), Fahrzeug-Spawns; Format-1-Pakete laufen weiter
+const MOD_FORMATS = [1, 2];
 
 const MOD_ID_RE = /^[a-z0-9][a-z0-9_-]{1,31}$/;
 
@@ -28,7 +29,8 @@ const MOD_WSTATS = {
   rpm: [10, 3000, 'Schuss pro Minute'], mag: [1, 999, 'Magazin'], reserve: [0, 5000, 'Reservemunition'], reload: [0.1, 15, 'Nachladezeit (s)'],
   bolt: [0.1, 5, 'Repetierzeit (s, nur mode bolt)'], pump: [0.1, 5, 'Pumpzeit (s, nur mode pump)'],
   spreadHip: [0, 30, 'Streuung aus der Hüfte (Grad)'], spreadAds: [0, 30, 'Streuung beim Zielen (Grad)'], recoilV: [0, 30, 'Rückstoß hoch (Grad)'], recoilH: [0, 30, 'Rückstoß seitlich (Grad)'],
-  adsZoom: [1, 16, 'Zoom beim Zielen'], adsTime: [0, 3, 'Zeit bis Zielen (s)'], move: [0.2, 1.5, 'Laufgeschwindigkeit (1 = normal)'], pellets: [1, 40, 'Schrotkugeln je Schuss'], pelletSpread: [0, 30, 'Schrotstreuung (Grad)']
+  adsZoom: [1, 16, 'Zoom beim Zielen'], adsTime: [0, 3, 'Zeit bis Zielen (s)'], move: [0.2, 1.5, 'Laufgeschwindigkeit (1 = normal)'], pellets: [1, 40, 'Schrotkugeln je Schuss'], pelletSpread: [0, 30, 'Schrotstreuung (Grad)'],
+  vdmg: [0, 3000, 'Schaden gegen Fahrzeuge (Panzerabwehr; sonst 2 × Explosionsschaden)']
 };
 
 const MOD_WMODES = ['semi', 'auto', 'bolt', 'pump'];
@@ -44,6 +46,92 @@ const MOD_VARMOR = ['light', 'medium', 'heavy'];
 const MOD_VMATS = ['paint', 'dark', 'tire', 'steel', 'seat', 'canvas', 'planks', 'lamp', 'glass'];
 
 const modGround = () => Object.keys(VEH_TYPES).filter(k => { const D = VEH_TYPES[k]; return D && !D.air && !D.boat && !/boot/.test(k) && VEH_MODELS[k] && !(D.mod); });
+
+const MOD_GK_OPS = {
+  box: ['m', 'c', 'c', 'c', 'd', 'd', 'd', '?a', '?name', '?a', '?a'],              // f, y, x, Laenge, Hoehe, Breite, Neigung, Teil, Gier, Rollen
+  cyl: ['m', 'c', 'c', 'c', 'c', 'r', 'r', '?seg', '?name', '?b'],                  // f0, f1, y, x, r0, r1, Segmente, Teil, offen
+  cylX: ['m', 'c', 'c', 'c', 'c', 'r', '?seg', '?name', '?r'],                      // f, y, x0, x1, r
+  cylY: ['m', 'c', 'c', 'c', 'c', 'r', '?seg', '?name', '?r'],                      // f, y0, y1, x, r
+  prof: ['m', 'pts', 'd', '?c', '?name', '?d', '?b'],                               // Seitenprofil [[f,y],...], Dicke, x, Teil, Fase, rund
+  rod: ['m', 'p3', 'p3', 'r', '?seg', '?name'],                                     // von [f,y,x] nach [f,y,x]
+  sph: ['m', 'c', 'c', 'c', 'r', '?name', '?r'],                                    // f, y, x, r, Teil, r hoch
+  torus: ['m', 'c', 'c', 'c', 'r', 'r', 'a', '?ax', '?a', '?name'],                 // f, y, x, R, Rohr, Bogen, Achse, Drehung
+  lathe: ['m', 'pts', 'c', 'c', '?seg', '?name'],                                   // Drehkoerper [[r,f],...] entlang der Laufachse, y, x
+  barrel: ['c', 'c', 'c', 'r', 'r', '?m'],                                          // Lauf: f0, f1, y, r0, r1
+  frontPost: ['c', 'c', '?hood', '?m', '?c'],                                       // Korn: f, y, Schutz, Material, Spitze
+  rearNotch: ['c', 'c', '?d', '?m'],                                                // Kimme: f, y, Breite
+  peep: ['c', 'c', '?r', '?m'],                                                     // Lochkimme mittig
+  peepX: ['c', 'c', 'c', 'r', 'm'],                                                 // Lochkimme seitlich
+  trigGuard: ['c', 'c', 'm', '?r']                                                  // Abzugsbuegel
+};
+
+const MOD_GK_PARTS = ['rg', 'mag', 'bolt', 'slide', 'cyl', 'hammer', 'lever', 'pump', 'cover', 'drum', 'trigger', 'belt'];
+
+const MOD_GK_SIGHTS = ['iron', 'peep', 'frame'];
+
+const MOD_VK_OPS = {
+  box: ['m', 'c', 'c', 'c', 'd', 'd', 'd', '?part', '?a', '?a', '?a'],             // x, y, f, Breite, Hoehe, Laenge, Teil, Neigung (x), Gier (y), Rollen (z)
+  cyl: ['m', 'c', 'c', 'c', 'r', 'd', 'ax', '?part', '?seg', '?r'],                 // x, y, f, r, Laenge, Achse "x"|"y"|"f"|[rx,ry,rz], Teil, Segmente, r am Ende
+  rod: ['m', 'p3', 'p3', 'r', '?part', '?seg'],                                     // von [x,y,f] nach [x,y,f]
+  prof: ['m', 'pts', 'd', '?c', '?part', '?d'],                                     // Seitenprofil [[f,y],...] ueber die Breite, Mitte x
+  plan: ['m', 'pts', 'd', 'c', '?part', '?d'],                                      // Grundriss [[x,f],...] von y bis y+Hoehe
+  lathe: ['m', 'pts', 'c', 'c', 'c', '?part', '?seg', '?d', '?d'],                  // Drehkoerper [[r,y],...] um die Hochachse
+  loft: ['m', 'rings', '?part'],                                                   // Querschnitte uebereinander [[y, [[x,f],...]], ...] (gleich viele Punkte je Ring)
+  ell: ['m', 'c', 'c', 'c', 'd', 'd', 'd', '?part', '?a'],                         // Ellipsoid: x, y, f, Halbachsen x/y/f, Teil, Neigung
+  wheel: ['c', 'c', 'c', 'r', 'd', '?wo'],                                          // x, y, f, r, Breite, { steer, spin, tire, hub, hubR }
+  decal: ['dk', 'c', 'c', 'c', 'd', 'face', '?part']                               // Abzeichen
+};
+
+const MOD_VK_PARTS = ['hull', 'turret', 'gun'];
+
+const MOD_DECALS = ['star', 'cross', 'redstar'];
+
+const MOD_VMATS_X = ['trackL', 'trackR'];
+
+function modKitCheck(ops, kind, P, E) {
+  const G = kind === 'gun', spec = G ? MOD_GK_OPS : MOD_VK_OPS, C = G ? 2.5 : 14, D = G ? 3 : 24, R = G ? 0.6 : 4, max = G ? 900 : 1800;
+  const num = (v, lo, hi) => typeof v === 'number' && isFinite(v) && v >= lo && v <= hi;
+  const pt2 = (q, lo) => Array.isArray(q) && q.length === 2 && num(q[0], lo, C) && num(q[1], -C, C);
+  const matOk = v => G ? (typeof v === 'string' && typeof GunMats[v] === 'function' && v[0] !== '_' && !v.startsWith('mod')) : (MOD_VMATS.includes(v) || MOD_VMATS_X.includes(v) || /^#[0-9a-f]{6}$/i.test(v || ''));
+  const T = {
+    m: matOk, c: v => num(v, -C, C), d: v => num(v, 0, D), r: v => num(v, 0, R), a: v => num(v, -7, 7), seg: v => Number.isInteger(v) && v >= 3 && v <= 48,
+    pts: v => Array.isArray(v) && v.length >= 2 && v.length <= 96 && v.every(q => pt2(q, -C)), p3: v => Array.isArray(v) && v.length === 3 && v.every(x => num(x, -C, C)),
+    name: v => MOD_GK_PARTS.includes(v), part: v => MOD_VK_PARTS.includes(v), b: v => typeof v === 'boolean', hood: v => v === 'hood' || v === 'ears' || v === 'none',
+    ax: v => G ? ['x', 'y', 'z'].includes(v) : (['x', 'y', 'f'].includes(v) || (Array.isArray(v) && v.length === 3 && v.every(x => num(x, -7, 7)))),
+    wo: v => v && typeof v === 'object' && !Array.isArray(v) && Object.entries(v).every(([k, x]) => k === 'steer' || k === 'spin' ? typeof x === 'boolean' : k === 'tire' || k === 'hub' ? matOk(x) : k === 'hubR' ? num(x, 0.1, 1) : false),
+    dk: v => MOD_DECALS.includes(v), face: v => ['left', 'right', 'top', 'rear', 'front'].includes(v),
+    rings: v => Array.isArray(v) && v.length >= 2 && v.length <= 24 && v.every(r => Array.isArray(r) && r.length === 2 && num(r[0], -C, C) && Array.isArray(r[1]) && r[1].length >= 3 && r[1].length <= 48 && r[1].length === v[0][1].length && r[1].every(q => pt2(q, -C)))
+  };
+  const L = { m: G ? 'Waffenmaterial (referenz/modelle.json → waffenMaterialien)' : 'Material (' + MOD_VMATS.concat(MOD_VMATS_X).join(', ') + ' oder "#rrggbb")', c: `Zahl ±${C}`, d: `Zahl 0–${D}`, r: `Radius 0–${R}`, a: 'Winkel in rad (±7)', seg: 'ganze Zahl 3–48', pts: 'Liste aus [a, b]-Punkten (2–96)', p3: '[a, b, c]', name: 'Teilname: ' + MOD_GK_PARTS.join(', '), part: 'Teil: ' + MOD_VK_PARTS.join(', '), b: 'true/false', hood: '"hood", "ears" oder "none"', ax: G ? '"x", "y" oder "z"' : '"x", "y", "f" oder [rx, ry, rz]', wo: '{ steer, spin, tire, hub, hubR }', dk: MOD_DECALS.join(', '), face: 'left, right, top, rear, front', rings: '[[y, [[x, f], …]], …] – 2–24 Ringe, je 3–48 Punkte, alle gleich viele' };
+  if (!Array.isArray(ops) || !ops.length) { E.push(P + ': Liste aus Bauschritten, z. B. ["box", ...]'); return; }
+  if (ops.length > max) { E.push(P + `: höchstens ${max} Bauschritte`); return; }
+  let bad = 0;
+  ops.forEach((op, i) => {
+    if (bad > 12) return;
+    const Q = `${P}[${i}]`;
+    if (!Array.isArray(op) || typeof op[0] !== 'string' || !spec[op[0]]) { E.push(Q + ': ["' + Object.keys(spec).join('" | "') + '", …]'); bad++; return; }
+    const sg = spec[op[0]], args = op.slice(1);
+    const need = sg.filter(t => t[0] !== '?').length;
+    if (args.length < need || args.length > sg.length) { E.push(`${Q} (${op[0]}): ${need}–${sg.length} Werte erwartet, ${args.length} bekommen`); bad++; return; }
+    args.forEach((v, j) => {
+      const t = sg[j], opt = t[0] === '?', k = opt ? t.slice(1) : t;
+      if (opt && v == null) return;
+      if (!T[k](v)) { E.push(`${Q} (${op[0]}), Wert ${j + 1}: ${L[k]}`); bad++; }
+    });
+  });
+}
+
+function modGkInfoCheck(inf, P, E) {
+  if (inf == null) return;
+  const num = (v, lo, hi) => typeof v === 'number' && isFinite(v) && v >= lo && v <= hi;
+  if (typeof inf !== 'object') { E.push(P + ': Objekt'); return; }
+  const S = inf.sight;
+  if (S != null && !(S && MOD_GK_SIGHTS.includes(S.type) && num(S.y, -0.5, 0.6) && num(S.rear, -2, 2) && num(S.front, -2, 2) && num(S.eye, 0, 1) && (S.x == null || num(S.x, -0.5, 0.5)))) E.push(P + '.sight: { "type": "' + MOD_GK_SIGHTS.join('" | "') + '", "y", "rear", "front", "eye", "x"? }');
+  for (const k of ['grip', 'fore']) if (inf[k] != null && !(Array.isArray(inf[k]) && inf[k].length === 2 && inf[k].every(v => num(v, -2, 2)))) E.push(P + `.${k}: [f, y]`);
+  if (inf.muzzle != null && !num(inf.muzzle, -1, 3)) E.push(P + '.muzzle: f der Mündung (−1…3)');
+  if (inf.my != null && !num(inf.my, -0.5, 0.5)) E.push(P + '.my: Höhe der Mündung (±0,5)');
+  if (inf.launcher != null && typeof inf.launcher !== 'boolean') E.push(P + '.launcher: true/false');
+}
 
 function modNormPath(p) { return String(p).replace(/\\/g, '/').replace(/^\.?\//, '').replace(/\/{2,}/g, '/'); }
 async function modUnzip(u8) {
@@ -92,7 +180,7 @@ function modValidate(man, files) {
   const num = (v, lo, hi) => typeof v === 'number' && isFinite(v) && v >= lo && v <= hi;
   const str = (v, max) => typeof v === 'string' && v.trim().length > 0 && v.length <= max;
   if (!man || typeof man !== 'object' || Array.isArray(man)) return { errors: ['mod.json: kein JSON-Objekt'], warnings: [] };
-  if (man.format !== MOD_FORMAT) E.push(`format: muss ${MOD_FORMAT} sein`);
+  if (!MOD_FORMATS.includes(man.format)) E.push(`format: ${MOD_FORMATS.join(' oder ')} (aktuell ${MOD_FORMAT})`);
   if (!MOD_ID_RE.test(man.id || '')) E.push('id: 2–32 Zeichen, nur a–z, 0–9, _ und - (z. B. "dominik-panzerpack")');
   if (!str(man.name, 60)) E.push('name: Pflichtfeld, max. 60 Zeichen');
   if (man.version != null && !str(String(man.version), 20)) E.push('version: max. 20 Zeichen');
@@ -112,12 +200,25 @@ function modValidate(man, files) {
     if (v.stats != null) { if (typeof v.stats !== 'object') E.push(P + '.stats: Objekt'); else for (const [k, x] of Object.entries(v.stats)) { if (k === 'armor') { if (!MOD_VARMOR.includes(x)) E.push(P + '.stats.armor: ' + MOD_VARMOR.join(', ')); continue; } const Rg = MOD_VSTATS[k]; if (!Rg) { W.push(P + `.stats.${k}: unbekannter Wert, wird ignoriert`); continue; } if (!num(x, Rg[0], Rg[1])) E.push(P + `.stats.${k}: Zahl von ${Rg[0]} bis ${Rg[1]} (${Rg[2]})`); } }
     if (v.paint != null && !hex(v.paint)) E.push(P + '.paint: Farbe "#rrggbb"');
     if (v.seats != null) { if (!Array.isArray(v.seats) || !v.seats.length || (B && v.seats.some(x => !Number.isInteger(x) || x < 0 || x >= B.seats.length))) E.push(P + '.seats: Liste von Sitz-Nummern der Basis (siehe referenz/fahrzeuge.json)'); else if (B && !v.seats.some(x => B.seats[x].type === 'drive')) E.push(P + '.seats: der Fahrersitz muss dabei sein'); }
+    if (v.spawn != null) {
+      const S = v.spawn;
+      if (!S || typeof S !== 'object' || !(Number.isInteger(S.perTeam) && S.perTeam >= 0 && S.perTeam <= 4)) E.push(P + '.spawn: { "perTeam": 0–4, "factions": [...]? } – so viele stehen zu Rundenbeginn auf jeder Karte an jeder Basis');
+      else if (S.factions != null && !(Array.isArray(S.factions) && S.factions.length && S.factions.every(f => FACTIONS[f]))) E.push(P + '.spawn.factions: Liste aus ' + Object.keys(FACTIONS).join(', '));
+    }
+    if (v.seatPos != null) { const n = Array.isArray(v.seats) ? v.seats.length : B ? B.seats.length : 0; if (!Array.isArray(v.seatPos) || v.seatPos.length !== n || v.seatPos.some(q => q != null && !(Array.isArray(q) && (q.length === 3 || q.length === 4) && q.slice(0, 3).every(x => num(x, -14, 14)) && (q.length === 3 || num(q[3], 0.3, 3))))) E.push(P + `.seatPos: ${n} Einträge [x, y, f] oder [x, y, f, Augenhöhe] (oder null) – je Sitz`); }
+    if (v.driverCam != null && !(Array.isArray(v.driverCam) && v.driverCam.length === 3 && v.driverCam.every(x => num(x, -14, 14)))) E.push(P + '.driverCam: [x, y, f] – Augenpunkt des Fahrers');
     const M = v.model;
-    if (M != null) {
-      if (typeof M !== 'object') E.push(P + '.model: Objekt mit "obj"');
+    if (M != null && typeof M === 'object' && M.kit != null) {
+      modKitCheck(M.kit, 'veh', P + '.model.kit', E);
+      if (M.from != null && M.from !== 'base') E.push(P + '.model.from: "base" (Grundmodell der Basis erweitern) oder weglassen');
+      if (B && B.turret && M.from !== 'base' && !(Array.isArray(M.kit) && M.kit.some(o => Array.isArray(o) && (o.includes('turret') || o.includes('gun'))))) W.push(P + '.model: die Basis hat einen Turm – Teile mit "turret"/"gun" anlegen oder "from": "base"');
+      if (M.obj != null) E.push(P + '.model: "kit" nicht zusammen mit "obj"');
+      if (M.boxes != null && !(Array.isArray(M.boxes) && M.boxes.length && M.boxes.length <= 8 && M.boxes.every(b => Array.isArray(b) && b.length === 6 && b.every(x => num(x, -14, 14))))) E.push(P + '.model.boxes: Liste aus [x0, y0, f0, x1, y1, f1] (Trefferzonen)');
+    } else if (M != null) {
+      if (typeof M !== 'object') E.push(P + '.model: Objekt mit "obj" oder "kit"');
       else {
         if (!str(M.obj, 200) || !/\.obj$/i.test(M.obj)) E.push(P + '.model.obj: Pfad zu einer .obj-Datei'); else if (!has(M.obj)) E.push(P + '.model.obj: Datei fehlt im Paket: ' + M.obj);
-        if (B && B.turret) E.push(P + '.model: Fahrzeuge mit Turm (Panzer) können kein eigenes Modell bekommen – nur Werte und Lackierung');
+        if (B && B.turret) E.push(P + '.model: Fahrzeuge mit Turm (Panzer) können kein OBJ-Modell bekommen – dafür "kit" verwenden');
         if (M.texture != null && !has(M.texture)) E.push(P + '.model.texture: Datei fehlt im Paket: ' + M.texture);
         if (M.scale != null && !num(M.scale, 0.01, 20)) E.push(P + '.model.scale: 0,01–20');
         if (M.wheels != null && M.wheels !== 'base' && M.wheels !== 'none' && !(Array.isArray(M.wheels) && M.wheels.length <= 12 && M.wheels.every(w => w && num(w.x, -5, 5) && num(w.y, 0, 3) && num(w.f, -8, 8) && num(w.r, 0.1, 1.5) && num(w.w != null ? w.w : 0.2, 0.05, 1)))) E.push(P + '.model.wheels: "base", "none" oder Liste aus { x, y, f, r, w, steer }');
@@ -180,6 +281,14 @@ function modValidate(man, files) {
     const m = w.model;
     if (m != null) {
       if (typeof m === 'string') { if (!K.models.has(m)) E.push(P + '.model: vorhandenes Modell (siehe referenz/modelle.json) oder ein Objekt mit "obj"'); }
+      else if (typeof m === 'object' && m.kit != null) {
+        modKitCheck(m.kit, 'gun', P + '.model.kit', E);
+        if (m.from != null && !K.models.has(m.from)) E.push(P + '.model.from: vorhandenes Modell als Grundlage (siehe referenz/modelle.json) oder weglassen');
+        modGkInfoCheck(m.info, P + '.model.info', E);
+        if (m.round != null) modKitCheck(m.round, 'gun', P + '.model.round', E);
+        if (m.from == null && !(m.info && m.info.sight && m.info.grip && m.info.muzzle != null)) W.push(P + '.model.info: ohne "from" sollten sight, grip, fore und muzzle gesetzt sein (sonst gelten die Werte der Basiswaffe)');
+        if (m.obj != null || m.recolor != null) E.push(P + '.model: "kit" nicht zusammen mit "obj" oder "recolor"');
+      }
       else if (typeof m === 'object' && m.recolor != null) {
         if (!K.models.has(m.base)) E.push(P + '.model.base: vorhandenes Modell (siehe referenz/modelle.json)');
         if (typeof m.recolor !== 'object' || !Object.keys(m.recolor).length) E.push(P + '.model.recolor: { "Material": "#rrggbb" }');

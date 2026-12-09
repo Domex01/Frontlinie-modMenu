@@ -1,16 +1,16 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "kartenpaket-alpen",
   "name": "Kartenpaket: Alpental & Ruinen-Arena",
-  "version": "1.0",
+  "version": "1.1",
   "author": "Claude für Dominik",
-  "description": "Zwei neue Karten: „Alpental“ – ein Bergdorf im Tal mit Kirche, Heustadeln und Gipfelkreuzen (eigenes Höhenbild) – und die kleine, schnelle „Ruinen-Arena“ in Berlin für Deathmatch.",
+  "description": "„Alpental“: Bergdorf im Tal mit Kirche, Dorfbrunnen, Blockbau-Heustadeln, Gipfelkreuzen und Talsperren mit MG-Stellungen (eigenes Höhenbild). „Ruinen-Arena“: Berliner Straßenkreuzung 1945 mit Ruinen, Panzerigeln, Trambahn und Litfaßsäule.",
   "props": [
     {
       "id": "heustadel",
-      "name": "Heustadel",
+      "name": "Heustadel (Blockbau)",
       "obj": "models/heustadel.obj",
-      "size": 6.4,
+      "size": 6.8,
       "collide": true,
       "material": "wood"
     },
@@ -18,17 +18,25 @@
       "id": "gipfelkreuz",
       "name": "Gipfelkreuz",
       "obj": "models/gipfelkreuz.obj",
-      "size": 5.8,
+      "size": 5.9,
       "collide": true,
       "material": "wood"
     },
     {
       "id": "wegkreuz",
-      "name": "Wegkreuz",
+      "name": "Wegkreuz mit Bank",
       "obj": "models/wegkreuz.obj",
-      "size": 2.6,
+      "size": 2.7,
       "collide": true,
       "material": "wood"
+    },
+    {
+      "id": "brunnen",
+      "name": "Dorfbrunnen",
+      "obj": "models/brunnen.obj",
+      "size": 2.5,
+      "collide": true,
+      "material": "stone"
     }
   ],
   "maps": [
@@ -100,22 +108,22 @@
         },
         {
           "t": "spawnDM",
-          "x": 11.1,
+          "x": 5.1,
           "z": -50
         },
         {
           "t": "spawnDM",
-          "x": 5.5,
+          "x": 11.5,
           "z": -20
         },
         {
           "t": "spawnDM",
-          "x": -5.5,
+          "x": -11.5,
           "z": 20
         },
         {
           "t": "spawnDM",
-          "x": -11.1,
+          "x": -5.1,
           "z": 50
         },
         {
@@ -130,18 +138,18 @@
         },
         {
           "t": "hq",
-          "x": -0.0,
-          "z": 0
+          "x": -4.0,
+          "z": 6
         },
         {
           "t": "church",
-          "x": 14.0,
+          "x": 14,
           "z": -4,
           "r": 1
         },
         {
           "t": "house",
-          "x": -6.0,
+          "x": -6,
           "z": -22,
           "r": 1,
           "w": 8,
@@ -152,10 +160,10 @@
         },
         {
           "t": "house",
-          "x": -17.0,
+          "x": -17,
           "z": 12,
           "r": 1,
-          "w": 8,
+          "w": 9,
           "d": 8,
           "f": 2,
           "roof": "gable",
@@ -163,10 +171,10 @@
         },
         {
           "t": "house",
-          "x": 4.0,
+          "x": 4,
           "z": 22,
           "r": 3,
-          "w": 8,
+          "w": 9,
           "d": 8,
           "f": 2,
           "roof": "gable",
@@ -174,7 +182,7 @@
         },
         {
           "t": "house",
-          "x": 20.0,
+          "x": 20,
           "z": -30,
           "r": 3,
           "w": 8,
@@ -185,9 +193,31 @@
         },
         {
           "t": "house",
-          "x": -19.0,
+          "x": -19,
           "z": 34,
           "r": 1,
+          "w": 9,
+          "d": 8,
+          "f": 2,
+          "roof": "gable",
+          "s": "stone"
+        },
+        {
+          "t": "house",
+          "x": -6,
+          "z": -40,
+          "r": 1,
+          "w": 9,
+          "d": 8,
+          "f": 2,
+          "roof": "gable",
+          "s": "plasterWhite"
+        },
+        {
+          "t": "house",
+          "x": 4,
+          "z": 38,
+          "r": 3,
           "w": 8,
           "d": 8,
           "f": 2,
@@ -196,14 +226,21 @@
         },
         {
           "t": "house",
-          "x": -6.0,
-          "z": -40,
+          "x": -11,
+          "z": -6,
           "r": 1,
-          "w": 8,
+          "w": 9,
           "d": 8,
           "f": 2,
           "roof": "gable",
           "s": "plasterWhite"
+        },
+        {
+          "t": "prop",
+          "model": "brunnen",
+          "x": -4.2,
+          "z": 4,
+          "ry": 90
         },
         {
           "t": "prop",
@@ -228,6 +265,13 @@
         },
         {
           "t": "prop",
+          "model": "heustadel",
+          "x": -35.7,
+          "z": 58,
+          "ry": 95
+        },
+        {
+          "t": "prop",
           "model": "wegkreuz",
           "x": 15.8,
           "z": -70,
@@ -245,16 +289,14 @@
           "model": "gipfelkreuz",
           "x": -78,
           "z": -10,
-          "ry": 20,
-          "dy": -0.3
+          "ry": 20
         },
         {
           "t": "prop",
           "model": "gipfelkreuz",
           "x": 76,
           "z": 20,
-          "ry": 20,
-          "dy": -0.3
+          "ry": 20
         },
         {
           "t": "pine",
@@ -323,6 +365,42 @@
           "s": 1.1
         },
         {
+          "t": "pine",
+          "x": -70,
+          "z": -45,
+          "s": 1.1
+        },
+        {
+          "t": "pine",
+          "x": 68,
+          "z": 45,
+          "s": 1.1
+        },
+        {
+          "t": "pine",
+          "x": -50,
+          "z": 85,
+          "s": 1.1
+        },
+        {
+          "t": "pine",
+          "x": 52,
+          "z": 88,
+          "s": 1.1
+        },
+        {
+          "t": "pine",
+          "x": -48,
+          "z": -88,
+          "s": 1.1
+        },
+        {
+          "t": "pine",
+          "x": 46,
+          "z": -86,
+          "s": 1.1
+        },
+        {
           "t": "fence",
           "x": 9.4,
           "z": -12,
@@ -351,36 +429,157 @@
           "len": 6
         },
         {
+          "t": "fence",
+          "x": -27.9,
+          "z": 30,
+          "r": 1,
+          "len": 6
+        },
+        {
+          "t": "fence",
+          "x": -29.1,
+          "z": 36,
+          "r": 1,
+          "len": 6
+        },
+        {
+          "t": "fence",
+          "x": -30.1,
+          "z": 42,
+          "r": 1,
+          "len": 6
+        },
+        {
+          "t": "logs",
+          "x": -2.0,
+          "z": -26,
+          "r": 1
+        },
+        {
+          "t": "logs",
+          "x": 2.0,
+          "z": 26,
+          "r": 1
+        },
+        {
+          "t": "logs",
+          "x": -28.7,
+          "z": 46,
+          "r": 1
+        },
+        {
+          "t": "cart",
+          "x": -1.5,
+          "z": -16,
+          "r": 0
+        },
+        {
+          "t": "cart",
+          "x": -0.9,
+          "z": 30,
+          "r": 2
+        },
+        {
+          "t": "haystack",
+          "x": -15.1,
+          "z": -48
+        },
+        {
+          "t": "haystack",
+          "x": -17.6,
+          "z": -44
+        },
+        {
+          "t": "haystack",
+          "x": 15.7,
+          "z": 52
+        },
+        {
+          "t": "haystack",
+          "x": 13.4,
+          "z": 56
+        },
+        {
+          "t": "wall",
+          "x": 19.4,
+          "z": -12,
+          "r": 1,
+          "len": 8
+        },
+        {
+          "t": "wall",
+          "x": 14.3,
+          "z": 6,
+          "r": 1,
+          "len": 8
+        },
+        {
           "t": "sandbags",
-          "x": 7.8,
-          "z": -54,
+          "x": 6.9,
+          "z": -56,
           "r": 0,
           "len": 4,
           "h": 1
         },
         {
           "t": "sandbags",
-          "x": 15.8,
-          "z": -54,
+          "x": 16.9,
+          "z": -56,
+          "r": 0,
+          "len": 4,
+          "h": 1
+        },
+        {
+          "t": "mgnest",
+          "x": 23.9,
+          "z": -60,
+          "r": 0
+        },
+        {
+          "t": "foxhole",
+          "x": -0.1,
+          "z": -58
+        },
+        {
+          "t": "wire",
+          "x": 10.9,
+          "z": -48,
+          "r": 0,
+          "len": 10
+        },
+        {
+          "t": "sandbags",
+          "x": -16.9,
+          "z": 56,
           "r": 0,
           "len": 4,
           "h": 1
         },
         {
           "t": "sandbags",
-          "x": -15.8,
-          "z": 54,
+          "x": -6.9,
+          "z": 56,
           "r": 0,
           "len": 4,
           "h": 1
         },
         {
-          "t": "sandbags",
-          "x": -7.8,
-          "z": 54,
+          "t": "mgnest",
+          "x": 0.1,
+          "z": 60,
+          "r": 2
+        },
+        {
+          "t": "foxhole",
+          "x": -23.9,
+          "z": 58
+        },
+        {
+          "t": "wire",
+          "x": -10.9,
+          "z": 48,
           "r": 0,
-          "len": 4,
-          "h": 1
+          "len": 10
         },
         {
           "t": "vehicle",
@@ -397,6 +596,22 @@
           "x": -19.4,
           "z": 76,
           "r": 2
+        },
+        {
+          "t": "vehicle",
+          "k": "scout",
+          "team": 0,
+          "x": 2.8,
+          "z": -70,
+          "r": 0
+        },
+        {
+          "t": "vehicle",
+          "k": "scout",
+          "team": 1,
+          "x": -2.8,
+          "z": 70,
+          "r": 2
         }
       ]
     },
@@ -409,7 +624,6 @@
       "time": "dusk",
       "weather": "overcast",
       "keepGenerated": false,
-      "vehicles": false,
       "objects": [
         {
           "t": "spawnA",
@@ -495,7 +709,7 @@
           "d": 10,
           "f": 3,
           "s": "plasterGrey",
-          "ruin": 0.5
+          "ruin": 0.55
         },
         {
           "t": "tenement",
@@ -506,7 +720,7 @@
           "d": 10,
           "f": 3,
           "s": "plasterGrey",
-          "ruin": 0.5
+          "ruin": 0.55
         },
         {
           "t": "tenement",
@@ -517,7 +731,7 @@
           "d": 10,
           "f": 3,
           "s": "plasterGrey",
-          "ruin": 0.5
+          "ruin": 0.55
         },
         {
           "t": "tenement",
@@ -528,7 +742,7 @@
           "d": 10,
           "f": 3,
           "s": "plasterGrey",
-          "ruin": 0.5
+          "ruin": 0.55
         },
         {
           "t": "barricade",
@@ -609,6 +823,71 @@
           "s": 1.4
         },
         {
+          "t": "rubblehill",
+          "x": -26,
+          "z": -14
+        },
+        {
+          "t": "rubblehill",
+          "x": 26,
+          "z": 14
+        },
+        {
+          "t": "hedgehog",
+          "x": -12,
+          "z": -6
+        },
+        {
+          "t": "hedgehog",
+          "x": -12,
+          "z": 6
+        },
+        {
+          "t": "hedgehog",
+          "x": 12,
+          "z": -6
+        },
+        {
+          "t": "hedgehog",
+          "x": 12,
+          "z": 6
+        },
+        {
+          "t": "crater",
+          "x": -6,
+          "z": 14
+        },
+        {
+          "t": "crater",
+          "x": 6,
+          "z": -14
+        },
+        {
+          "t": "crater",
+          "x": 22,
+          "z": 2
+        },
+        {
+          "t": "lamp",
+          "x": -6,
+          "z": -30
+        },
+        {
+          "t": "lamp",
+          "x": 6,
+          "z": 30
+        },
+        {
+          "t": "lamp",
+          "x": -30,
+          "z": 10
+        },
+        {
+          "t": "lamp",
+          "x": 30,
+          "z": -10
+        },
+        {
           "t": "tram",
           "x": 0,
           "z": 0,
@@ -632,6 +911,18 @@
           "h": 6,
           "n": 3,
           "plume": 1
+        },
+        {
+          "t": "mgnest",
+          "x": -22,
+          "z": -2,
+          "r": 1
+        },
+        {
+          "t": "mgnest",
+          "x": 22,
+          "z": 2,
+          "r": 3
         }
       ]
     }

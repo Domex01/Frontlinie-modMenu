@@ -22,7 +22,7 @@ Dieses Repo gehört zu Dominiks Spiel „Frontlinie 1944“. Deine Aufgabe: offe
 4. Bauen:
    - Label `in-arbeit` setzen.
    - Mod-ID: kurz und eindeutig (`a–z 0–9 -`), nicht schon in `mods/` vorhanden.
-   - Dateien nach `mods/<id>/src/` (mod.json mit `"author": "<GitHub-Name des Erstellers> (Vorschlag #<nr>)"`, `"version": "1.0"`).
+   - Dateien nach `mods/<id>/src/` (mod.json mit `"format": 2`, `"author": "<GitHub-Name des Erstellers> (Vorschlag #<nr>)"`, `"version": "1.0"`).
    - Prüfen: `node tools/fl44-mod.js validate mods/<id>/src` – Fehler beheben, bis „OK“.
    - Packen: `node tools/fl44-mod.js pack mods/<id>/src --suggestion <nr>` (schreibt die ZIP und den Eintrag in `index.json`).
    - Branch `mod/<nr>-<id>`, Commit „Mod: <Name> (Vorschlag #<nr>)“, Pull Request mit: Kurzbeschreibung, was genau umgesetzt wurde, was abweicht und warum, Test-Hinweise fürs Spiel. Im PR-Text `Closes #<nr>`.
@@ -33,5 +33,8 @@ Dieses Repo gehört zu Dominiks Spiel „Frontlinie 1944“. Deine Aufgabe: offe
 ## Qualität
 
 - Werte im Rahmen der Basiswaffe halten (Balance): selten mehr als ±30 % ohne Grund aus dem Vorschlag.
-- 3D-Modelle aus einfachen Formen mit sinnvollen `usemtl`-Farben; Waffen mit Lauf nach −Z und `"fit": "base"`.
+- **Realistisch und detailliert**: echte Vorbilder (Name, Kaliber, Jahr, Land) und Werte in der Nähe der echten Daten; wo die Waffe/das Fahrzeug erfunden ist, das in `info.desc` sagen.
+- **Waffen und Fahrzeuge mit dem Baukasten** (`model.kit`, MODDING.md 4.2 und 5a.1) bauen – dann passen Materialien, Hände, Visier und Mündung wie bei den Spielwaffen. Faustregel 30–120 Bauschritte je Waffe. `info.sight` muss genau auf Kimme/Korn zeigen, sonst liegt das Visier nicht in der Bildmitte.
+- Fahrzeuge bekommen `spawn` (`perTeam` 1, passende `factions`), damit man sie auf jeder Karte findet. Eigene Karosserien: `seatPos`/`driverCam` setzen, Dach nicht unter Kopfhöhe der Insassen.
+- Props (OBJ) aus vielen einfachen Teilen mit sinnvollen `usemtl`-Farben; keine geschützten Schutzzeichen (z. B. Rotes Kreuz) auf Texturen.
 - Karten: Spawns nicht in Gebäuden, mindestens 10 m vom Rand, Objekte nicht überlappend.

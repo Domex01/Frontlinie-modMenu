@@ -25,7 +25,7 @@ Eine Mod kann enthalten:
 | `weapons` | neue Waffen auf Basis einer vorhandenen Waffe (eigene Werte, vorhandenes oder eigenes 3D-Modell) | Ausrüstung (Klassen), Bots, Mehrspieler |
 | `props` | eigene 3D-Objekte (OBJ) mit Farbe/Textur und Kollision | in Mod-Karten |
 | `maps` | Karten: erzeugte Welt + eigene Objekte, optional Höhenbild | „Eigene Karte“ in der Weltauswahl |
-| `vehicles` | Fahrzeuge auf Basis eines vorhandenen Bodenfahrzeugs (Werte, Lackierung, Sitze, eigenes OBJ-Modell) | auf Mod-Karten |
+| `vehicles` | Fahrzeuge auf Basis eines vorhandenen Bodenfahrzeugs (Werte, Lackierung, Sitze, eigenes Modell) | an den Basen jeder Karte (`spawn`), auf Mod-Karten, per Admin-Panel/Pausenmenü abstellbar |
 | `skins` | Uniformfarben je Fraktion, Fahrzeug-Tarnfarben | überall, solange die Mod aktiv ist |
 
 Ohne Dateien geht auch eine einzelne `mod.json` (nur Waffenwerte/Karten ohne eigene Modelle).
@@ -42,7 +42,7 @@ Mehrspieler: Es gelten **immer die Mods des Hosts**. Mitspieler laden sie beim B
 
 ```json
 {
-  "format": 1,
+  "format": 2,
   "id": "dominik-panzerpack",
   "name": "Panzerpack",
   "version": "1.0",
@@ -58,7 +58,7 @@ Mehrspieler: Es gelten **immer die Mods des Hosts**. Mitspieler laden sie beim B
 
 | Feld | Pflicht | Regel |
 |---|---|---|
-| `format` | ja | immer `1` |
+| `format` | ja | `2` (ab Spielversion 22: Baukasten-Modelle, Fahrzeug-Spawns). Ältere Mods mit `1` laufen weiter. |
 | `id` | ja | 2–32 Zeichen, nur `a–z 0–9 _ -`, beginnt mit Buchstabe/Ziffer. **Nicht mehr ändern**, sobald die Mod benutzt wird. |
 | `name` | ja | max. 60 Zeichen |
 | `version`, `author`, `description` | nein | Text |
@@ -121,7 +121,52 @@ Zweitwaffen (Basis mit `slot` 2, z. B. Pistolen, Panzerabwehr) erscheinen automa
 
 Gute Ausgangswerte: die Werte der Basiswaffe in `referenz/waffen.json` → `stats`, dann gezielt ändern.
 
-### 4.2 Eigenes Waffenmodell (OBJ)
+### 4.2 Eigenes Waffenmodell – Baukasten (`kit`, empfohlen)
+
+Mit `kit` baust du das Modell aus **denselben Bauteilen und Materialien wie die Waffen im Spiel**. So sieht die Waffe aus wie die anderen (gleiche Oberflächen, Holzmaserung, Brünierung), Hände, Visier und Mündung sitzen genau.
+
+```json
+"model": {
+  "kit": [
+    ["cyl", "olive", -0.8, 0.8, 0.06, 0, 0.047, 0.047, 20, null, true],
+    ["prof", "woodDark", [[-0.01, 0.0], [0.034, 0.0], [0.022, -0.07], [-0.012, -0.07]], 0.028],
+    ["trigGuard", 0.04, -0.004, "olive", 0.02],
+    ["peepX", 0.12, 0.12, -0.056, 0.0065, "black"]
+  ],
+  "info": { "sight": { "type": "frame", "y": 0.12, "x": -0.056, "rear": 0.12, "front": 0.6, "eye": 0.3 },
+            "grip": [0.01, -0.04], "fore": [0.41, -0.04], "muzzle": 0.83, "my": 0.06, "launcher": true },
+  "round": [ ["lathe", "olive", [[0.02, -0.3], [0.044, -0.1], [0.044, 0.15], [0.0005, 0.3]], 0, 0, 16] ]
+}
+```
+
+**Koordinaten (Meter):** `f` = nach vorne (Laufrichtung), `y` = oben, `x` = rechts. Ursprung = **Abzug**. Gewehrlauf etwa bei y 0,02–0,03, Rohr eines Panzerabwehrwerfers bei y 0,06.
+
+Bauschritte (`["Name", Werte…]`, `null` = Standard für optionale Werte):
+
+| Schritt | Werte | Bedeutung |
+|---|---|---|
+| `box` | Material, f, y, x, Länge, Höhe, Breite, [Neigung, Teil, Gier, Rollen] | Quader (Winkel in rad) |
+| `cyl` | Material, f0, f1, y, x, r0, r1, [Segmente, Teil, offen] | Zylinder/Kegel entlang der Laufachse; `offen: true` = Rohr ohne Deckel |
+| `cylX` / `cylY` | Material, f, y, x0, x1, r … / Material, f, y0, y1, x, r … | Zylinder quer / senkrecht |
+| `prof` | Material, [[f, y], …], Dicke, [x, Teil, Fase, rund] | Seitenprofil (Schaft, Griff, Gehäuse), quer extrudiert; Holz wird automatisch gerundet |
+| `rod` | Material, [f, y, x], [f, y, x], r, [Segmente, Teil] | Stange von A nach B |
+| `sph` | Material, f, y, x, r, [Teil, r hoch] | Kugel/Ellipsoid |
+| `torus` | Material, f, y, x, R, Rohr, Bogen, [Achse "x"/"y"/"z", Drehung, Teil] | Ring, Bügel, Lochkimme |
+| `lathe` | Material, [[r, f], …], y, x, [Segmente, Teil] | Drehkörper entlang der Laufachse (Gefechtskopf, Mündungsbremse) |
+| `barrel` | f0, f1, y, r0, r1, [Material] | Lauf mit Mündung |
+| `frontPost` | f, y, [Schutz "hood"/"ears"/"none", Material, Spitze] | Korn |
+| `rearNotch` | f, y, [Breite, Material] | Kimme |
+| `peep` / `peepX` | f, y, [r, Material] / f, y, x, r, Material | Lochkimme (mittig / seitlich) |
+| `trigGuard` | f, y, Material, [r] | Abzugsbügel |
+
+- **Materialien:** Waffenmaterialien aus `referenz/modelle.json` → `waffenMaterialien` (`blued`, `parker`, `black`, `steel`, `walnut`, `beech`, `woodDark`, `bakelite`, `olive`, `sand`, `grey`, `brass`, `glass`, `leather`).
+- **Teile** (bewegen sich wie bei der Basis): `mag`, `bolt`, `slide`, `cyl`, `hammer`, `lever`, `pump`, `cover`, `drum`, `trigger`, `belt` – und `rg` = **geladenes Geschoss** (Panzerfaust-Kopf, Rakete auf der Schiene): wird beim Nachladen von Hand aufgesetzt und fliegt als Geschoss.
+- **`info`:** `sight` (`type` `iron` | `peep` | `frame`, Höhe `y`, seitlich `x`, `rear`/`front` = f von Kimme/Korn, `eye` = Augenabstand hinter der Kimme), `grip` und `fore` = [f, y] der rechten/linken Hand, `muzzle`/`my` = Mündung, `launcher: true` für Panzerabwehr. Ohne `info` gelten die Werte der Basiswaffe.
+- **`from`:** optional ein vorhandenes Modell als Grundlage (`"from": "kar98"`), `kit` baut dann nur dazu (Zielfernrohr, Bajonett …).
+- **`round`:** optional das Geschoss im Flug (Rakete, Granate) – Bauschritte wie oben, Spitze nach +f. Ohne `round` fliegen die `rg`-Teile bzw. die Standard-Rakete.
+- Höchstens 900 Bauschritte. Faustregel: 30–120 Schritte ergeben eine Waffe im Detail der Spielwaffen.
+
+### 4.2a Eigenes Waffenmodell (OBJ)
 
 ```json
 "model": { "obj": "models/karabiner.obj", "fit": "base", "texture": "textures/karabiner.png" }
@@ -155,10 +200,11 @@ Für Waffen mit Geschoss (Basis z. B. `bazooka`, `panzerschreck`, `bazookam9`, `
 | `projectile.dmg` | 1–1000 | Explosionsschaden (Panzer bekommen zusätzlich Panzerabwehr-Schaden) |
 | `projectile.radius` | 0,5–20 | Explosionsradius (m) |
 | `projectile.grav` | 0–40 | Fallbeschleunigung (Flugbahn) |
-| `guided.turn` | 5–240 | **Lenkrakete:** folgt dem Fadenkreuz des Schützen, max. so viele Grad pro Sekunde |
+| `guided.turn` | 5–240 | **Lenkrakete:** dreht sich in die Blickrichtung des Schützen, max. so viele Grad pro Sekunde |
 | `guided.time` | 0,5–20 | so lange (s) wird gelenkt (Standard 6) |
+| `stats.vdmg` | 0–3000 | Schaden gegen Fahrzeuge (Panzerabwehr). Ohne Angabe: Wert der Basis |
 
-Lenkung gibt es nur bei Raketen (nicht bei Granatwerfern/Mörsern). Sie reißt ab, wenn der Schütze stirbt oder die Waffe wechselt. Langsame Raketen (40–70 m/s) lassen sich besser lenken.
+**So fühlt sich eine Lenkrakete an:** Nach dem Schuss fliegt die Kamera hinter der Rakete mit, die **Maus lenkt**, der Schütze bleibt stehen. Ein Treffer beendet den Flug (kurz an der Einschlagstelle, dann zurück zum Schützen). Stirbt der Schütze, wechselt er die Waffe oder steigt ein, reißt der Draht: die Rakete fliegt **gerade** weiter, die Kamera kehrt zurück. Im Mehrspieler meldet der lenkende Spieler den Flug an den Host, alle sehen dieselbe Bahn. Lenkung gibt es nur bei Raketen (nicht bei Granatwerfern/Mörsern); 50–80 m/s lassen sich gut lenken.
 
 ### 4.4 Waffen-Skins (umgefärbt)
 
@@ -210,7 +256,37 @@ Objekte benutzt du in Karten mit `"t": "prop"` (Abschnitt 6.3).
 | `stats` | `hp`, `maxF` (Höchstgeschwindigkeit m/s, 42 ≈ 150 km/h), `maxR` (rückwärts), `acc`, `brake`, `turn`, `roll`, `armor` (`light`, `medium`, `heavy`) |
 | `seats` | welche Sitze der Basis bleiben (Nummern aus `referenz/fahrzeuge.json`); der Fahrersitz muss dabei sein. Standard: alle |
 | `paint` | Lackfarbe `#rrggbb` (für Teile mit Material `paint`, auch beim Basis-Modell) |
-| `model` | optional: eigenes OBJ. **Nicht** für Fahrzeuge mit Turm (Panzer) – dort nur Werte und Lack |
+| `model` | optional: Baukasten (`kit`, empfohlen, auch für Panzer) oder eigenes OBJ (nicht für Panzer) |
+| `spawn` | `{ "perTeam": 1, "factions": ["de"] }` – so viele stehen **zu Rundenbeginn auf jeder Karte** an jeder Basis (0–4); `factions` optional: nur Teams dieser Fraktionen |
+| `seatPos` | je Sitz `[x, y, f]` oder `[x, y, f, Augenhöhe]` (oder `null` = wie Basis) – für eigene Karosserien |
+| `driverCam` | `[x, y, f]` Augenpunkt in der Fahrer-Zielansicht (rechte Maustaste) |
+
+**Abstellen während der Runde:** Admin-Panel → Welt → „Fahrzeug abstellen (vor dir)“ (Mehrspieler, alle sehen es), im Einzelspieler im Pausenmenü. Dort stehen alle Bodenfahrzeuge zur Wahl, Mod-Fahrzeuge zuerst.
+
+### 5a.1 Fahrzeug-Baukasten (`kit`)
+
+```json
+"model": { "kit": [ ["loft", "paint", [[0.5, [[0.9, 2.0], [0.9, -2.0], [-0.9, -2.0], [-0.9, 2.0]]], [0.9, [[0.7, 1.4], [0.7, -1.8], [-0.7, -1.8], [-0.7, 1.4]]]]],
+                    ["wheel", -0.84, 0.35, 1.38, 0.35, 0.28, { "steer": true, "hub": "#c9ccd1" }] ] }
+"model": { "from": "base", "kit": [ ["box", "paint", 0, 2.22, -0.25, 0.12, 0.62, 1.55, "turret"] ] }
+```
+
+Koordinaten wie beim Fahrzeug-OBJ: `x` rechts, `y` oben (Boden = 0), `f` vorwärts. Mit `"from": "base"` wird das Spielmodell der Basis gebaut und um deine Teile ergänzt (Anbauten, Zusatzpanzerung, Lampen); ohne `from` baust du die ganze Karosserie, Treffer-/Kollisionsbox kommt dann aus dem Modell (oder `"boxes": [[x0, y0, f0, x1, y1, f1]]`).
+
+| Schritt | Werte | Bedeutung |
+|---|---|---|
+| `box` | Material, x, y, f, Breite, Höhe, Länge, [Teil, Neigung, Gier, Rollen] | Quader |
+| `cyl` | Material, x, y, f, r, Länge, Achse (`"x"`/`"y"`/`"f"`/[rx, ry, rz]), [Teil, Segmente, r am Ende] | Zylinder |
+| `rod` | Material, [x, y, f], [x, y, f], r, [Teil, Segmente] | Stange |
+| `prof` | Material, [[f, y], …], Breite, [x, Teil, Fase] | Seitenprofil quer extrudiert (auch mit Radausschnitten) |
+| `plan` | Material, [[x, f], …], Höhe, y, [Teil, Fase] | Grundriss nach oben extrudiert |
+| `loft` | Material, [[y, [[x, f], …]], …], [Teil] | **Karosserie aus Querschnitten**: je Höhe ein Umriss, alle mit gleich vielen Punkten – ideal für Keilform, Haube, Heck |
+| `lathe` | Material, [[r, y], …], x, y, f, [Teil, Segmente, sx, sz] | Drehkörper um die Hochachse (Gusstürme, Lampen) |
+| `ell` | Material, x, y, f, Halbachse x, y, f, [Teil, Neigung] | Ellipsoid (Tank, Kotflügel) |
+| `wheel` | x, y, f, r, Breite, [{ `steer`, `spin`, `tire`, `hub`, `hubR` }] | drehendes Rad (`spin: false` = Laufrolle) |
+| `decal` | `star`/`cross`/`redstar`, x, y, f, Größe, Seite (`left`/`right`/`top`/`rear`/`front`), [Teil] | Hoheitszeichen |
+
+Materialien: `paint` (Lackfarbe), `dark`, `tire`, `steel`, `seat`, `canvas`, `planks`, `lamp`, `glass`, `trackL`/`trackR` (Ketten) oder `#rrggbb`. Teile: `hull` (Standard), `turret` (dreht mit dem Turm), `gun` (hebt sich mit dem Rohr). Höchstens 1800 Bauschritte.
 
 Fahrzeug-OBJ:
 - **Vorne = −Z**, oben +Y, Boden bei y = 0, Mitte des Fahrzeugs bei x = 0, z = 0. Meter. `scale` zum Anpassen.
@@ -308,12 +384,13 @@ Die Karte erscheint nach dem Aktivieren unter **„Eigene Karte“** in der Welt
 
 - Mods enthalten **nur Daten** (JSON, OBJ, Bilder) – kein Programmcode. Das hält Mitspieler sicher.
 - Max. 64 Waffen und 32 Karten je Mod, 16 aktive Mods, 3000 Objekte je Karte, 64 MB je ZIP.
-- Flugzeuge, Boote, neue Spielmodi, Soundeffekte oder Skripte gehen (noch) nicht. Fahrzeuge nur auf Basis vorhandener Bodenfahrzeuge.
+- Flugzeuge, Boote, neue Spielmodi, Soundeffekte oder Skripte gehen (noch) nicht. Fahrzeuge nur auf Basis vorhandener Bodenfahrzeuge (Fahrverhalten, Sitze, Bordwaffen kommen von der Basis).
 
 ## 8. Fehlersuche
 
 - **Prüfen** in der Mod-Liste zeigt alle Fehler mit Pfad, z. B. `weapons[1].stats.rpm: Zahl von 10 bis 3000`.
 - „Datei fehlt im Paket“: Pfad in `mod.json` muss genau zum Pfad im ZIP passen (Groß-/Kleinschreibung!).
-- Waffe sitzt schief in der Hand: `"fit": "base"` verwenden und das OBJ mit Lauf nach −Z exportieren (Blender: Export „Forward −Z, Up Y“).
+- Visier nicht in der Bildmitte: `info.sight` muss genau auf Kimme (`rear`, `x`, `y`) und Korn (`front`) zeigen.
+- Waffe sitzt schief in der Hand (OBJ): `"fit": "base"` verwenden und das OBJ mit Lauf nach −Z exportieren (Blender: Export „Forward −Z, Up Y“).
 - Karte ohne Spawns: bei `keepGenerated: false` mindestens je einen `spawnA` und `spawnB` setzen.
 - Änderst du eine installierte Mod, installiere die neue ZIP und hake sie statt der alten an (gleiche `id` darf nur einmal aktiv sein).

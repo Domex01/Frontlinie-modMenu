@@ -10,7 +10,10 @@
   "additionalProperties": false,
   "properties": {
     "format": {
-      "const": 1
+      "enum": [
+        1,
+        2
+      ]
     },
     "id": {
       "type": "string",
@@ -245,6 +248,12 @@
                 "maximum": 30,
                 "description": "Schrotstreuung (Grad)"
               },
+              "vdmg": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 3000,
+                "description": "Schaden gegen Fahrzeuge (Panzerabwehr; sonst 2 × Explosionsschaden)"
+              },
               "mode": {
                 "enum": [
                   "semi",
@@ -445,6 +454,177 @@
                   "typ89",
                   "doublebarrel"
                 ]
+              },
+              {
+                "type": "object",
+                "required": [
+                  "kit"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "kit": {
+                    "type": "array",
+                    "maxItems": 900,
+                    "items": {
+                      "type": "array",
+                      "prefixItems": [
+                        {
+                          "enum": [
+                            "box",
+                            "cyl",
+                            "cylX",
+                            "cylY",
+                            "prof",
+                            "rod",
+                            "sph",
+                            "torus",
+                            "lathe",
+                            "barrel",
+                            "frontPost",
+                            "rearNotch",
+                            "peep",
+                            "peepX",
+                            "trigGuard"
+                          ]
+                        }
+                      ]
+                    },
+                    "description": "Bauschritte, siehe MODDING.md 4.2"
+                  },
+                  "from": {
+                    "enum": [
+                      "pistol",
+                      "luger",
+                      "tt33",
+                      "revolver",
+                      "kar98",
+                      "mosin",
+                      "enfield",
+                      "springfield",
+                      "garand",
+                      "g43",
+                      "svt",
+                      "carbine",
+                      "thompson",
+                      "mp40",
+                      "ppsh",
+                      "sten",
+                      "grease",
+                      "stg44",
+                      "bar",
+                      "mg42",
+                      "bren",
+                      "dp28",
+                      "kar98s",
+                      "springs",
+                      "mosins",
+                      "enfields",
+                      "trenchgun",
+                      "bazooka",
+                      "panzerschreck",
+                      "m1919",
+                      "flak88gun",
+                      "m2flame",
+                      "fmw41",
+                      "roks3",
+                      "lifebuoy",
+                      "garandm7",
+                      "kar98gw",
+                      "m2mortar",
+                      "grw36",
+                      "bazookam9",
+                      "piat",
+                      "panzerfaust",
+                      "kar98zf41",
+                      "g43zf4",
+                      "svt40pu",
+                      "m1c",
+                      "arisaka99",
+                      "arisaka99s",
+                      "typ100",
+                      "typ99lmg",
+                      "nambu14",
+                      "fg42",
+                      "p38",
+                      "m1917",
+                      "nagant",
+                      "johnson",
+                      "delisle",
+                      "owen",
+                      "pps43",
+                      "lewis",
+                      "ptrd",
+                      "typ89",
+                      "doublebarrel"
+                    ]
+                  },
+                  "round": {
+                    "type": "array",
+                    "items": {
+                      "type": "array"
+                    }
+                  },
+                  "info": {
+                    "type": "object",
+                    "properties": {
+                      "sight": {
+                        "type": "object",
+                        "required": [
+                          "type",
+                          "y",
+                          "rear",
+                          "front",
+                          "eye"
+                        ],
+                        "properties": {
+                          "type": {
+                            "enum": [
+                              "iron",
+                              "peep",
+                              "frame"
+                            ]
+                          },
+                          "y": {
+                            "type": "number"
+                          },
+                          "x": {
+                            "type": "number"
+                          },
+                          "rear": {
+                            "type": "number"
+                          },
+                          "front": {
+                            "type": "number"
+                          },
+                          "eye": {
+                            "type": "number"
+                          }
+                        }
+                      },
+                      "grip": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        }
+                      },
+                      "fore": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        }
+                      },
+                      "muzzle": {
+                        "type": "number"
+                      },
+                      "my": {
+                        "type": "number"
+                      },
+                      "launcher": {
+                        "type": "boolean"
+                      }
+                    }
+                  }
+                }
               },
               {
                 "type": "object",
@@ -678,13 +858,100 @@
               }
             }
           },
-          "model": {
+          "spawn": {
             "type": "object",
             "required": [
-              "obj"
+              "perTeam"
             ],
+            "properties": {
+              "perTeam": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 4
+              },
+              "factions": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "us",
+                    "uk",
+                    "su",
+                    "de",
+                    "de_w",
+                    "us_w",
+                    "de_afk",
+                    "uk_d",
+                    "us_m",
+                    "jp"
+                  ]
+                }
+              }
+            }
+          },
+          "seatPos": {
+            "type": "array",
+            "items": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 4
+            }
+          },
+          "driverCam": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "model": {
+            "type": "object",
             "additionalProperties": false,
             "properties": {
+              "kit": {
+                "type": "array",
+                "maxItems": 1800,
+                "items": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "enum": [
+                        "box",
+                        "cyl",
+                        "rod",
+                        "prof",
+                        "plan",
+                        "lathe",
+                        "loft",
+                        "ell",
+                        "wheel",
+                        "decal"
+                      ]
+                    }
+                  ]
+                },
+                "description": "Bauschritte, siehe MODDING.md 5a.1"
+              },
+              "from": {
+                "const": "base"
+              },
+              "boxes": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 6,
+                  "maxItems": 6
+                }
+              },
               "obj": {
                 "type": "string"
               },

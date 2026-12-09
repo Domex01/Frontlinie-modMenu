@@ -1,32 +1,32 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "feldlager",
   "name": "Asset-Paket „Feldlager“",
-  "version": "1.0",
+  "version": "1.1",
   "author": "Claude für Dominik",
-  "description": "8 neue 3D-Objekte für eigene Karten – Funkstation, Lazarettzelt, Suchscheinwerfer, Feldküche, Fässerstapel, Tarnnetz, Wegweiser, Holzsperre – und die Karte „Feldlager“ als Schaufenster.",
+  "description": "9 detailreiche 3D-Objekte für eigene Karten: Funkstation (Klapptisch, Gerätesatz, Kurbelgenerator, abgespannter Mast), Sanitätszelt mit Trage, 60-cm-Scheinwerfer auf Lafette, Feldküche („Gulaschkanone“), Fässer auf Palette, Tarnnetz mit Laub, Wegweiser, Holz-Spanischer-Reiter und Panzerigel aus Stahlträgern – plus die Karte „Feldlager“.",
   "props": [
     {
       "id": "funkstation",
       "name": "Funkstation",
       "obj": "models/funkstation.obj",
-      "size": 6,
+      "size": 7,
       "collide": true,
       "material": "metal"
     },
     {
       "id": "lazarett",
-      "name": "Lazarettzelt",
-      "obj": "models/lazarett.obj",
-      "size": 6,
+      "name": "Sanitätszelt",
+      "obj": "models/sanitaetszelt.obj",
+      "size": 8.4,
       "collide": true,
       "material": "wood"
     },
     {
       "id": "scheinwerfer",
-      "name": "Suchscheinwerfer",
+      "name": "60-cm-Scheinwerfer",
       "obj": "models/scheinwerfer.obj",
-      "size": 1.6,
+      "size": 2.6,
       "collide": true,
       "material": "metal"
     },
@@ -34,15 +34,15 @@
       "id": "feldkueche",
       "name": "Feldküche",
       "obj": "models/feldkueche.obj",
-      "size": 3,
+      "size": 3.5,
       "collide": true,
       "material": "metal"
     },
     {
       "id": "faesser",
-      "name": "Fässerstapel",
+      "name": "Fässer auf Palette",
       "obj": "models/faesser.obj",
-      "size": 1.9,
+      "size": 3.1,
       "collide": true,
       "material": "metal"
     },
@@ -50,7 +50,7 @@
       "id": "tarnnetz",
       "name": "Tarnnetz",
       "obj": "models/tarnnetz.obj",
-      "size": 6.8,
+      "size": 7.4,
       "collide": false
     },
     {
@@ -58,17 +58,25 @@
       "name": "Wegweiser",
       "obj": "models/wegweiser.obj",
       "texture": "textures/wegweiser.png",
-      "size": 2.6,
+      "size": 2.9,
       "collide": true,
       "material": "wood"
     },
     {
       "id": "holzsperre",
-      "name": "Holz-Panzersperre",
+      "name": "Spanischer Reiter (Holz)",
       "obj": "models/holzsperre.obj",
-      "size": 2.2,
+      "size": 2.4,
       "collide": true,
       "material": "wood"
+    },
+    {
+      "id": "panzerigel",
+      "name": "Panzerigel (Stahl)",
+      "obj": "models/panzerigel.obj",
+      "size": 1.8,
+      "collide": true,
+      "material": "metal"
     }
   ],
   "maps": [
@@ -98,36 +106,36 @@
         {
           "t": "prop",
           "model": "lazarett",
-          "x": -40,
+          "x": -42,
           "z": -10,
           "ry": 90
         },
         {
           "t": "prop",
           "model": "funkstation",
-          "x": -46,
-          "z": 8,
+          "x": -47,
+          "z": 9,
           "ry": 0
         },
         {
           "t": "prop",
           "model": "feldkueche",
           "x": -32,
-          "z": 10,
+          "z": 11,
           "ry": 30
         },
         {
           "t": "prop",
           "model": "faesser",
-          "x": -34,
-          "z": -18,
+          "x": -33,
+          "z": -19,
           "ry": 0
         },
         {
           "t": "prop",
           "model": "tarnnetz",
           "x": -40,
-          "z": 14,
+          "z": 16,
           "ry": 0
         },
         {
@@ -141,76 +149,93 @@
           "t": "prop",
           "model": "wegweiser",
           "x": -24,
-          "z": 18,
+          "z": 19,
           "ry": 45
         },
         {
           "t": "prop",
           "model": "holzsperre",
-          "x": -20,
-          "z": 0,
+          "x": -19,
+          "z": 3,
           "ry": 0
         },
         {
           "t": "prop",
-          "model": "holzsperre",
-          "x": -20,
-          "z": 8,
+          "model": "panzerigel",
+          "x": -19,
+          "z": 10,
           "ry": 30
         },
         {
           "t": "prop",
-          "model": "holzsperre",
-          "x": -20,
-          "z": -8,
+          "model": "panzerigel",
+          "x": -19,
+          "z": -6,
           "ry": 60
+        },
+        {
+          "t": "prop",
+          "model": "holzsperre",
+          "x": -19,
+          "z": -13,
+          "ry": 20
         },
         {
           "t": "sandbags",
           "x": -22,
-          "z": -16,
+          "z": -17,
           "r": 1,
           "len": 4,
           "h": 1
         },
         {
           "t": "tent",
-          "x": -48,
-          "z": -22
+          "x": -49,
+          "z": -24
+        },
+        {
+          "t": "crate",
+          "x": -36,
+          "z": 4
+        },
+        {
+          "t": "cratestack",
+          "x": -50,
+          "z": -2
         },
         {
           "t": "prop",
           "model": "lazarett",
-          "x": 40,
+          "x": 42,
           "z": -10,
           "ry": 90
         },
         {
           "t": "prop",
           "model": "funkstation",
-          "x": 46,
-          "z": 8,
+          "x": 47,
+          "z": 9,
           "ry": 0
         },
         {
           "t": "prop",
           "model": "feldkueche",
           "x": 32,
-          "z": 10,
+          "z": 11,
           "ry": 30
         },
         {
           "t": "prop",
           "model": "faesser",
-          "x": 34,
-          "z": -18,
+          "x": 33,
+          "z": -19,
           "ry": 0
         },
         {
           "t": "prop",
           "model": "tarnnetz",
           "x": 40,
-          "z": 14,
+          "z": 16,
           "ry": 0
         },
         {
@@ -224,42 +249,59 @@
           "t": "prop",
           "model": "wegweiser",
           "x": 24,
-          "z": 18,
+          "z": 19,
           "ry": 45
         },
         {
           "t": "prop",
           "model": "holzsperre",
-          "x": 20,
-          "z": 0,
+          "x": 19,
+          "z": 3,
           "ry": 0
         },
         {
           "t": "prop",
-          "model": "holzsperre",
-          "x": 20,
-          "z": 8,
+          "model": "panzerigel",
+          "x": 19,
+          "z": 10,
           "ry": 30
         },
         {
           "t": "prop",
-          "model": "holzsperre",
-          "x": 20,
-          "z": -8,
+          "model": "panzerigel",
+          "x": 19,
+          "z": -6,
           "ry": 60
+        },
+        {
+          "t": "prop",
+          "model": "holzsperre",
+          "x": 19,
+          "z": -13,
+          "ry": 20
         },
         {
           "t": "sandbags",
           "x": 22,
-          "z": -16,
+          "z": -17,
           "r": 1,
           "len": 4,
           "h": 1
         },
         {
           "t": "tent",
-          "x": 48,
-          "z": -22
+          "x": 49,
+          "z": -24
+        },
+        {
+          "t": "crate",
+          "x": 36,
+          "z": 4
+        },
+        {
+          "t": "cratestack",
+          "x": 50,
+          "z": -2
         }
       ]
     }

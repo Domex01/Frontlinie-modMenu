@@ -2,6 +2,8 @@
 
 Hier liegen die Community-Mods für **Frontlinie 1944** und die Vorschläge der Spieler.
 
+Die Mods brauchen **Frontlinie 1944 ab v22** (Mod-Format 2: Baukasten-Modelle, Fahrzeug-Spawns, Lenkraketen mit Kamera).
+
 ## Im Spiel
 
 **Hauptmenü → Mods**
