@@ -2,6 +2,22 @@
   "format": 1,
   "mods": [
     {
+      "id": "kursk-xxl",
+      "name": "Kursk-Steppe XXL",
+      "version": "1.0",
+      "author": "Claude für Dominik",
+      "description": "Große Panzerkarte (400 × 400 m) in der Steppe bei Kursk: sanfte Hügel, eine Balka quer durch die Mitte, zwei Panzergräben mit Übergängen, Weizen- und Sonnenblumenfelder, ein Isba-Dorf je Seite, Windmühlen – und 14 Fahrzeuge pro Team.",
+      "file": "mods/kursk-xxl/kursk-xxl-1.0.zip",
+      "size": 18073,
+      "sha256": "797f7b3984d30c265b0fb387bb7a4fe30e567f28eb8c51e8a013aed220d41761",
+      "weapons": 0,
+      "maps": 1,
+      "props": 0,
+      "suggestion": null,
+      "created": "2026-12-09T21:29:33.462Z",
+      "updated": "2026-12-09T21:29:33.463Z"
+    },
+    {
       "id": "feldlager",
       "name": "Asset-Paket „Feldlager“",
       "version": "1.0",
@@ -98,5 +114,5 @@
       "updated": "2026-12-09T12:19:51.740Z"
     }
   ],
-  "updated": "2026-12-09T12:19:52.038Z"
+  "updated": "2026-12-09T21:29:33.463Z"
 }
