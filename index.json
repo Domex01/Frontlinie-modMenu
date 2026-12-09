@@ -2,6 +2,22 @@
   "format": 1,
   "mods": [
     {
+      "id": "kanalbruecke",
+      "name": "Kanalbrücke bei Nacht",
+      "version": "1.0",
+      "author": "Claude für Dominik",
+      "description": "Nachtkarte „Kanalbrücke“: Ein Kanal trennt zwei Dörfer, eine Stahlbrücke und zwei Holzstege sind die einzigen trockenen Übergänge, Bunker sichern beide Ufer. Dazu 6 Objekte für eigene Karten: Stahlbrücke, Brückengeländer, Fußgängersteg, Wasserfläche, Stacheldrahtrolle, Leuchtmast.",
+      "file": "mods/kanalbruecke/kanalbruecke-1.0.zip",
+      "size": 13988,
+      "sha256": "651083ae78607a01798e3c2b5f56b9a33d44ff4efc0f1df759be7edf4e7bb6ef",
+      "weapons": 0,
+      "maps": 1,
+      "props": 6,
+      "suggestion": null,
+      "created": "2026-12-09T21:29:43.273Z",
+      "updated": "2026-12-09T21:29:43.274Z"
+    },
+    {
       "id": "feldlager",
       "name": "Asset-Paket „Feldlager“",
       "version": "1.0",
@@ -98,5 +114,5 @@
       "updated": "2026-12-09T12:19:51.740Z"
     }
   ],
-  "updated": "2026-12-09T12:19:52.038Z"
+  "updated": "2026-12-09T21:29:43.274Z"
 }
