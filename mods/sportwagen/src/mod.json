@@ -2,9 +2,9 @@
   "format": 2,
   "id": "sportwagen",
   "name": "Sportwagen & Umbauten",
-  "version": "1.1",
+  "version": "1.2",
   "author": "Claude für Dominik",
-  "description": "Supersportwagen „Toro GT“ (Keilform, Mittelmotor, ~200 km/h), Rallye-Kübel mit Überrollbügel und Zusatzscheinwerfern, Renn-Krad mit Verkleidung und der schwere Sherman „Jumbo“ (M4A3E2) mit Zusatzpanzerung. Alle stehen zu Rundenbeginn auf jeder Karte an den Basen; dazu die Karte „Rennstrecke“.",
+  "description": "Supersportwagen „Toro GT“ (Keilform, Mittelmotor, ~165 km/h), Rallye-Kübel mit Überrollbügel und Zusatzscheinwerfern, Renn-Krad mit Verkleidung und der schwere Sherman „Jumbo“ (M4A3E2) mit Zusatzpanzerung. Toro, Rallye-Kübel und Renn-Krad stehen zu Rundenbeginn an jeder Basis – für beide Teams gleich; den Jumbo stellt der Admin bei Bedarf ab (Admin-Panel → Welt bzw. Pausenmenü). Dazu die Karte „Rennstrecke“.",
   "vehicles": [
     {
       "id": "toro",
@@ -36,9 +36,9 @@
       ],
       "stats": {
         "hp": 300,
-        "maxF": 55,
+        "maxF": 46,
         "maxR": 8,
-        "acc": 10,
+        "acc": 9,
         "brake": 22,
         "turn": 1.05,
         "roll": 1.0
@@ -1526,10 +1526,7 @@
         "brake": 14
       },
       "spawn": {
-        "perTeam": 1,
-        "factions": [
-          "de"
-        ]
+        "perTeam": 1
       },
       "model": {
         "from": "base",
@@ -1850,11 +1847,7 @@
         "hp": 160
       },
       "spawn": {
-        "perTeam": 1,
-        "factions": [
-          "us",
-          "uk"
-        ]
+        "perTeam": 1
       },
       "model": {
         "from": "base",
@@ -1977,10 +1970,7 @@
         "armor": "heavy"
       },
       "spawn": {
-        "perTeam": 1,
-        "factions": [
-          "us"
-        ]
+        "perTeam": 0
       },
       "model": {
         "from": "base",

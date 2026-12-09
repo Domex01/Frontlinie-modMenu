@@ -2,7 +2,7 @@
   "format": 2,
   "id": "raketenwerfer",
   "name": "Panzerabwehr-Arsenal 1943–45",
-  "version": "1.1",
+  "version": "1.2",
   "author": "Claude für Dominik",
   "description": "Fünf Panzerabwehrwaffen mit eigenen, detaillierten Modellen: M20 „Super-Bazooka“, Raketenpanzerbüchse 43 „Ofenrohr“, Panzerfaust 150, rückstoßfreie M18 (57 mm) und die drahtgelenkte X-7 „Rotkäppchen“ – nach dem Schuss lenkst du sie selbst, die Kamera fliegt mit.",
   "weapons": [
@@ -18,13 +18,13 @@
         "spreadAds": 0.25,
         "adsZoom": 1.5,
         "reserve": 3,
-        "vdmg": 760
+        "vdmg": 700
       },
       "projectile": {
         "speed": 104,
         "grav": 2.0,
-        "radius": 7.5,
-        "dmg": 185
+        "radius": 6.5,
+        "dmg": 175
       },
       "info": {
         "mv": 104,
@@ -622,8 +622,8 @@
       "projectile": {
         "speed": 105,
         "grav": 2.4,
-        "radius": 7.5,
-        "dmg": 170
+        "radius": 6.5,
+        "dmg": 165
       },
       "info": {
         "mv": 105,
@@ -1247,8 +1247,8 @@
       "projectile": {
         "speed": 82,
         "grav": 2.6,
-        "radius": 8.5,
-        "dmg": 195
+        "radius": 7.0,
+        "dmg": 180
       },
       "info": {
         "mv": 82,
@@ -1809,7 +1809,7 @@
       "name": "M18 rückstoßfrei 57 mm",
       "faction": "us",
       "stats": {
-        "dmg": 140,
+        "dmg": 110,
         "reload": 4.6,
         "reserve": 4,
         "move": 0.86,
@@ -1821,8 +1821,8 @@
       "projectile": {
         "speed": 340,
         "grav": 4.5,
-        "radius": 5.5,
-        "dmg": 140
+        "radius": 4.5,
+        "dmg": 110
       },
       "info": {
         "mv": 365,
@@ -2367,9 +2367,9 @@
       "name": "X-7 „Rotkäppchen“",
       "faction": "de",
       "stats": {
-        "dmg": 200,
-        "reload": 6.5,
-        "reserve": 2,
+        "dmg": 140,
+        "reload": 7.0,
+        "reserve": 1,
         "move": 0.78,
         "spreadHip": 2,
         "spreadAds": 0.1,
@@ -2379,12 +2379,12 @@
       "projectile": {
         "speed": 70,
         "grav": 0,
-        "radius": 6.5,
-        "dmg": 200
+        "radius": 5.0,
+        "dmg": 140
       },
       "guided": {
         "turn": 55,
-        "time": 14
+        "time": 10
       },
       "info": {
         "mv": 98,

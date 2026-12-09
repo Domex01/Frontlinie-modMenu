@@ -30,6 +30,15 @@ Dieses Repo gehört zu Dominiks Spiel „Frontlinie 1944“. Deine Aufgabe: offe
 5. Nach dem Merge (bei einem späteren Lauf): Issues mit `entwurf`, deren PR gemerged ist → `entwurf` entfernen, `gebaut` setzen, kurzer Dank-Kommentar („jetzt im Spiel unter Mods → Galerie“).
 6. Am Ende: kurze Zusammenfassung des Laufs (gebaut / Rückfragen / abgelehnt).
 
+## Fairness (meist spielen nur wenige Leute)
+
+- Keine Mod darf eine Runde allein entscheiden. Grenzen, wenn der Vorschlag nichts anderes begründet:
+  - Explosivwaffen: `projectile.radius` ≤ 7, `projectile.dmg` ≤ 180, Reserve ≤ 3.
+  - Lenkraketen: `dmg` ≤ 150, Radius ≤ 5, Reserve ≤ 1, `guided.time` ≤ 10.
+- Fahrzeuge mit `spawn` müssen für **beide Teams gleich** sein, also kein `factions`, das nur einer Seite etwas gibt. Schwere Panzer und alles über ~45 m/s (`maxF`) bekommt `perTeam: 0`. Der Admin stellt sie bei Bedarf ab.
+- Karten: Basen symmetrisch (gleich weit von Zielen und Mitte, gleiche Höhe, keine Basis mit Blick von oben auf die andere). An Hängen die Basen quer zum Hang legen. Viele Objekte sind ok (ab v24 werden sie zusammengefasst). Ältere Spielstände: Teile gleicher Farbe im OBJ unter einem `o`-Namen.
+- Nicht nur Krieg: Vorschläge zu Freizeit, Sport, Landleben, Rennen, Nachbauten echter Orte sind ausdrücklich erwünscht und genauso „machbar“.
+
 ## Qualität
 
 - Werte im Rahmen der Basiswaffe halten (Balance): selten mehr als ±30 % ohne Grund aus dem Vorschlag.

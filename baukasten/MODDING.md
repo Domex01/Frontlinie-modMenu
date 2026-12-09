@@ -234,7 +234,7 @@ Eine Waffe mit vorhandenem Modell, aber anderen Farben – als eigene Waffe:
 
 Farben je Teil über `usemtl`: Namen aus `referenz/objekt-materialien.json` (`wood`, `woodDark`, `stone`, `concrete`, `brick`, `metal`, `rust`, `olive`, `roof`, `cloth`, `canvas`, `glass`, `sand`, `white`, `black`, `red`, `green`) oder `#rrggbb`.
 
-Objekte benutzt du in Karten mit `"t": "prop"` (Abschnitt 6.3).
+Objekte benutzt du in Karten mit `"t": "prop"` (Abschnitt 6.3). Ab Spielversion 24 fasst das Spiel alle Mod-Objekte einer Karte je Farbe zusammen – auch Hunderte Objekte (Obstreihen, Zäune) kosten dann kaum Leistung. Für ältere Versionen: Teile gleicher Farbe im OBJ unter einem Namen (`o`) zusammenfassen.
 
 ## 5a. Fahrzeuge (`vehicles`)
 
@@ -347,7 +347,8 @@ Eine Mod-Karte startet immer mit einer **erzeugten Welt** (wie „Zufallskarte�
 
 - Meter. Kartenmitte = `x 0, z 0`. **+X = Osten, −X = Westen, −Z = Norden, +Z = Süden.**
 - Erlaubt: `|x|` und `|z|` kleiner als halbe Kartengröße − 1 (bei `medium` also ±99). Halte 10 m Abstand zum Rand (dort ist der Wall).
-- Team A (Alliierte) spawnt standardmäßig im Westen, Team B (Achse) im Osten.
+- Team A (Alliierte) spawnt standardmäßig im Westen, Team B (Achse) im Osten. Du kannst die Basen auch nach Norden/Süden legen (`spawnA` im Norden, `spawnB` im Süden oder umgekehrt) – ab Spielversion 24 stellt das Spiel die Start-Fahrzeuge (`spawn`) dann vor diese Basen.
+- **Fairness:** Beide Basen sollten gleich weit von der Mitte bzw. den Zielen entfernt sein und auf gleicher Höhe liegen (keine Basis auf dem Hügel über der anderen). Bei Hängen die Basen quer zum Hang legen.
 - Die Höhe (y) setzt das Spiel selbst auf den Boden. Gebäude ebnen den Boden darunter automatisch ein (`"flat": false` verhindert das).
 
 ### 6.2 Spiel-Objekte

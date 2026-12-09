@@ -1,0 +1,1001 @@
+{
+  "format": 2,
+  "id": "freizeit",
+  "name": "Freizeit & Dorfleben",
+  "version": "1.0",
+  "author": "Claude für Dominik",
+  "description": "Nichts mit Krieg: ein runder Kleinwagen (ca. 95 km/h), Fußballtore, Basketballkorb, Tischtennisplatte, Sitzbänke, Sonnenschirm mit Tisch, Grill und Spielplatz – und die Karte „Sportplatz“ mit Fußballfeld und Kabinen zum Verstecken, Fangen und Rennen.",
+  "vehicles": [
+    {
+      "id": "kleinwagen",
+      "base": "jeep",
+      "name": "Kleinwagen",
+      "paint": "#6fa8c8",
+      "seats": [
+        0,
+        2
+      ],
+      "seatPos": [
+        [
+          -0.27,
+          -0.24,
+          -0.32,
+          1.12
+        ],
+        [
+          0.27,
+          -0.24,
+          -0.32,
+          1.12
+        ]
+      ],
+      "driverCam": [
+        -0.27,
+        1.05,
+        -0.34
+      ],
+      "stats": {
+        "hp": 260,
+        "maxF": 26,
+        "maxR": 6,
+        "acc": 4.5,
+        "brake": 12,
+        "turn": 1.1,
+        "roll": 1.0
+      },
+      "spawn": {
+        "perTeam": 1
+      },
+      "model": {
+        "kit": [
+          [
+            "loft",
+            "paint",
+            [
+              [
+                0.22,
+                [
+                  [
+                    0.45,
+                    1.5
+                  ],
+                  [
+                    0.66,
+                    1.3
+                  ],
+                  [
+                    0.68,
+                    -1.3
+                  ],
+                  [
+                    0.5,
+                    -1.5
+                  ],
+                  [
+                    -0.5,
+                    -1.5
+                  ],
+                  [
+                    -0.68,
+                    -1.3
+                  ],
+                  [
+                    -0.66,
+                    1.3
+                  ],
+                  [
+                    -0.45,
+                    1.5
+                  ]
+                ]
+              ],
+              [
+                0.5,
+                [
+                  [
+                    0.52,
+                    1.55
+                  ],
+                  [
+                    0.7,
+                    1.32
+                  ],
+                  [
+                    0.7,
+                    -1.35
+                  ],
+                  [
+                    0.55,
+                    -1.55
+                  ],
+                  [
+                    -0.55,
+                    -1.55
+                  ],
+                  [
+                    -0.7,
+                    -1.35
+                  ],
+                  [
+                    -0.7,
+                    1.32
+                  ],
+                  [
+                    -0.52,
+                    1.55
+                  ]
+                ]
+              ],
+              [
+                0.78,
+                [
+                  [
+                    0.48,
+                    1.35
+                  ],
+                  [
+                    0.66,
+                    1.15
+                  ],
+                  [
+                    0.66,
+                    -1.35
+                  ],
+                  [
+                    0.5,
+                    -1.5
+                  ],
+                  [
+                    -0.5,
+                    -1.5
+                  ],
+                  [
+                    -0.66,
+                    -1.35
+                  ],
+                  [
+                    -0.66,
+                    1.15
+                  ],
+                  [
+                    -0.48,
+                    1.35
+                  ]
+                ]
+              ]
+            ]
+          ],
+          [
+            "loft",
+            "glass",
+            [
+              [
+                0.78,
+                [
+                  [
+                    0.55,
+                    0.62
+                  ],
+                  [
+                    0.64,
+                    0.45
+                  ],
+                  [
+                    0.64,
+                    -1.05
+                  ],
+                  [
+                    0.5,
+                    -1.25
+                  ],
+                  [
+                    -0.5,
+                    -1.25
+                  ],
+                  [
+                    -0.64,
+                    -1.05
+                  ],
+                  [
+                    -0.64,
+                    0.45
+                  ],
+                  [
+                    -0.55,
+                    0.62
+                  ]
+                ]
+              ],
+              [
+                1.22,
+                [
+                  [
+                    0.45,
+                    0.15
+                  ],
+                  [
+                    0.54,
+                    0.05
+                  ],
+                  [
+                    0.54,
+                    -0.85
+                  ],
+                  [
+                    0.44,
+                    -0.98
+                  ],
+                  [
+                    -0.44,
+                    -0.98
+                  ],
+                  [
+                    -0.54,
+                    -0.85
+                  ],
+                  [
+                    -0.54,
+                    0.05
+                  ],
+                  [
+                    -0.45,
+                    0.15
+                  ]
+                ]
+              ]
+            ]
+          ],
+          [
+            "loft",
+            "#efe9d8",
+            [
+              [
+                1.21,
+                [
+                  [
+                    0.44,
+                    0.13
+                  ],
+                  [
+                    0.53,
+                    0.04
+                  ],
+                  [
+                    0.53,
+                    -0.84
+                  ],
+                  [
+                    0.43,
+                    -0.96
+                  ],
+                  [
+                    -0.43,
+                    -0.96
+                  ],
+                  [
+                    -0.53,
+                    -0.84
+                  ],
+                  [
+                    -0.53,
+                    0.04
+                  ],
+                  [
+                    -0.44,
+                    0.13
+                  ]
+                ]
+              ],
+              [
+                1.26,
+                [
+                  [
+                    0.38,
+                    0.06
+                  ],
+                  [
+                    0.47,
+                    0.0
+                  ],
+                  [
+                    0.47,
+                    -0.8
+                  ],
+                  [
+                    0.38,
+                    -0.9
+                  ],
+                  [
+                    -0.38,
+                    -0.9
+                  ],
+                  [
+                    -0.47,
+                    -0.8
+                  ],
+                  [
+                    -0.47,
+                    0.0
+                  ],
+                  [
+                    -0.38,
+                    0.06
+                  ]
+                ]
+              ]
+            ]
+          ],
+          [
+            "rod",
+            "paint",
+            [
+              -0.62,
+              0.8,
+              0.6
+            ],
+            [
+              -0.52,
+              1.21,
+              0.1
+            ],
+            0.025
+          ],
+          [
+            "rod",
+            "paint",
+            [
+              -0.62,
+              0.8,
+              -1.2
+            ],
+            [
+              -0.5,
+              1.21,
+              -0.9
+            ],
+            0.03
+          ],
+          [
+            "cyl",
+            "lamp",
+            -0.46,
+            0.66,
+            1.5,
+            0.085,
+            0.06,
+            "f",
+            null,
+            14
+          ],
+          [
+            "box",
+            "#b01414",
+            -0.5,
+            0.62,
+            -1.55,
+            0.1,
+            0.12,
+            0.03
+          ],
+          [
+            "box",
+            "steel",
+            -0.3,
+            0.36,
+            1.62,
+            0.5,
+            0.05,
+            0.05
+          ],
+          [
+            "box",
+            "steel",
+            -0.3,
+            0.36,
+            -1.6,
+            0.5,
+            0.05,
+            0.05
+          ],
+          [
+            "wheel",
+            -0.6,
+            0.27,
+            1.05,
+            0.27,
+            0.16,
+            {
+              "steer": true,
+              "hub": "#d0d2d4",
+              "hubR": 0.62
+            }
+          ],
+          [
+            "wheel",
+            -0.6,
+            0.27,
+            -1.0,
+            0.27,
+            0.16,
+            {
+              "hub": "#d0d2d4",
+              "hubR": 0.62
+            }
+          ],
+          [
+            "box",
+            "seat",
+            -0.27,
+            0.45,
+            -0.35,
+            0.44,
+            0.1,
+            0.46
+          ],
+          [
+            "box",
+            "seat",
+            -0.27,
+            0.72,
+            -0.62,
+            0.44,
+            0.5,
+            0.08,
+            null,
+            0.2
+          ],
+          [
+            "rod",
+            "paint",
+            [
+              0.62,
+              0.8,
+              0.6
+            ],
+            [
+              0.52,
+              1.21,
+              0.1
+            ],
+            0.025
+          ],
+          [
+            "rod",
+            "paint",
+            [
+              0.62,
+              0.8,
+              -1.2
+            ],
+            [
+              0.5,
+              1.21,
+              -0.9
+            ],
+            0.03
+          ],
+          [
+            "cyl",
+            "lamp",
+            0.46,
+            0.66,
+            1.5,
+            0.085,
+            0.06,
+            "f",
+            null,
+            14
+          ],
+          [
+            "box",
+            "#b01414",
+            0.5,
+            0.62,
+            -1.55,
+            0.1,
+            0.12,
+            0.03
+          ],
+          [
+            "box",
+            "steel",
+            0.3,
+            0.36,
+            1.62,
+            0.5,
+            0.05,
+            0.05
+          ],
+          [
+            "box",
+            "steel",
+            0.3,
+            0.36,
+            -1.6,
+            0.5,
+            0.05,
+            0.05
+          ],
+          [
+            "wheel",
+            0.6,
+            0.27,
+            1.05,
+            0.27,
+            0.16,
+            {
+              "steer": true,
+              "hub": "#d0d2d4",
+              "hubR": 0.62
+            }
+          ],
+          [
+            "wheel",
+            0.6,
+            0.27,
+            -1.0,
+            0.27,
+            0.16,
+            {
+              "hub": "#d0d2d4",
+              "hubR": 0.62
+            }
+          ],
+          [
+            "box",
+            "seat",
+            0.27,
+            0.45,
+            -0.35,
+            0.44,
+            0.1,
+            0.46
+          ],
+          [
+            "box",
+            "seat",
+            0.27,
+            0.72,
+            -0.62,
+            0.44,
+            0.5,
+            0.08,
+            null,
+            0.2
+          ],
+          [
+            "box",
+            "dark",
+            0,
+            0.3,
+            0,
+            1.2,
+            0.05,
+            2.6
+          ],
+          [
+            "box",
+            "dark",
+            0,
+            0.82,
+            0.45,
+            1.2,
+            0.1,
+            0.22
+          ],
+          [
+            "cyl",
+            "dark",
+            -0.27,
+            0.84,
+            0.28,
+            0.16,
+            0.02,
+            [
+              -1.2,
+              0,
+              0
+            ],
+            null,
+            18
+          ],
+          [
+            "box",
+            "steel",
+            0,
+            0.62,
+            1.555,
+            0.3,
+            0.05,
+            0.02
+          ],
+          [
+            "box",
+            "dark",
+            0,
+            0.78,
+            -1.45,
+            0.55,
+            0.02,
+            0.3,
+            null,
+            0.3
+          ]
+        ]
+      }
+    }
+  ],
+  "props": [
+    {
+      "id": "fussballtor",
+      "name": "Fußballtor",
+      "obj": "models/fussballtor.obj",
+      "size": 7.6,
+      "collide": true,
+      "material": "metal"
+    },
+    {
+      "id": "basketball",
+      "name": "Basketballkorb",
+      "obj": "models/basketball.obj",
+      "size": 3.6,
+      "collide": true,
+      "material": "metal"
+    },
+    {
+      "id": "tischtennis",
+      "name": "Tischtennisplatte",
+      "obj": "models/tischtennis.obj",
+      "size": 2.8,
+      "collide": true,
+      "material": "wood"
+    },
+    {
+      "id": "sitzbank",
+      "name": "Sitzbank",
+      "obj": "models/sitzbank.obj",
+      "size": 1.9,
+      "collide": true,
+      "material": "wood"
+    },
+    {
+      "id": "sonnenschirm",
+      "name": "Sonnenschirm mit Tisch",
+      "obj": "models/sonnenschirm.obj",
+      "size": 2.8,
+      "collide": true,
+      "material": "metal"
+    },
+    {
+      "id": "grill",
+      "name": "Grill",
+      "obj": "models/grill.obj",
+      "size": 1.3,
+      "collide": true,
+      "material": "metal"
+    },
+    {
+      "id": "spielplatz",
+      "name": "Schaukel und Rutsche",
+      "obj": "models/spielplatz.obj",
+      "size": 6.4,
+      "collide": true,
+      "material": "wood"
+    },
+    {
+      "id": "spielfeld",
+      "name": "Fußballfeld (Rasen + Linien)",
+      "obj": "models/spielfeld.obj",
+      "size": 70,
+      "collide": false
+    }
+  ],
+  "maps": [
+    {
+      "id": "sportplatz",
+      "name": "Sportplatz",
+      "theme": "normandy",
+      "size": 150,
+      "seed": 7,
+      "time": "day",
+      "weather": "clear",
+      "keepGenerated": false,
+      "heightmap": {
+        "image": "maps/sportplatz.png",
+        "min": 0,
+        "max": 6,
+        "mode": "replace"
+      },
+      "objects": [
+        {
+          "t": "spawnA",
+          "x": -8,
+          "z": -62
+        },
+        {
+          "t": "spawnA",
+          "x": 0,
+          "z": -62
+        },
+        {
+          "t": "spawnA",
+          "x": 8,
+          "z": -62
+        },
+        {
+          "t": "spawnB",
+          "x": -8,
+          "z": 62
+        },
+        {
+          "t": "spawnB",
+          "x": 0,
+          "z": 62
+        },
+        {
+          "t": "spawnB",
+          "x": 8,
+          "z": 62
+        },
+        {
+          "t": "spawnDM",
+          "x": -40,
+          "z": 0
+        },
+        {
+          "t": "spawnDM",
+          "x": 40,
+          "z": 0
+        },
+        {
+          "t": "spawnDM",
+          "x": 0,
+          "z": -30
+        },
+        {
+          "t": "spawnDM",
+          "x": 0,
+          "z": 30
+        },
+        {
+          "t": "flagA",
+          "x": -30,
+          "z": -35
+        },
+        {
+          "t": "flagB",
+          "x": 30,
+          "z": 35
+        },
+        {
+          "t": "hq",
+          "x": 0,
+          "z": 0
+        },
+        {
+          "t": "prop",
+          "model": "spielfeld",
+          "x": 0,
+          "z": 0,
+          "ry": 0,
+          "flat": true
+        },
+        {
+          "t": "prop",
+          "model": "fussballtor",
+          "x": 0,
+          "z": -34,
+          "ry": 0
+        },
+        {
+          "t": "prop",
+          "model": "fussballtor",
+          "x": 0,
+          "z": 34,
+          "ry": 180
+        },
+        {
+          "t": "prop",
+          "model": "basketball",
+          "x": -42,
+          "z": -14,
+          "ry": 90
+        },
+        {
+          "t": "prop",
+          "model": "basketball",
+          "x": -42,
+          "z": 14,
+          "ry": 270
+        },
+        {
+          "t": "prop",
+          "model": "tischtennis",
+          "x": 40,
+          "z": -10,
+          "ry": 0
+        },
+        {
+          "t": "prop",
+          "model": "tischtennis",
+          "x": 40,
+          "z": 10,
+          "ry": 0
+        },
+        {
+          "t": "prop",
+          "model": "spielplatz",
+          "x": -40,
+          "z": 40,
+          "ry": 0
+        },
+        {
+          "t": "prop",
+          "model": "grill",
+          "x": 44,
+          "z": 42,
+          "ry": 0
+        },
+        {
+          "t": "prop",
+          "model": "sonnenschirm",
+          "x": 30,
+          "z": 50,
+          "ry": 0
+        },
+        {
+          "t": "prop",
+          "model": "sonnenschirm",
+          "x": 38,
+          "z": 56,
+          "ry": 30
+        },
+        {
+          "t": "prop",
+          "model": "sonnenschirm",
+          "x": 24,
+          "z": 56,
+          "ry": 60
+        },
+        {
+          "t": "prop",
+          "model": "sitzbank",
+          "x": -24,
+          "z": -44,
+          "ry": 0
+        },
+        {
+          "t": "prop",
+          "model": "sitzbank",
+          "x": 24,
+          "z": -44,
+          "ry": 0
+        },
+        {
+          "t": "prop",
+          "model": "sitzbank",
+          "x": -24,
+          "z": 44,
+          "ry": 180
+        },
+        {
+          "t": "prop",
+          "model": "sitzbank",
+          "x": 24,
+          "z": 44,
+          "ry": 180
+        },
+        {
+          "t": "prop",
+          "model": "sitzbank",
+          "x": -36,
+          "z": 0,
+          "ry": 90
+        },
+        {
+          "t": "prop",
+          "model": "sitzbank",
+          "x": 36,
+          "z": 0,
+          "ry": 270
+        },
+        {
+          "t": "house",
+          "x": 0,
+          "z": -52,
+          "r": 0,
+          "w": 14,
+          "d": 8,
+          "f": 1,
+          "roof": "flat",
+          "s": "plaster"
+        },
+        {
+          "t": "house",
+          "x": 0,
+          "z": 52,
+          "r": 2,
+          "w": 14,
+          "d": 8,
+          "f": 1,
+          "roof": "flat",
+          "s": "plaster"
+        },
+        {
+          "t": "house",
+          "x": -55,
+          "z": -50,
+          "r": 1,
+          "w": 10,
+          "d": 9,
+          "f": 2,
+          "roof": "gable",
+          "s": "plasterWhite"
+        },
+        {
+          "t": "house",
+          "x": 55,
+          "z": 50,
+          "r": 3,
+          "w": 10,
+          "d": 9,
+          "f": 2,
+          "roof": "gable",
+          "s": "plasterWhite"
+        },
+        {
+          "t": "tree",
+          "x": -50,
+          "z": -30,
+          "s": 1.1
+        },
+        {
+          "t": "tree",
+          "x": -50,
+          "z": 0,
+          "s": 1.1
+        },
+        {
+          "t": "tree",
+          "x": -50,
+          "z": 30,
+          "s": 1.1
+        },
+        {
+          "t": "tree",
+          "x": 50,
+          "z": -30,
+          "s": 1.1
+        },
+        {
+          "t": "tree",
+          "x": 50,
+          "z": 0,
+          "s": 1.1
+        },
+        {
+          "t": "tree",
+          "x": 50,
+          "z": 30,
+          "s": 1.1
+        },
+        {
+          "t": "hedge",
+          "x": 0,
+          "z": -46,
+          "r": 0,
+          "len": 60,
+          "h": 1.6
+        },
+        {
+          "t": "hedge",
+          "x": 0,
+          "z": 46,
+          "r": 0,
+          "len": 60,
+          "h": 1.6
+        }
+      ]
+    }
+  ]
+}
