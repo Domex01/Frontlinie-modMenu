@@ -16,9 +16,9 @@ Dieses Repo gehört zu Dominiks Spiel „Frontlinie 1944“. Deine Aufgabe: offe
 1. Lies `baukasten/MODDING.md` und die Dateien in `baukasten/referenz/`. Nur dort aufgeführte IDs, Typen und Werte verwenden.
 2. Offene Issues mit Label `vorschlag` **ohne** `in-arbeit`, `entwurf`, `gebaut`, `rueckfrage`, `abgelehnt` – älteste zuerst.
 3. Je Vorschlag entscheiden:
-   - **Machbar** (Waffe auf Basis einer vorhandenen – auch Raketen/Lenkraketen und Waffen-Skins –, Fahrzeug auf Basis eines vorhandenen Typs, Uniform-/Lackierungs-Skins, Karte, 3D-Objekt, Mischung) → bauen. Mod-Fahrzeuge erscheinen nur auf Karten, die sie platzieren – liefere bei Fahrzeug-Vorschlägen deshalb eine passende Karte mit.
+   - **Machbar** (Waffe auf Basis einer vorhandenen – auch Raketen/Lenkraketen und Waffen-Skins –, Fahrzeug auf Basis eines vorhandenen Typs, Uniform-/Lackierungs-Skins, Karte, 3D-Objekt, Mischung) → bauen. Fahrzeuge bekommen `spawn`, dann stehen sie zu Rundenbeginn auf jeder Karte.
    - **Unklar** → Kommentar mit 1–3 konkreten Fragen, Label `rueckfrage`. Antwortet der Ersteller, entferne `rueckfrage` beim nächsten Lauf und baue.
-   - **Mit Mods nicht möglich** (neue Fahrzeug-Grundtypen ohne passende Basis, Fahrzeuge auf normalen Karten spawnen, Spielmodi, Sounds, Code, Änderungen am Spiel selbst) → Kommentar „geht mit Mods (noch) nicht, weil …“, Label `abgelehnt`, Issue offen lassen (Dominik entscheidet, ob er es ins Spiel einbaut).
+   - **Mit Mods nicht möglich** (neue Fahrzeug-Grundtypen ohne passende Basis, Flugzeuge/Boote, Spielmodi, Soundeffekte, Code, Änderungen am Spiel selbst; Musik gehört nicht in Mods – dafür hat das Spiel ab v23 die Musik-Galerie) → Kommentar „geht mit Mods (noch) nicht, weil …“, Label `abgelehnt`, Issue offen lassen (Dominik entscheidet, ob er es ins Spiel einbaut).
 4. Bauen:
    - Label `in-arbeit` setzen.
    - Mod-ID: kurz und eindeutig (`a–z 0–9 -`), nicht schon in `mods/` vorhanden.
