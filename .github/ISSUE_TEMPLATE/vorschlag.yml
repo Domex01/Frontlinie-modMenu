@@ -1,0 +1,35 @@
+name: Mod-Vorschlag
+description: Schlag eine Waffe, Karte, ein 3D-Objekt oder eine Spielidee für Frontlinie 1944 vor
+title: "[Vorschlag] "
+labels: ["vorschlag"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Danke für deinen Vorschlag! Claude liest neue Vorschläge regelmäßig, baut daraus eine Mod und legt sie als Entwurf ab.
+        Sobald der Server-Besitzer sie freigibt, erscheint sie im Spiel unter **Mods → Galerie**.
+        Vorschläge sind öffentlich – bitte keine persönlichen Daten.
+  - type: dropdown
+    id: art
+    attributes:
+      label: Art
+      options:
+        - Waffe
+        - Karte
+        - 3D-Objekt
+        - Mehreres / Paket
+        - Sonstiges (Spielidee)
+    validations:
+      required: true
+  - type: textarea
+    id: beschreibung
+    attributes:
+      label: Beschreibung
+      description: Was genau? Werte (Schaden, Feuerrate, Magazin), Aussehen, Klasse, Welt, Größe, Objekte auf der Karte …
+      placeholder: "z. B. Eine MP 40 mit 64-Schuss-Trommel, etwas langsamer, für die Sturm-Klasse."
+    validations:
+      required: true
+  - type: input
+    id: spieler
+    attributes:
+      label: Spielername (optional)

@@ -1,0 +1,119 @@
+{
+  "format": 1,
+  "id": "raketenwerfer",
+  "name": "Raketenwerfer-Arsenal",
+  "version": "1.0",
+  "author": "Claude für Dominik",
+  "description": "Vier neue Panzerabwehrwaffen für den Pionier: Super-Bazooka, Panzerfaust 150, Raketen-Vierling und der drahtgelenkte Lenkraketenwerfer X-7, der deinem Fadenkreuz folgt.",
+  "weapons": [
+    {
+      "id": "super_bazooka",
+      "base": "bazookam9",
+      "name": "Super-Bazooka M20",
+      "faction": "us",
+      "stats": {
+        "reload": 3.6,
+        "reserve": 4,
+        "adsZoom": 1.8,
+        "move": 0.82
+      },
+      "projectile": {
+        "speed": 95,
+        "dmg": 210,
+        "radius": 5.5
+      },
+      "info": {
+        "caliber": "89-mm-Raketengranate",
+        "country": "USA",
+        "year": 1945,
+        "desc": "Größeres Kaliber, schnellere Rakete, mehr Wucht gegen Panzer und Deckung – dafür schwerer."
+      }
+    },
+    {
+      "id": "pf150",
+      "base": "panzerfaust",
+      "name": "Panzerfaust 150",
+      "faction": "de",
+      "stats": {
+        "reserve": 4,
+        "reload": 2.6,
+        "spreadAds": 0.35,
+        "adsZoom": 1.3
+      },
+      "projectile": {
+        "speed": 82,
+        "dmg": 200,
+        "radius": 5
+      },
+      "info": {
+        "caliber": "106-mm-Hohlladung",
+        "country": "Deutschland",
+        "year": 1945,
+        "desc": "Nachladbare Panzerfaust mit höherer Geschwindigkeit und Reichweite."
+      }
+    },
+    {
+      "id": "vierling",
+      "base": "bazooka",
+      "name": "Raketen-Vierling",
+      "stats": {
+        "mag": 4,
+        "reserve": 8,
+        "rpm": 110,
+        "reload": 6.5,
+        "spreadAds": 1.2,
+        "spreadHip": 4,
+        "recoilV": 4.5,
+        "move": 0.78
+      },
+      "projectile": {
+        "speed": 80,
+        "dmg": 115,
+        "radius": 4
+      },
+      "model": {
+        "obj": "models/vierling.obj",
+        "fit": "base"
+      },
+      "info": {
+        "caliber": "4 × 60-mm-Rakete",
+        "country": "Versuchsmuster",
+        "year": 1945,
+        "desc": "Vier Rohre, vier Raketen kurz hintereinander – ideal gegen Gruppen und leichte Fahrzeuge, langes Nachladen."
+      }
+    },
+    {
+      "id": "lenkrakete_x7",
+      "base": "panzerschreck",
+      "name": "Lenkraketenwerfer X-7",
+      "stats": {
+        "reload": 5,
+        "reserve": 3,
+        "adsZoom": 2.2,
+        "adsTime": 0.6,
+        "move": 0.8,
+        "spreadAds": 0.1
+      },
+      "projectile": {
+        "speed": 42,
+        "dmg": 240,
+        "radius": 5,
+        "grav": 0
+      },
+      "guided": {
+        "turn": 75,
+        "time": 9
+      },
+      "model": {
+        "obj": "models/x7.obj",
+        "fit": "base"
+      },
+      "info": {
+        "caliber": "Drahtgelenkte Panzerabwehrrakete",
+        "country": "Deutschland (Versuch)",
+        "year": 1945,
+        "desc": "Die Rakete folgt deinem Fadenkreuz, solange du zielst und die Waffe in der Hand hältst – auch um Ecken. Langsam, aber verheerend."
+      }
+    }
+  ]
+}

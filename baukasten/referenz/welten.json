@@ -1,0 +1,226 @@
+{
+  "welten": [
+    {
+      "id": "normandy",
+      "name": "Normandie-Dorf",
+      "desc": "Heckenlandschaft, Steinhäuser und eine Dorfkirche.",
+      "festeGroesse": null,
+      "zeit": "day",
+      "wetter": "clear",
+      "hausStile": [
+        "stone",
+        "plaster",
+        "plasterWhite"
+      ]
+    },
+    {
+      "id": "stalingrad",
+      "name": "Stalingrad-Ruinen",
+      "desc": "Zerbombte Häuserblocks, Krater und Trümmer.",
+      "festeGroesse": null,
+      "zeit": "dusk",
+      "wetter": "overcast",
+      "hausStile": [
+        "brick",
+        "plasterGrey",
+        "brick"
+      ]
+    },
+    {
+      "id": "africa",
+      "name": "Nordafrika-Wüste",
+      "desc": "Oasendorf mit Flachdächern, Dünen und Felsen.",
+      "festeGroesse": null,
+      "zeit": "day",
+      "wetter": "clear",
+      "hausStile": [
+        "plasterSand"
+      ]
+    },
+    {
+      "id": "ardennes",
+      "name": "Ardennen-Winterwald",
+      "desc": "Verschneiter Tannenwald mit kleinem Weiler.",
+      "festeGroesse": null,
+      "zeit": "day",
+      "wetter": "snow",
+      "hausStile": [
+        "log",
+        "stone"
+      ]
+    },
+    {
+      "id": "atlantik",
+      "name": "Atlantikwall-Bunker",
+      "desc": "Strand, Panzersperren, Bunkerlinie und Gräben.",
+      "festeGroesse": null,
+      "zeit": "dawn",
+      "wetter": "overcast",
+      "hausStile": [
+        "plaster",
+        "stone"
+      ]
+    },
+    {
+      "id": "brecourt",
+      "name": "Brécourt-Gutshof",
+      "desc": "Offene Felder, Hecken, Gräben und Flak-88-Batterien – nach dem Vorbild der CoD-Karte.",
+      "festeGroesse": 220,
+      "zeit": "day",
+      "wetter": "overcast",
+      "hausStile": [
+        "stone",
+        "plaster"
+      ]
+    },
+    {
+      "id": "carentan",
+      "name": "Carentan",
+      "desc": "Normannische Kleinstadt: enge Gassen, Marktplatz, Kanal mit Brücken – Häuserkampf.",
+      "festeGroesse": 180,
+      "zeit": "dusk",
+      "wetter": "clear",
+      "hausStile": [
+        "stone",
+        "plaster",
+        "plasterWhite",
+        "plasterGrey"
+      ]
+    },
+    {
+      "id": "railyard",
+      "name": "Güterbahnhof (Winter)",
+      "desc": "Verschneiter Rangierbahnhof mit Güterzügen, Lagerhallen und Wasserturm.",
+      "festeGroesse": 220,
+      "zeit": "dusk",
+      "wetter": "snow",
+      "hausStile": [
+        "brick",
+        "plasterGrey"
+      ]
+    },
+    {
+      "id": "harbor",
+      "name": "Hafen",
+      "desc": "Kaianlagen mit Kränen, Lagerhäusern, Frachtschiff und Holzstegen.",
+      "festeGroesse": 220,
+      "zeit": "dawn",
+      "wetter": "fog",
+      "hausStile": [
+        "brick",
+        "plasterGrey",
+        "stone"
+      ]
+    },
+    {
+      "id": "pacific",
+      "name": "Pazifik-Insel",
+      "desc": "Landungsstrand mit Brandung, Landungsbooten und Palmen – dahinter dichter Dschungel mit Holzbunkern der Verteidiger.",
+      "festeGroesse": null,
+      "zeit": "day",
+      "wetter": "clear",
+      "hausStile": [
+        "bamboo"
+      ]
+    },
+    {
+      "id": "berlin",
+      "name": "Berlin 1945",
+      "desc": "Zerstörte Großstadt: Straßenschluchten, mehrstöckige Ruinen, Trümmerberge, ausgebrannte Straßenbahn und Barrikaden.",
+      "festeGroesse": null,
+      "zeit": "day",
+      "wetter": "smoke",
+      "hausStile": [
+        "plasterGrey",
+        "brick",
+        "plaster",
+        "brick"
+      ]
+    },
+    {
+      "id": "ardennes_night",
+      "name": "Ardennen-Dorf (Nacht)",
+      "desc": "Verschneites Dorf in der Winternacht: Mondlicht, Leuchtraketen, Laternen und brennende Häuser.",
+      "festeGroesse": null,
+      "zeit": "night",
+      "wetter": "clear",
+      "hausStile": [
+        "stone",
+        "log",
+        "plasterWhite",
+        "stone"
+      ]
+    },
+    {
+      "id": "cassino",
+      "name": "Monte Cassino",
+      "desc": "Steiler Berghang mit Terrassen, Trockenmauern und Olivenhainen – oben die zerbombte Klosterruine, unten ein Dorf. Die Alliierten greifen bergauf an.",
+      "festeGroesse": null,
+      "zeit": "day",
+      "wetter": "overcast",
+      "hausStile": [
+        "stone",
+        "plasterSand",
+        "stone",
+        "plaster"
+      ]
+    },
+    {
+      "id": "arnhem",
+      "name": "Arnheim",
+      "desc": "Stadt am breiten Fluss: große Straßenbrücke mit Rampen, Backstein-Reihenhäuser mit Giebeln, Park und Uferpromenade. Britische Fallschirmjäger gegen die Wehrmacht.",
+      "festeGroesse": null,
+      "zeit": "day",
+      "wetter": "overcast",
+      "hausStile": [
+        "brick"
+      ]
+    },
+    {
+      "id": "kursk",
+      "name": "Kursk 1943",
+      "desc": "Weite Steppe im Sommer: Getreide- und Sonnenblumenfelder, Panzergräben, Schützengräben und ein Dorf mit Windmühle – viele Panzer.",
+      "festeGroesse": null,
+      "zeit": "dusk",
+      "wetter": "clear",
+      "hausStile": [
+        "izba"
+      ]
+    },
+    {
+      "id": "iwojima",
+      "name": "Iwo Jima 1945",
+      "desc": "Vulkaninsel: schwarzer Sandstrand mit Terrassen, der Berg Suribachi, Betonbunker, Stollen durch den Fels und Schwefeldampf.",
+      "festeGroesse": null,
+      "zeit": "day",
+      "wetter": "overcast",
+      "hausStile": [
+        "plasterGrey"
+      ]
+    }
+  ],
+  "groessen": {
+    "small": 140,
+    "medium": 200,
+    "large": 260
+  },
+  "zeiten": {
+    "dawn": "Morgengrauen",
+    "day": "Mittag",
+    "dusk": "Abend",
+    "night": "Nacht",
+    "cycle": "Dynamisch (Tag-Nacht-Wechsel)"
+  },
+  "wetter": {
+    "clear": "Klar",
+    "overcast": "Bewölkt",
+    "rain": "Regen",
+    "snow": "Schnee",
+    "fog": "Nebel",
+    "sandstorm": "Sandsturm",
+    "smoke": "Rauch & Staub",
+    "storm": "Gewitter",
+    "blizzard": "Schneesturm",
+    "change": "Wechselhaft"
+  }
+}

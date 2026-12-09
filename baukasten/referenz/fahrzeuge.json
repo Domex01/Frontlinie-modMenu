@@ -1,0 +1,1011 @@
+{
+  "hinweis": "Basis-Fahrzeuge für \"vehicles[].base\". f = vorwärts (Meter), Fahrzeug-Mitte = 0. Sitz-Nummern für \"seats\".",
+  "statFelder": {
+    "hp": [
+      50,
+      5000,
+      "Lebenspunkte"
+    ],
+    "maxF": [
+      2,
+      90,
+      "Höchstgeschwindigkeit vorwärts (m/s)"
+    ],
+    "maxR": [
+      1,
+      30,
+      "rückwärts (m/s)"
+    ],
+    "acc": [
+      0.5,
+      40,
+      "Beschleunigung"
+    ],
+    "brake": [
+      1,
+      60,
+      "Bremsen"
+    ],
+    "turn": [
+      0.2,
+      3,
+      "Lenkung"
+    ],
+    "roll": [
+      0.2,
+      10,
+      "Rollwiderstand"
+    ]
+  },
+  "panzerung": [
+    "light",
+    "medium",
+    "heavy"
+  ],
+  "modellMaterialien": [
+    "paint",
+    "dark",
+    "tire",
+    "steel",
+    "seat",
+    "canvas",
+    "planks",
+    "lamp",
+    "glass"
+  ],
+  "fahrzeuge": [
+    {
+      "id": "jeep",
+      "name": "Willys Jeep",
+      "armor": "light",
+      "turm": false,
+      "ketten": false,
+      "laenge": 3.36,
+      "breite": 1.58,
+      "stats": {
+        "hp": 380,
+        "maxF": 18,
+        "maxR": 6,
+        "acc": 6.5,
+        "brake": 13,
+        "turn": 0.95,
+        "roll": 2.2
+      },
+      "sitze": [
+        {
+          "nr": 0,
+          "typ": "drive",
+          "waffe": null
+        },
+        {
+          "nr": 1,
+          "typ": "gun",
+          "waffe": "vm1919"
+        },
+        {
+          "nr": 2,
+          "typ": "pass",
+          "waffe": null
+        }
+      ],
+      "raeder": [
+        {
+          "x": -0.62,
+          "y": 0.36,
+          "f": 1.015,
+          "r": 0.36,
+          "w": 0.2,
+          "steer": true
+        },
+        {
+          "x": 0.62,
+          "y": 0.36,
+          "f": 1.015,
+          "r": 0.36,
+          "w": 0.2,
+          "steer": true
+        },
+        {
+          "x": -0.62,
+          "y": 0.36,
+          "f": -1.015,
+          "r": 0.36,
+          "w": 0.2,
+          "steer": false
+        },
+        {
+          "x": 0.62,
+          "y": 0.36,
+          "f": -1.015,
+          "r": 0.36,
+          "w": 0.2,
+          "steer": false
+        }
+      ]
+    },
+    {
+      "id": "kuebel",
+      "name": "VW Kübelwagen",
+      "armor": "light",
+      "turm": false,
+      "ketten": false,
+      "laenge": 3.74,
+      "breite": 1.6,
+      "stats": {
+        "hp": 360,
+        "maxF": 17,
+        "maxR": 6,
+        "acc": 6,
+        "brake": 12,
+        "turn": 0.9,
+        "roll": 2.2
+      },
+      "sitze": [
+        {
+          "nr": 0,
+          "typ": "drive",
+          "waffe": null
+        },
+        {
+          "nr": 1,
+          "typ": "gun",
+          "waffe": "vmg42"
+        },
+        {
+          "nr": 2,
+          "typ": "pass",
+          "waffe": null
+        }
+      ],
+      "raeder": [
+        {
+          "x": -0.68,
+          "y": 0.34,
+          "f": 1.2,
+          "r": 0.34,
+          "w": 0.18,
+          "steer": true
+        },
+        {
+          "x": 0.68,
+          "y": 0.34,
+          "f": 1.2,
+          "r": 0.34,
+          "w": 0.18,
+          "steer": true
+        },
+        {
+          "x": -0.68,
+          "y": 0.34,
+          "f": -1.2,
+          "r": 0.34,
+          "w": 0.18,
+          "steer": false
+        },
+        {
+          "x": 0.68,
+          "y": 0.34,
+          "f": -1.2,
+          "r": 0.34,
+          "w": 0.18,
+          "steer": false
+        }
+      ]
+    },
+    {
+      "id": "m3ht",
+      "name": "M3 Halbkette",
+      "armor": "medium",
+      "turm": false,
+      "ketten": true,
+      "laenge": 6.2,
+      "breite": 2.2,
+      "stats": {
+        "hp": 850,
+        "maxF": 13,
+        "maxR": 4.5,
+        "acc": 4,
+        "brake": 9,
+        "turn": 0.55,
+        "roll": 2.5
+      },
+      "sitze": [
+        {
+          "nr": 0,
+          "typ": "drive",
+          "waffe": null
+        },
+        {
+          "nr": 1,
+          "typ": "gun",
+          "waffe": "vm1919"
+        },
+        {
+          "nr": 2,
+          "typ": "pass",
+          "waffe": null
+        },
+        {
+          "nr": 3,
+          "typ": "pass",
+          "waffe": null
+        }
+      ],
+      "raeder": [
+        {
+          "x": -0.86,
+          "y": 0.42,
+          "f": 2.2,
+          "r": 0.42,
+          "w": 0.24,
+          "steer": true
+        },
+        {
+          "x": 0.86,
+          "y": 0.42,
+          "f": 2.2,
+          "r": 0.42,
+          "w": 0.24,
+          "steer": true
+        }
+      ]
+    },
+    {
+      "id": "sdkfz251",
+      "name": "Sd.Kfz. 251",
+      "armor": "medium",
+      "turm": false,
+      "ketten": true,
+      "laenge": 5.9,
+      "breite": 2.1,
+      "stats": {
+        "hp": 850,
+        "maxF": 13,
+        "maxR": 4.5,
+        "acc": 4,
+        "brake": 9,
+        "turn": 0.55,
+        "roll": 2.5
+      },
+      "sitze": [
+        {
+          "nr": 0,
+          "typ": "drive",
+          "waffe": null
+        },
+        {
+          "nr": 1,
+          "typ": "gun",
+          "waffe": "vmg42"
+        },
+        {
+          "nr": 2,
+          "typ": "pass",
+          "waffe": null
+        },
+        {
+          "nr": 3,
+          "typ": "pass",
+          "waffe": null
+        }
+      ],
+      "raeder": [
+        {
+          "x": -0.86,
+          "y": 0.42,
+          "f": 2.2,
+          "r": 0.42,
+          "w": 0.24,
+          "steer": true
+        },
+        {
+          "x": 0.86,
+          "y": 0.42,
+          "f": 2.2,
+          "r": 0.42,
+          "w": 0.24,
+          "steer": true
+        }
+      ]
+    },
+    {
+      "id": "sherman",
+      "name": "M4 Sherman",
+      "armor": "heavy",
+      "turm": true,
+      "ketten": true,
+      "laenge": 5.9,
+      "breite": 2.66,
+      "stats": {
+        "hp": 1500,
+        "maxF": 10,
+        "maxR": 4,
+        "acc": 2.6,
+        "brake": 8,
+        "turn": 0.6,
+        "roll": 3
+      },
+      "sitze": [
+        {
+          "nr": 0,
+          "typ": "drive",
+          "waffe": null
+        },
+        {
+          "nr": 1,
+          "typ": "gun",
+          "waffe": "vm1919"
+        }
+      ],
+      "raeder": []
+    },
+    {
+      "id": "pz4",
+      "name": "Panzer IV",
+      "armor": "heavy",
+      "turm": true,
+      "ketten": true,
+      "laenge": 5.9,
+      "breite": 2.9,
+      "stats": {
+        "hp": 1450,
+        "maxF": 10.5,
+        "maxR": 4,
+        "acc": 2.6,
+        "brake": 8,
+        "turn": 0.58,
+        "roll": 3
+      },
+      "sitze": [
+        {
+          "nr": 0,
+          "typ": "drive",
+          "waffe": null
+        },
+        {
+          "nr": 1,
+          "typ": "gun",
+          "waffe": "vmg42"
+        }
+      ],
+      "raeder": []
+    },
+    {
+      "id": "t34",
+      "name": "T-34/85",
+      "armor": "heavy",
+      "turm": true,
+      "ketten": true,
+      "laenge": 6.1,
+      "breite": 3,
+      "stats": {
+        "hp": 1550,
+        "maxF": 11.5,
+        "maxR": 4.5,
+        "acc": 2.9,
+        "brake": 8,
+        "turn": 0.62,
+        "roll": 3
+      },
+      "sitze": [
+        {
+          "nr": 0,
+          "typ": "drive",
+          "waffe": null
+        },
+        {
+          "nr": 1,
+          "typ": "gun",
+          "waffe": "vdt"
+        }
+      ],
+      "raeder": []
+    },
+    {
+      "id": "r75",
+      "name": "BMW R 75 (Beiwagen)",
+      "armor": "light",
+      "turm": false,
+      "ketten": false,
+      "laenge": 2.4,
+      "breite": 1.55,
+      "stats": {
+        "hp": 210,
+        "maxF": 19,
+        "maxR": 4,
+        "acc": 6.5,
+        "brake": 12,
+        "turn": 1.05,
+        "roll": 2
+      },
+      "sitze": [
+        {
+          "nr": 0,
+          "typ": "drive",
+          "waffe": null
+        },
+        {
+          "nr": 1,
+          "typ": "gun",
+          "waffe": "vmg42"
+        },
+        {
+          "nr": 2,
+          "typ": "pass",
+          "waffe": null
+        }
+      ],
+      "raeder": []
+    },
+    {
+      "id": "m72",
+      "name": "Ural M-72 (Beiwagen)",
+      "armor": "light",
+      "turm": false,
+      "ketten": false,
+      "laenge": 2.45,
+      "breite": 1.6,
+      "stats": {
+        "hp": 220,
+        "maxF": 18,
+        "maxR": 4,
+        "acc": 6.2,
+        "brake": 12,
+        "turn": 1,
+        "roll": 2
+      },
+      "sitze": [
+        {
+          "nr": 0,
+          "typ": "drive",
+          "waffe": null
+        },
+        {
+          "nr": 1,
+          "typ": "gun",
+          "waffe": "vdt"
+        },
+        {
+          "nr": 2,
+          "typ": "pass",
+          "waffe": null
+        }
+      ],
+      "raeder": []
+    },
+    {
+      "id": "wla",
+      "name": "Harley-Davidson WLA",
+      "armor": "light",
+      "turm": false,
+      "ketten": false,
+      "laenge": 2.25,
+      "breite": 0.85,
+      "stats": {
+        "hp": 170,
+        "maxF": 21,
+        "maxR": 3.5,
+        "acc": 7.2,
+        "brake": 12,
+        "turn": 1.2,
+        "roll": 1.8
+      },
+      "sitze": [
+        {
+          "nr": 0,
+          "typ": "drive",
+          "waffe": null
+        },
+        {
+          "nr": 1,
+          "typ": "pass",
+          "waffe": null
+        }
+      ],
+      "raeder": []
+    },
+    {
+      "id": "sdkfz222",
+      "name": "Sd.Kfz. 222",
+      "armor": "medium",
+      "turm": true,
+      "ketten": false,
+      "laenge": 4.85,
+      "breite": 1.95,
+      "stats": {
+        "hp": 650,
+        "maxF": 17.5,
+        "maxR": 5,
+        "acc": 5,
+        "brake": 11,
+        "turn": 0.82,
+        "roll": 2.3
+      },
+      "sitze": [
+        {
+          "nr": 0,
+          "typ": "drive",
+          "waffe": null
+        },
+        {
+          "nr": 1,
+          "typ": "gun",
+          "waffe": "vmg42"
+        }
+      ],
+      "raeder": [
+        {
+          "x": -0.86,
+          "y": 0.42,
+          "f": 1.45,
+          "r": 0.42,
+          "w": 0.24,
+          "steer": true
+        },
+        {
+          "x": -0.86,
+          "y": 0.42,
+          "f": -1.35,
+          "r": 0.42,
+          "w": 0.24,
+          "steer": false
+        },
+        {
+          "x": 0.86,
+          "y": 0.42,
+          "f": 1.45,
+          "r": 0.42,
+          "w": 0.24,
+          "steer": true
+        },
+        {
+          "x": 0.86,
+          "y": 0.42,
+          "f": -1.35,
+          "r": 0.42,
+          "w": 0.24,
+          "steer": false
+        }
+      ]
+    },
+    {
+      "id": "m8",
+      "name": "M8 Greyhound",
+      "armor": "medium",
+      "turm": true,
+      "ketten": false,
+      "laenge": 5,
+      "breite": 2.5,
+      "stats": {
+        "hp": 720,
+        "maxF": 18,
+        "maxR": 5,
+        "acc": 4.6,
+        "brake": 10,
+        "turn": 0.72,
+        "roll": 2.4
+      },
+      "sitze": [
+        {
+          "nr": 0,
+          "typ": "drive",
+          "waffe": null
+        },
+        {
+          "nr": 1,
+          "typ": "gun",
+          "waffe": "vm2"
+        }
+      ],
+      "raeder": [
+        {
+          "x": -1,
+          "y": 0.48,
+          "f": 1.6,
+          "r": 0.48,
+          "w": 0.3,
+          "steer": true
+        },
+        {
+          "x": 1,
+          "y": 0.48,
+          "f": 1.6,
+          "r": 0.48,
+          "w": 0.3,
+          "steer": true
+        }
+      ]
+    },
+    {
+      "id": "ba64",
+      "name": "BA-64",
+      "armor": "medium",
+      "turm": false,
+      "ketten": false,
+      "laenge": 3.7,
+      "breite": 1.55,
+      "stats": {
+        "hp": 520,
+        "maxF": 19,
+        "maxR": 5,
+        "acc": 5.4,
+        "brake": 11,
+        "turn": 0.92,
+        "roll": 2.3
+      },
+      "sitze": [
+        {
+          "nr": 0,
+          "typ": "drive",
+          "waffe": null
+        },
+        {
+          "nr": 1,
+          "typ": "gun",
+          "waffe": "vdt"
+        }
+      ],
+      "raeder": [
+        {
+          "x": -0.7,
+          "y": 0.38,
+          "f": 1.12,
+          "r": 0.38,
+          "w": 0.2,
+          "steer": true
+        },
+        {
+          "x": -0.7,
+          "y": 0.38,
+          "f": -1.1,
+          "r": 0.38,
+          "w": 0.2,
+          "steer": false
+        },
+        {
+          "x": 0.7,
+          "y": 0.38,
+          "f": 1.12,
+          "r": 0.38,
+          "w": 0.2,
+          "steer": true
+        },
+        {
+          "x": 0.7,
+          "y": 0.38,
+          "f": -1.1,
+          "r": 0.38,
+          "w": 0.2,
+          "steer": false
+        }
+      ]
+    },
+    {
+      "id": "tiger",
+      "name": "Tiger I",
+      "armor": "heavy",
+      "turm": true,
+      "ketten": true,
+      "laenge": 6.3,
+      "breite": 3.56,
+      "stats": {
+        "hp": 2300,
+        "maxF": 8.5,
+        "maxR": 3.2,
+        "acc": 1.9,
+        "brake": 7,
+        "turn": 0.45,
+        "roll": 3.2
+      },
+      "sitze": [
+        {
+          "nr": 0,
+          "typ": "drive",
+          "waffe": null
+        },
+        {
+          "nr": 1,
+          "typ": "gun",
+          "waffe": "vmg42"
+        }
+      ],
+      "raeder": []
+    },
+    {
+      "id": "pershing",
+      "name": "M26 Pershing",
+      "armor": "heavy",
+      "turm": true,
+      "ketten": true,
+      "laenge": 6.3,
+      "breite": 3.5,
+      "stats": {
+        "hp": 2050,
+        "maxF": 9.6,
+        "maxR": 3.6,
+        "acc": 2.2,
+        "brake": 7.5,
+        "turn": 0.52,
+        "roll": 3
+      },
+      "sitze": [
+        {
+          "nr": 0,
+          "typ": "drive",
+          "waffe": null
+        },
+        {
+          "nr": 1,
+          "typ": "gun",
+          "waffe": "vm2"
+        }
+      ],
+      "raeder": []
+    },
+    {
+      "id": "is2",
+      "name": "IS-2",
+      "armor": "heavy",
+      "turm": true,
+      "ketten": true,
+      "laenge": 6.6,
+      "breite": 3.07,
+      "stats": {
+        "hp": 2200,
+        "maxF": 9.2,
+        "maxR": 3.5,
+        "acc": 2.1,
+        "brake": 7.5,
+        "turn": 0.5,
+        "roll": 3
+      },
+      "sitze": [
+        {
+          "nr": 0,
+          "typ": "drive",
+          "waffe": null
+        },
+        {
+          "nr": 1,
+          "typ": "gun",
+          "waffe": "vdshk"
+        }
+      ],
+      "raeder": []
+    },
+    {
+      "id": "blitz",
+      "name": "Opel Blitz",
+      "armor": "light",
+      "turm": false,
+      "ketten": false,
+      "laenge": 6,
+      "breite": 2.27,
+      "stats": {
+        "hp": 480,
+        "maxF": 15,
+        "maxR": 4.5,
+        "acc": 3.6,
+        "brake": 10,
+        "turn": 0.6,
+        "roll": 2.2
+      },
+      "sitze": [
+        {
+          "nr": 0,
+          "typ": "drive",
+          "waffe": null
+        },
+        {
+          "nr": 1,
+          "typ": "pass",
+          "waffe": null
+        },
+        {
+          "nr": 2,
+          "typ": "pass",
+          "waffe": null
+        },
+        {
+          "nr": 3,
+          "typ": "pass",
+          "waffe": null
+        },
+        {
+          "nr": 4,
+          "typ": "pass",
+          "waffe": null
+        },
+        {
+          "nr": 5,
+          "typ": "pass",
+          "waffe": null
+        },
+        {
+          "nr": 6,
+          "typ": "pass",
+          "waffe": null
+        },
+        {
+          "nr": 7,
+          "typ": "pass",
+          "waffe": null
+        }
+      ],
+      "raeder": [
+        {
+          "x": -0.86,
+          "y": 0.47,
+          "f": 1.85,
+          "r": 0.47,
+          "w": 0.24,
+          "steer": true
+        },
+        {
+          "x": 0.86,
+          "y": 0.47,
+          "f": 1.85,
+          "r": 0.47,
+          "w": 0.24,
+          "steer": true
+        }
+      ]
+    },
+    {
+      "id": "gmc",
+      "name": "GMC CCKW",
+      "armor": "light",
+      "turm": false,
+      "ketten": false,
+      "laenge": 6.9,
+      "breite": 2.24,
+      "stats": {
+        "hp": 540,
+        "maxF": 14.5,
+        "maxR": 4.5,
+        "acc": 3.4,
+        "brake": 10,
+        "turn": 0.55,
+        "roll": 2.2
+      },
+      "sitze": [
+        {
+          "nr": 0,
+          "typ": "drive",
+          "waffe": null
+        },
+        {
+          "nr": 1,
+          "typ": "gun",
+          "waffe": "vm2"
+        },
+        {
+          "nr": 2,
+          "typ": "pass",
+          "waffe": null
+        },
+        {
+          "nr": 3,
+          "typ": "pass",
+          "waffe": null
+        },
+        {
+          "nr": 4,
+          "typ": "pass",
+          "waffe": null
+        },
+        {
+          "nr": 5,
+          "typ": "pass",
+          "waffe": null
+        },
+        {
+          "nr": 6,
+          "typ": "pass",
+          "waffe": null
+        },
+        {
+          "nr": 7,
+          "typ": "pass",
+          "waffe": null
+        }
+      ],
+      "raeder": [
+        {
+          "x": -0.86,
+          "y": 0.46,
+          "f": 2.3,
+          "r": 0.46,
+          "w": 0.24,
+          "steer": true
+        },
+        {
+          "x": 0.86,
+          "y": 0.46,
+          "f": 2.3,
+          "r": 0.46,
+          "w": 0.24,
+          "steer": true
+        }
+      ]
+    },
+    {
+      "id": "zis5",
+      "name": "ZiS-5",
+      "armor": "light",
+      "turm": false,
+      "ketten": false,
+      "laenge": 6.1,
+      "breite": 2.24,
+      "stats": {
+        "hp": 460,
+        "maxF": 13.5,
+        "maxR": 4.2,
+        "acc": 3.2,
+        "brake": 10,
+        "turn": 0.6,
+        "roll": 2.2
+      },
+      "sitze": [
+        {
+          "nr": 0,
+          "typ": "drive",
+          "waffe": null
+        },
+        {
+          "nr": 1,
+          "typ": "pass",
+          "waffe": null
+        },
+        {
+          "nr": 2,
+          "typ": "pass",
+          "waffe": null
+        },
+        {
+          "nr": 3,
+          "typ": "pass",
+          "waffe": null
+        },
+        {
+          "nr": 4,
+          "typ": "pass",
+          "waffe": null
+        },
+        {
+          "nr": 5,
+          "typ": "pass",
+          "waffe": null
+        },
+        {
+          "nr": 6,
+          "typ": "pass",
+          "waffe": null
+        },
+        {
+          "nr": 7,
+          "typ": "pass",
+          "waffe": null
+        }
+      ],
+      "raeder": [
+        {
+          "x": -0.84,
+          "y": 0.47,
+          "f": 1.8,
+          "r": 0.47,
+          "w": 0.22,
+          "steer": true
+        },
+        {
+          "x": 0.84,
+          "y": 0.47,
+          "f": 1.8,
+          "r": 0.47,
+          "w": 0.22,
+          "steer": true
+        }
+      ]
+    }
+  ]
+}

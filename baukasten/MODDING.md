@@ -1,0 +1,319 @@
+# Frontlinie 1944 – Mods bauen
+
+Diese Anleitung ist für Menschen **und** für KI-Assistenten (Claude, Antigravity, …) geschrieben.
+Alles hier ist verbindlich: Was nicht beschrieben ist, kennt das Spiel nicht.
+
+## 1. Was eine Mod ist
+
+Eine Mod ist eine **ZIP-Datei** mit einer `mod.json` im Hauptordner und beliebigen Unterordnern für Dateien:
+
+```
+meine-mod/
+  mod.json
+  models/wachturm.obj
+  models/karabiner.obj
+  textures/kiste.png
+  maps/insel_hoehe.png
+```
+
+Den Ordner als ZIP packen (normales ZIP, „Deflate“ oder „Speichern“). Liegt `mod.json` in einem Unterordner des ZIPs, wird dieser Ordner automatisch als Hauptordner genommen. Maximal 64 MB je ZIP.
+
+Eine Mod kann enthalten:
+
+| Bereich | Was | Wo im Spiel |
+|---|---|---|
+| `weapons` | neue Waffen auf Basis einer vorhandenen Waffe (eigene Werte, vorhandenes oder eigenes 3D-Modell) | Ausrüstung (Klassen), Bots, Mehrspieler |
+| `props` | eigene 3D-Objekte (OBJ) mit Farbe/Textur und Kollision | in Mod-Karten |
+| `maps` | Karten: erzeugte Welt + eigene Objekte, optional Höhenbild | „Eigene Karte“ in der Weltauswahl |
+| `vehicles` | Fahrzeuge auf Basis eines vorhandenen Bodenfahrzeugs (Werte, Lackierung, Sitze, eigenes OBJ-Modell) | auf Mod-Karten |
+| `skins` | Uniformfarben je Fraktion, Fahrzeug-Tarnfarben | überall, solange die Mod aktiv ist |
+
+Ohne Dateien geht auch eine einzelne `mod.json` (nur Waffenwerte/Karten ohne eigene Modelle).
+
+## 2. So kommt eine Mod ins Spiel
+
+1. Hauptmenü → **Mods** (oder im Mehrspieler: Admin-Panel → Tab **Mods**).
+2. ZIP hineinziehen → Mod anhaken → **Auswahl übernehmen**.
+3. **Prüfen** zeigt einen Fehlerbericht. Den Bericht kannst du direkt der KI geben („bitte behebe diese Fehler“).
+
+Mehrspieler: Es gelten **immer die Mods des Hosts**. Mitspieler laden sie beim Beitritt automatisch herunter und steigen erst in die Runde ein, wenn die Mods bei ihnen aktiv sind. Mods lassen sich nur in der Lobby ändern, nicht während einer Runde. Die **Reihenfolge** der aktiven Mods zählt (sie bestimmt die Waffen-Nummern) – der Host gibt sie vor.
+
+## 3. mod.json – Kopf
+
+```json
+{
+  "format": 1,
+  "id": "dominik-panzerpack",
+  "name": "Panzerpack",
+  "version": "1.0",
+  "author": "Dominik",
+  "description": "Kurze Beschreibung",
+  "weapons": [],
+  "vehicles": [],
+  "props": [],
+  "maps": [],
+  "skins": {}
+}
+```
+
+| Feld | Pflicht | Regel |
+|---|---|---|
+| `format` | ja | immer `1` |
+| `id` | ja | 2–32 Zeichen, nur `a–z 0–9 _ -`, beginnt mit Buchstabe/Ziffer. **Nicht mehr ändern**, sobald die Mod benutzt wird. |
+| `name` | ja | max. 60 Zeichen |
+| `version`, `author`, `description` | nein | Text |
+
+Unbekannte Felder werden ignoriert (Hinweis im Prüfbericht).
+
+## 4. Waffen (`weapons`)
+
+Jede Waffe **erbt alles von einer Basiswaffe** (Klasse, Animationen, Sound, Spezialfunktionen wie Zielfernrohr, Ladestreifen, Granaten) und überschreibt nur, was du angibst.
+
+```json
+{
+  "id": "stg45",
+  "base": "stg44",
+  "name": "StG 45 (M)",
+  "classes": ["assault"],
+  "group": "Sturmgewehr",
+  "faction": "de",
+  "stats": { "dmg": 35, "rpm": 450, "mag": 30, "reserve": 150, "recoilV": 1.2 },
+  "info": { "caliber": "7,92 × 33 mm Kurz", "country": "Deutschland", "year": 1945, "desc": "Prototyp." },
+  "model": "stg44"
+}
+```
+
+| Feld | Pflicht | Bedeutung |
+|---|---|---|
+| `id` | ja | 2–24 Zeichen `a–z 0–9 _`, eindeutig in der Mod |
+| `base` | ja | ID einer vorhandenen Hand-Waffe → `referenz/waffen.json` |
+| `name` | ja | Anzeigename, max. 40 Zeichen |
+| `stats` | nein | Werte überschreiben (siehe Tabelle) |
+| `classes` | nein | nur Hauptwaffen (Basis mit `slot` 1): Klassen, die sie wählen dürfen → `referenz/klassen.json`. Standard: wie die Basiswaffe |
+| `group` | nein | Waffengruppe in der Auswahl; neue Namen erzeugen eine neue Gruppe. Standard: Gruppe der Basis |
+| `faction` | nein | Fraktion (Bots bevorzugen Waffen ihrer Fraktion) → `referenz/modelle.json` → `fraktionen` |
+| `sound` | nein | Schuss-Sound einer anderen Waffe → `referenz/modelle.json` → `sounds` |
+| `info` | nein | `caliber`, `country`, `year`, `mv` (Mündungsgeschwindigkeit m/s), `desc` – für die Infoansicht |
+| `model` | nein | Text = vorhandenes Modell (`referenz/modelle.json`), oder Objekt = eigenes OBJ (Abschnitt 4.2). Standard: Modell der Basis |
+
+Zweitwaffen (Basis mit `slot` 2, z. B. Pistolen, Panzerabwehr) erscheinen automatisch in der Zweitwaffen-Auswahl.
+
+### 4.1 Werte (`stats`)
+
+| Wert | Bereich | Bedeutung |
+|---|---|---|
+| `dmg` | 1–1000 | Schaden je Treffer (Rumpf, 100 = 1 Treffer tödlich) |
+| `head` | 0,5–6 | Faktor bei Kopftreffer |
+| `legMul` | 0,1–2 | Faktor bei Beintreffer |
+| `r1` / `r2` | 1–1000 / 1–2000 | bis `r1` m voller Schaden, ab `r2` m nur noch `minDmg` |
+| `minDmg` | 0–1000 | Schaden auf große Entfernung |
+| `rpm` | 10–3000 | Schuss pro Minute |
+| `mode` | `semi` `auto` `bolt` `pump` | Feuerart |
+| `mag` / `reserve` | 1–999 / 0–5000 | Magazin / Reserve |
+| `reload` | 0,1–15 | Nachladen (s) |
+| `bolt` / `pump` | 0,1–5 | Repetier- bzw. Pumpzeit (s) bei `mode` bolt/pump |
+| `spreadHip` / `spreadAds` | 0–30 | Streuung (Grad) aus der Hüfte / beim Zielen |
+| `recoilV` / `recoilH` | 0–30 | Rückstoß hoch / seitlich (Grad) |
+| `adsZoom` | 1–16 | Vergrößerung beim Zielen |
+| `adsTime` | 0–3 | Zeit bis zum Zielen (s) |
+| `move` | 0,2–1,5 | Laufgeschwindigkeit (1 = normal) |
+| `pellets` / `pelletSpread` | 1–40 / 0–30 | Schrot: Kugeln je Schuss / Streuung |
+
+Gute Ausgangswerte: die Werte der Basiswaffe in `referenz/waffen.json` → `stats`, dann gezielt ändern.
+
+### 4.2 Eigenes Waffenmodell (OBJ)
+
+```json
+"model": { "obj": "models/karabiner.obj", "fit": "base", "texture": "textures/karabiner.png" }
+```
+
+| Feld | Bedeutung |
+|---|---|
+| `obj` | Pfad zur OBJ-Datei im ZIP |
+| `fit` | `"base"` (Standard): Modell wird auf **Länge und Lage der Basiswaffe** gebracht – Visierung, Hände und Mündung passen dann automatisch. `"none"`: Maße unverändert übernehmen |
+| `scale`, `offset` `[x,y,z]`, `rotY` | nur Feinarbeit: Größe (bei `fit` none), Verschiebung in Metern, Drehung um die Hochachse in Grad |
+| `texture` | Bild für alle Teile **ohne** passenden `usemtl`-Namen (UV-Koordinaten im OBJ nötig) |
+
+Regeln für Waffen-OBJs:
+- **Lauf zeigt nach −Z**, oben ist +Y, Einheit Meter (Gewehr ca. 1,0–1,3 m lang). Bei `fit: "base"` reicht die richtige Richtung.
+- Material je Teil über `usemtl`: Waffenmaterialien aus `referenz/modelle.json` → `waffenMaterialien` (z. B. `blued`, `walnut`, `steel`, `black`, `olive`, `brass`) oder eine Farbe `#rrggbb`.
+- Teilnamen über `o`/`g`: `mag`, `bolt`, `slide`, `cyl`, `hammer`, `lever`, `pump`, `cover`, `drum`, `trigger` werden wie bei der Basiswaffe bewegt (wenn die Basis das kann). Andere Namen bleiben starr.
+- Höchstens 200 000 Ecken. Nur Dreiecke/Vielecke (`f`), Normalen optional.
+
+### 4.3 Raketen und Lenkraketen
+
+Für Waffen mit Geschoss (Basis z. B. `bazooka`, `panzerschreck`, `bazookam9`, `piat`, `panzerfaust`, Granatwerfer):
+
+```json
+"projectile": { "speed": 70, "dmg": 180, "radius": 5, "grav": 2 },
+"guided": { "turn": 60, "time": 8 }
+```
+
+| Feld | Bereich | Bedeutung |
+|---|---|---|
+| `projectile.speed` | 10–400 | Fluggeschwindigkeit (m/s) |
+| `projectile.dmg` | 1–1000 | Explosionsschaden (Panzer bekommen zusätzlich Panzerabwehr-Schaden) |
+| `projectile.radius` | 0,5–20 | Explosionsradius (m) |
+| `projectile.grav` | 0–40 | Fallbeschleunigung (Flugbahn) |
+| `guided.turn` | 5–240 | **Lenkrakete:** folgt dem Fadenkreuz des Schützen, max. so viele Grad pro Sekunde |
+| `guided.time` | 0,5–20 | so lange (s) wird gelenkt (Standard 6) |
+
+Lenkung gibt es nur bei Raketen (nicht bei Granatwerfern/Mörsern). Sie reißt ab, wenn der Schütze stirbt oder die Waffe wechselt. Langsame Raketen (40–70 m/s) lassen sich besser lenken.
+
+### 4.4 Waffen-Skins (umgefärbt)
+
+Eine Waffe mit vorhandenem Modell, aber anderen Farben – als eigene Waffe:
+
+```json
+{ "id": "kar98_gold", "base": "kar98", "name": "Kar98k (Gold)", "model": { "base": "kar98", "recolor": { "walnut": "#b8862e", "blued": "#d4af37" } } }
+```
+
+`recolor`: Waffenmaterialien des Modells (→ `referenz/modelle.json` → `waffenMaterialien`) auf neue Farben. Nicht genannte Teile bleiben gleich. Ohne `stats` schießt der Skin genau wie die Basiswaffe.
+
+## 5. 3D-Objekte (`props`)
+
+```json
+{ "id": "wachturm", "name": "Wachturm", "obj": "models/wachturm.obj", "size": 9, "collide": true, "material": "wood" }
+```
+
+| Feld | Bedeutung |
+|---|---|
+| `id` | 2–24 Zeichen `a–z 0–9 _` |
+| `obj` | OBJ-Datei im ZIP (max. 600 000 Ecken) |
+| `size` | Standardgröße in Metern = **längste Seite** (0,1–200). Das Modell wird automatisch skaliert, auf den Boden gestellt und mittig ausgerichtet |
+| `collide` | `true` (Standard): man kann nicht hindurchlaufen/-schießen (Kollision als Quader um das Objekt) |
+| `material` | Treffer-Material für die Kollision: `wood`, `stone`, `metal` |
+| `texture` | Bild für Teile ohne Farb-`usemtl` (UV im OBJ nötig) |
+| `color` | `#rrggbb` für Teile ohne `usemtl` und ohne Textur |
+
+Farben je Teil über `usemtl`: Namen aus `referenz/objekt-materialien.json` (`wood`, `woodDark`, `stone`, `concrete`, `brick`, `metal`, `rust`, `olive`, `roof`, `cloth`, `canvas`, `glass`, `sand`, `white`, `black`, `red`, `green`) oder `#rrggbb`.
+
+Objekte benutzt du in Karten mit `"t": "prop"` (Abschnitt 6.3).
+
+## 5a. Fahrzeuge (`vehicles`)
+
+```json
+{
+  "id": "toro",
+  "base": "jeep",
+  "name": "Toro GT",
+  "stats": { "hp": 320, "maxF": 42, "maxR": 8, "acc": 14, "brake": 22, "turn": 1.1, "roll": 1.2, "armor": "light" },
+  "seats": [0, 2],
+  "paint": "#e8b414",
+  "model": { "obj": "models/toro.obj", "wheels": [ { "x": -0.82, "y": 0.34, "f": 1.35, "r": 0.34, "w": 0.26, "steer": true } ] }
+}
+```
+
+| Feld | Bedeutung |
+|---|---|
+| `base` | Bodenfahrzeug aus `referenz/fahrzeuge.json` (Fahrverhalten, Sitze, Geräusche, Bordwaffen) |
+| `stats` | `hp`, `maxF` (Höchstgeschwindigkeit m/s, 42 ≈ 150 km/h), `maxR` (rückwärts), `acc`, `brake`, `turn`, `roll`, `armor` (`light`, `medium`, `heavy`) |
+| `seats` | welche Sitze der Basis bleiben (Nummern aus `referenz/fahrzeuge.json`); der Fahrersitz muss dabei sein. Standard: alle |
+| `paint` | Lackfarbe `#rrggbb` (für Teile mit Material `paint`, auch beim Basis-Modell) |
+| `model` | optional: eigenes OBJ. **Nicht** für Fahrzeuge mit Turm (Panzer) – dort nur Werte und Lack |
+
+Fahrzeug-OBJ:
+- **Vorne = −Z**, oben +Y, Boden bei y = 0, Mitte des Fahrzeugs bei x = 0, z = 0. Meter. `scale` zum Anpassen.
+- Materialien über `usemtl`: `paint` (Lackfarbe), `dark`, `tire`, `steel`, `seat`, `canvas`, `planks`, `lamp`, `glass` oder Farben wie bei Props (`#rrggbb`, `black`, …).
+- `wheels`: `"base"` (Räder der Basis), `"none"` (Räder sind im Modell, drehen dann aber nicht) oder eine Liste drehender Räder `{ x, y, f, r, w, steer }` – `f` = vorwärts in Metern (also −z), `y` = Radmitte, `r` = Radius, `w` = Breite, `steer` = lenkt mit.
+- Treffer-/Kollisionsbox und Fahrzeuglänge werden aus dem Modell berechnet. Sitzpositionen kommen von der Basis – das Modell sollte ungefähr so groß sein wie die Basis.
+
+Auf Karten setzt du Fahrzeuge mit `{ "t": "vehicle", "v": "toro", "team": 0, "x": 10, "z": 5, "r": 1 }` (`v` = ID aus `vehicles` derselben Mod oder ein Fahrzeug aus `referenz/fahrzeuge.json`; `team` 0 = Alliierte, 1 = Achse).
+
+## 5b. Skins (`skins`)
+
+```json
+"skins": {
+  "factions": { "de": { "uniform": "#4a5a3a", "pants": "#3e4a30", "helmet": "#3a4830", "gear": "#2a2a20" } },
+  "vehiclePaint": { "sand": "#c2a26a" }
+}
+```
+
+- `factions`: Uniformfarben je Fraktion (→ `referenz/fraktionen.json`, dort stehen die Originalfarben). Felder: `uniform`, `pants`, `helmet`, `gear`.
+- `vehiclePaint`: Tarnfarben der normalen Fahrzeuge (`olive`, `green`, `sand`, `grey`, `white`).
+- Gilt für alle Spieler, solange die Mod aktiv ist (im Mehrspieler: die des Hosts). Sind mehrere Skin-Mods aktiv, gewinnt die zuletzt geladene.
+
+## 6. Karten (`maps`)
+
+Eine Mod-Karte startet immer mit einer **erzeugten Welt** (wie „Zufallskarte“ im Spiel) und verändert sie dann.
+
+```json
+{
+  "id": "dorfwache",
+  "name": "Dorfwache",
+  "theme": "normandy",
+  "size": "medium",
+  "seed": 4711,
+  "density": 0.5, "vegetation": 0.6, "cover": 0.6,
+  "time": "dusk", "weather": "clear",
+  "vehicles": true,
+  "keepGenerated": true,
+  "remove": [ { "x": 0, "z": 0, "r": 14 } ],
+  "heightmap": { "image": "maps/hoehe.png", "min": 0, "max": 20, "mode": "replace" },
+  "objects": [ { "t": "prop", "model": "wachturm", "x": 0, "z": 0, "ry": 15 } ]
+}
+```
+
+| Feld | Bedeutung |
+|---|---|
+| `theme` | Welt (Boden, Häuserstil, Bäume, Fraktionen) → `referenz/welten.json`. Manche Welten haben eine feste Größe |
+| `size` | `small` (140 m), `medium` (200 m), `large` (260 m) oder Meter 96–512. Die Karte ist quadratisch, Mitte = 0/0 |
+| `seed` | Zufallszahl der Erzeugung (gleiche Zahl = gleiche Karte) |
+| `density`, `vegetation`, `cover` | 0–1: Häuser, Pflanzen, Deckung |
+| `time`, `weather` | → `referenz/welten.json` (`zeiten`, `wetter`) |
+| `vehicles` | `false` = keine Fahrzeuge erzeugen |
+| `keepGenerated` | `false` = alle erzeugten Objekte (Häuser, Bäume, **Spawns**, Flaggen) weglassen – dann musst du Spawns selbst setzen |
+| `remove` | Kreise `{x, z, r}`: erzeugte Objekte darin entfernen (Platz für eigene Bauten) |
+| `heightmap` | Graustufenbild für das Gelände: weiß = `max`, schwarz = `min` (Meter). Bildoben = Norden (−Z), links = Westen (−X). `mode` `replace` (Standard) ersetzt das Gelände, `add` addiert. Am Kartenrand bleibt ein Wall. Mit Höhenbild am besten `keepGenerated: false` |
+| `objects` | eigene Objekte (6.2 und 6.3) |
+
+### 6.1 Koordinaten
+
+- Meter. Kartenmitte = `x 0, z 0`. **+X = Osten, −X = Westen, −Z = Norden, +Z = Süden.**
+- Erlaubt: `|x|` und `|z|` kleiner als halbe Kartengröße − 1 (bei `medium` also ±99). Halte 10 m Abstand zum Rand (dort ist der Wall).
+- Team A (Alliierte) spawnt standardmäßig im Westen, Team B (Achse) im Osten.
+- Die Höhe (y) setzt das Spiel selbst auf den Boden. Gebäude ebnen den Boden darunter automatisch ein (`"flat": false` verhindert das).
+
+### 6.2 Spiel-Objekte
+
+Typen und übliche Felder stehen in `referenz/objekte.json` (`editorPalette`, genau wie im Karteneditor). Fehlende Felder werden mit den Editor-Standardwerten gefüllt.
+
+```json
+{ "t": "house", "x": 20, "z": 24, "r": 2, "w": 8, "d": 8, "f": 2, "roof": "gable", "s": "stone" }
+{ "t": "sandbags", "x": 6, "z": 2, "r": 1, "len": 4, "h": 1 }
+{ "t": "tree", "x": -30, "z": 12, "s": 1.2 }
+{ "t": "vehicle", "x": -60, "z": 10, "k": "tank", "team": 0 }
+```
+
+- `r` = Drehung in Vierteldrehungen (0, 1, 2, 3).
+- Spielpunkte: `spawnA`, `spawnB` (je 3–10 Stück, nahe beieinander), `spawnDM` (verteilt, für Deathmatch), `flagA`, `flagB` (Fahnen für Capture the Flag), `hq` (Hauptquartier-Modus), `bombA`, `bombB` (Suchen & Zerstören), `zone` und `defend` (Missionen).
+
+### 6.3 Eigene 3D-Objekte in der Karte
+
+```json
+{ "t": "prop", "model": "wachturm", "x": 0, "z": 0, "ry": 15, "size": 9, "collide": true }
+```
+
+| Feld | Bedeutung |
+|---|---|
+| `model` | `id` aus `props` derselben Mod |
+| `ry` | Drehung in Grad (frei, nicht nur Vierteldrehungen) |
+| `size` | Größe in Metern (längste Seite), Standard = `size` des Props |
+| `collide` | überschreibt `collide` des Props |
+| `dy` | Höhe über dem Boden in Metern (z. B. negativ zum Eingraben) |
+
+Die Karte erscheint nach dem Aktivieren unter **„Eigene Karte“** in der Weltauswahl (auch in der Mehrspieler-Lobby). Eine Mod-Karte enthält Mod-Objekte – Mitspieler brauchen dafür die Mod, das regelt der Abgleich automatisch.
+
+## 7. Grenzen & Sicherheit
+
+- Mods enthalten **nur Daten** (JSON, OBJ, Bilder) – kein Programmcode. Das hält Mitspieler sicher.
+- Max. 64 Waffen und 32 Karten je Mod, 16 aktive Mods, 3000 Objekte je Karte, 64 MB je ZIP.
+- Flugzeuge, Boote, neue Spielmodi, Soundeffekte oder Skripte gehen (noch) nicht. Fahrzeuge nur auf Basis vorhandener Bodenfahrzeuge.
+
+## 8. Fehlersuche
+
+- **Prüfen** in der Mod-Liste zeigt alle Fehler mit Pfad, z. B. `weapons[1].stats.rpm: Zahl von 10 bis 3000`.
+- „Datei fehlt im Paket“: Pfad in `mod.json` muss genau zum Pfad im ZIP passen (Groß-/Kleinschreibung!).
+- Waffe sitzt schief in der Hand: `"fit": "base"` verwenden und das OBJ mit Lauf nach −Z exportieren (Blender: Export „Forward −Z, Up Y“).
+- Karte ohne Spawns: bei `keepGenerated: false` mindestens je einen `spawnA` und `spawnB` setzen.
+- Änderst du eine installierte Mod, installiere die neue ZIP und hake sie statt der alten an (gleiche `id` darf nur einmal aktiv sein).

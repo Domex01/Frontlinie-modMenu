@@ -1,0 +1,82 @@
+{
+  "hinweis": "Für \"skins.factions\" (Farben als #rrggbb) und \"skins.vehiclePaint\".",
+  "fraktionen": {
+    "us": {
+      "name": "US Army",
+      "uniform": "#5b5a3c",
+      "pants": "#4d4a33",
+      "helmet": "#4e5134",
+      "gear": "#7a6a45"
+    },
+    "uk": {
+      "name": "Britische Armee",
+      "uniform": "#7a6b45",
+      "pants": "#6d5f3c",
+      "helmet": "#5c5a3a",
+      "gear": "#8a7c55"
+    },
+    "su": {
+      "name": "Rote Armee",
+      "uniform": "#6f6a42",
+      "pants": "#5a5535",
+      "helmet": "#47532f",
+      "gear": "#6b5a3a"
+    },
+    "de": {
+      "name": "Wehrmacht",
+      "uniform": "#52564a",
+      "pants": "#4a4d42",
+      "helmet": "#43473c",
+      "gear": "#2e2a22"
+    },
+    "de_w": {
+      "name": "Wehrmacht (Winter)",
+      "uniform": "#c9cbc4",
+      "pants": "#bfc1b9",
+      "helmet": "#d8d8d2",
+      "gear": "#3a352c"
+    },
+    "us_w": {
+      "name": "US Army (Winter)",
+      "uniform": "#5e5d44",
+      "pants": "#4a4834",
+      "helmet": "#cfd0c8",
+      "gear": "#7a6a45"
+    },
+    "de_afk": {
+      "name": "Afrikakorps",
+      "uniform": "#a89a6a",
+      "pants": "#9c8e60",
+      "helmet": "#b3a171",
+      "gear": "#5a4a32"
+    },
+    "uk_d": {
+      "name": "8. Armee",
+      "uniform": "#b79f6c",
+      "pants": "#a48d5d",
+      "helmet": "#9c8a5c",
+      "gear": "#7a6a45"
+    },
+    "us_m": {
+      "name": "US Marine Corps",
+      "uniform": "#56603f",
+      "pants": "#4f5739",
+      "helmet": "#5d6a3c",
+      "gear": "#6e6444"
+    },
+    "jp": {
+      "name": "Kaiserlich Japanische Armee",
+      "uniform": "#8c7c4c",
+      "pants": "#80703f",
+      "helmet": "#7d7046",
+      "gear": "#5e4a30"
+    }
+  },
+  "fahrzeugLackierungen": [
+    "olive",
+    "green",
+    "sand",
+    "grey",
+    "white"
+  ]
+}

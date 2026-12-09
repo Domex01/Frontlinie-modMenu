@@ -1,0 +1,112 @@
+{
+  "format": 1,
+  "id": "skins-gold-tarn",
+  "name": "Skin-Pack „Gold & Tarn“",
+  "version": "1.0",
+  "author": "Claude für Dominik",
+  "description": "Dunklere Feld-Uniformen für alle Fraktionen, neue Fahrzeug-Tarnfarben und fünf Waffen-Skins (Gold, Chrom, Schnee, Wüste, Tarngrün).",
+  "skins": {
+    "factions": {
+      "us": {
+        "uniform": "#4a5130",
+        "pants": "#3d4228",
+        "helmet": "#404a2c",
+        "gear": "#6a5c38"
+      },
+      "uk": {
+        "uniform": "#6a5e3a",
+        "pants": "#5a4f30",
+        "helmet": "#4e4c30"
+      },
+      "su": {
+        "uniform": "#5e6a3c",
+        "pants": "#4e5832",
+        "helmet": "#3e4a2a"
+      },
+      "de": {
+        "uniform": "#46503e",
+        "pants": "#3c4436",
+        "helmet": "#363c32",
+        "gear": "#24221c"
+      },
+      "jp": {
+        "uniform": "#7a6c40",
+        "pants": "#6c5e36"
+      }
+    },
+    "vehiclePaint": {
+      "olive": "#4e5a34",
+      "sand": "#b89a5e",
+      "grey": "#5c6268",
+      "green": "#5a6e40"
+    }
+  },
+  "weapons": [
+    {
+      "id": "kar98_gold",
+      "base": "kar98",
+      "name": "Kar98k „Gold“",
+      "model": {
+        "base": "kar98",
+        "recolor": {
+          "walnut": "#7a4a1e",
+          "blued": "#d4af37",
+          "steel": "#f0d060"
+        }
+      }
+    },
+    {
+      "id": "colt_chrom",
+      "base": "colt",
+      "name": "Colt M1911 „Chrom“",
+      "model": {
+        "base": "pistol",
+        "recolor": {
+          "blued": "#c8ccd0",
+          "parker": "#c8ccd0",
+          "walnut": "#e8e0d0"
+        }
+      }
+    },
+    {
+      "id": "mp40_schnee",
+      "base": "mp40",
+      "name": "MP 40 „Schnee“",
+      "model": {
+        "base": "mp40",
+        "recolor": {
+          "blued": "#e8eaec",
+          "black": "#d0d4d8",
+          "bakelite": "#c8ccd0"
+        }
+      }
+    },
+    {
+      "id": "thompson_wueste",
+      "base": "thompson",
+      "name": "Thompson „Wüste“",
+      "model": {
+        "base": "thompson",
+        "recolor": {
+          "blued": "#b89a64",
+          "walnut": "#8a6a3a",
+          "parker": "#a88a58"
+        }
+      }
+    },
+    {
+      "id": "stg44_tarn",
+      "base": "stg44",
+      "name": "StG 44 „Tarngrün“",
+      "model": {
+        "base": "stg44",
+        "recolor": {
+          "blued": "#4a5a34",
+          "parker": "#5a6a3c",
+          "black": "#3a4428",
+          "walnut": "#4a3a24"
+        }
+      }
+    }
+  ]
+}

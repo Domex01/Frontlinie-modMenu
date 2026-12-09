@@ -1,0 +1,292 @@
+{
+  "format": 1,
+  "id": "beispiel",
+  "name": "Beispiel-Mod",
+  "version": "1.0",
+  "author": "Frontlinie 1944",
+  "description": "Zeigt alle Mod-Arten: Waffen (Werte, vorhandenes und eigenes Modell), 3D-Objekte und zwei Karten.",
+  "weapons": [
+    {
+      "id": "stg45",
+      "base": "stg44",
+      "name": "StG 45 (M)",
+      "classes": [
+        "assault"
+      ],
+      "stats": {
+        "dmg": 35,
+        "rpm": 450,
+        "mag": 30,
+        "reserve": 150,
+        "recoilV": 1.2
+      },
+      "info": {
+        "caliber": "7,92 × 33 mm Kurz",
+        "country": "Deutschland",
+        "year": 1945,
+        "desc": "Rollenverschluss-Prototyp: etwas langsamer, ruhiger."
+      }
+    },
+    {
+      "id": "versuchskarabiner",
+      "base": "carbine",
+      "name": "Versuchskarabiner",
+      "group": "Mod-Waffen",
+      "classes": [
+        "rifleman",
+        "engineer"
+      ],
+      "stats": {
+        "dmg": 46,
+        "mag": 20,
+        "reserve": 100,
+        "rpm": 300
+      },
+      "model": {
+        "obj": "models/karabiner.obj",
+        "fit": "base"
+      }
+    },
+    {
+      "id": "colt_lang",
+      "base": "colt",
+      "name": "Colt mit langem Lauf",
+      "stats": {
+        "dmg": 40,
+        "r1": 18,
+        "r2": 45,
+        "spreadAds": 0.4
+      }
+    }
+  ],
+  "props": [
+    {
+      "id": "wachturm",
+      "name": "Wachturm",
+      "obj": "models/wachturm.obj",
+      "size": 9,
+      "collide": true,
+      "material": "wood"
+    },
+    {
+      "id": "munikiste",
+      "name": "Munitionskiste",
+      "obj": "models/kiste.obj",
+      "texture": "textures/kiste.png",
+      "size": 1.2,
+      "collide": true,
+      "material": "wood"
+    }
+  ],
+  "maps": [
+    {
+      "id": "dorfwache",
+      "name": "Dorfwache",
+      "theme": "normandy",
+      "size": "medium",
+      "seed": 4711,
+      "density": 0.5,
+      "vegetation": 0.6,
+      "cover": 0.6,
+      "time": "dusk",
+      "remove": [
+        {
+          "x": 0,
+          "z": 0,
+          "r": 14
+        }
+      ],
+      "objects": [
+        {
+          "t": "prop",
+          "model": "wachturm",
+          "x": 0,
+          "z": 0,
+          "ry": 15
+        },
+        {
+          "t": "sandbags",
+          "x": 6,
+          "z": 2,
+          "r": 1,
+          "len": 4,
+          "h": 1
+        },
+        {
+          "t": "sandbags",
+          "x": -6,
+          "z": -2,
+          "r": 1,
+          "len": 4,
+          "h": 1
+        },
+        {
+          "t": "prop",
+          "model": "munikiste",
+          "x": 3,
+          "z": -4,
+          "ry": 30
+        },
+        {
+          "t": "prop",
+          "model": "munikiste",
+          "x": 4.4,
+          "z": -4.2,
+          "ry": 5
+        },
+        {
+          "t": "house",
+          "x": 20,
+          "z": 24,
+          "r": 2,
+          "w": 8,
+          "d": 8,
+          "f": 2,
+          "roof": "gable",
+          "s": "stone"
+        }
+      ]
+    },
+    {
+      "id": "huegel",
+      "name": "Der Hügel",
+      "theme": "africa",
+      "size": 160,
+      "time": "day",
+      "keepGenerated": false,
+      "vehicles": false,
+      "heightmap": {
+        "image": "maps/huegel.png",
+        "min": 0,
+        "max": 14,
+        "mode": "replace"
+      },
+      "objects": [
+        {
+          "t": "spawnA",
+          "x": -64,
+          "z": -6
+        },
+        {
+          "t": "spawnA",
+          "x": -64,
+          "z": 6
+        },
+        {
+          "t": "spawnA",
+          "x": -62,
+          "z": 0
+        },
+        {
+          "t": "spawnB",
+          "x": 64,
+          "z": -6
+        },
+        {
+          "t": "spawnB",
+          "x": 64,
+          "z": 6
+        },
+        {
+          "t": "spawnB",
+          "x": 62,
+          "z": 0
+        },
+        {
+          "t": "spawnDM",
+          "x": 0,
+          "z": -50
+        },
+        {
+          "t": "spawnDM",
+          "x": 0,
+          "z": 50
+        },
+        {
+          "t": "spawnDM",
+          "x": -40,
+          "z": 30
+        },
+        {
+          "t": "spawnDM",
+          "x": 40,
+          "z": -30
+        },
+        {
+          "t": "flagA",
+          "x": -40,
+          "z": 0
+        },
+        {
+          "t": "flagB",
+          "x": 40,
+          "z": 0
+        },
+        {
+          "t": "hq",
+          "x": 0,
+          "z": 0
+        },
+        {
+          "t": "prop",
+          "model": "wachturm",
+          "x": 0,
+          "z": 0,
+          "ry": 45
+        },
+        {
+          "t": "bunker",
+          "x": -30,
+          "z": 18,
+          "r": 1
+        },
+        {
+          "t": "bunker",
+          "x": 30,
+          "z": -18,
+          "r": 3
+        },
+        {
+          "t": "sandbags",
+          "x": -10,
+          "z": 10,
+          "r": 0,
+          "len": 4,
+          "h": 1
+        },
+        {
+          "t": "sandbags",
+          "x": 10,
+          "z": -10,
+          "r": 0,
+          "len": 4,
+          "h": 1
+        },
+        {
+          "t": "rock",
+          "x": -20,
+          "z": -30,
+          "s": 2
+        },
+        {
+          "t": "rock",
+          "x": 22,
+          "z": 34,
+          "s": 2.4
+        },
+        {
+          "t": "palm",
+          "x": -8,
+          "z": 40,
+          "s": 1
+        },
+        {
+          "t": "palm",
+          "x": 12,
+          "z": -42,
+          "s": 1.2
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1179 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Frontlinie 1944 – mod.json",
+  "type": "object",
+  "required": [
+    "format",
+    "id",
+    "name"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{1,31}$"
+    },
+    "name": {
+      "type": "string",
+      "maxLength": 60
+    },
+    "version": {
+      "type": "string",
+      "maxLength": 20
+    },
+    "author": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "weapons": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "base",
+          "name"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_]{1,23}$"
+          },
+          "base": {
+            "enum": [
+              "colt",
+              "luger",
+              "tt33",
+              "webley",
+              "kar98",
+              "mosin",
+              "enfield",
+              "springfield",
+              "garand",
+              "g43",
+              "svt40",
+              "carbine",
+              "thompson",
+              "mp40",
+              "ppsh",
+              "sten",
+              "grease",
+              "stg44",
+              "bar",
+              "mg42",
+              "bren",
+              "dp28",
+              "kar98s",
+              "springs",
+              "mosins",
+              "enfields",
+              "trenchgun",
+              "bazooka",
+              "panzerschreck",
+              "m2flame",
+              "fmw41",
+              "roks3",
+              "lifebuoy",
+              "garandm7",
+              "kar98gw",
+              "m2mortar",
+              "grw36",
+              "bazookam9",
+              "piat",
+              "panzerfaust",
+              "kar98zf41",
+              "g43zf4",
+              "svt40pu",
+              "m1c",
+              "arisaka99",
+              "arisaka99s",
+              "typ100",
+              "typ99lmg",
+              "nambu14",
+              "fg42",
+              "p38",
+              "m1917",
+              "nagant",
+              "johnson",
+              "delisle",
+              "owen",
+              "pps43",
+              "lewis",
+              "ptrd",
+              "typ89",
+              "doublebarrel"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "stats": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "dmg": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 1000,
+                "description": "Grundschaden je Treffer (Rumpf)"
+              },
+              "head": {
+                "type": "number",
+                "minimum": 0.5,
+                "maximum": 6,
+                "description": "Kopfschuss-Faktor"
+              },
+              "legMul": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 2,
+                "description": "Bein-Faktor"
+              },
+              "r1": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 1000,
+                "description": "bis hier voller Schaden (m)"
+              },
+              "r2": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 2000,
+                "description": "ab hier minDmg (m)"
+              },
+              "minDmg": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1000,
+                "description": "Schaden auf große Entfernung"
+              },
+              "rpm": {
+                "type": "number",
+                "minimum": 10,
+                "maximum": 3000,
+                "description": "Schuss pro Minute"
+              },
+              "mag": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 999,
+                "description": "Magazin"
+              },
+              "reserve": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 5000,
+                "description": "Reservemunition"
+              },
+              "reload": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 15,
+                "description": "Nachladezeit (s)"
+              },
+              "bolt": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 5,
+                "description": "Repetierzeit (s, nur mode bolt)"
+              },
+              "pump": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 5,
+                "description": "Pumpzeit (s, nur mode pump)"
+              },
+              "spreadHip": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 30,
+                "description": "Streuung aus der Hüfte (Grad)"
+              },
+              "spreadAds": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 30,
+                "description": "Streuung beim Zielen (Grad)"
+              },
+              "recoilV": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 30,
+                "description": "Rückstoß hoch (Grad)"
+              },
+              "recoilH": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 30,
+                "description": "Rückstoß seitlich (Grad)"
+              },
+              "adsZoom": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 16,
+                "description": "Zoom beim Zielen"
+              },
+              "adsTime": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 3,
+                "description": "Zeit bis Zielen (s)"
+              },
+              "move": {
+                "type": "number",
+                "minimum": 0.2,
+                "maximum": 1.5,
+                "description": "Laufgeschwindigkeit (1 = normal)"
+              },
+              "pellets": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 40,
+                "description": "Schrotkugeln je Schuss"
+              },
+              "pelletSpread": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 30,
+                "description": "Schrotstreuung (Grad)"
+              },
+              "mode": {
+                "enum": [
+                  "semi",
+                  "auto",
+                  "bolt",
+                  "pump"
+                ]
+              }
+            }
+          },
+          "classes": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "rifleman",
+                "assault",
+                "sniper",
+                "support",
+                "engineer"
+              ]
+            }
+          },
+          "group": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "faction": {
+            "enum": [
+              "us",
+              "de",
+              "su",
+              "uk",
+              "jp"
+            ]
+          },
+          "sound": {
+            "enum": [
+              "pistol",
+              "revolver",
+              "rifle",
+              "semi",
+              "carbine",
+              "smg",
+              "smg2",
+              "mg",
+              "mg42",
+              "sniper",
+              "shotgun",
+              "rocket",
+              "cannon",
+              "flameIgnite",
+              "rgren",
+              "mortarFire",
+              "piat",
+              "pfaust",
+              "fg42",
+              "revolverH",
+              "delisle",
+              "ptrd",
+              "typ89Fire",
+              "dbl",
+              "autocannon"
+            ]
+          },
+          "info": {
+            "type": "object",
+            "properties": {
+              "caliber": {
+                "type": "string"
+              },
+              "country": {
+                "type": "string"
+              },
+              "year": {
+                "type": "number"
+              },
+              "mv": {
+                "type": "number"
+              },
+              "desc": {
+                "type": "string"
+              }
+            }
+          },
+          "projectile": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "speed": {
+                "type": "number",
+                "minimum": 10,
+                "maximum": 400,
+                "description": "Fluggeschwindigkeit (m/s)"
+              },
+              "dmg": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 1000,
+                "description": "Explosionsschaden"
+              },
+              "radius": {
+                "type": "number",
+                "minimum": 0.5,
+                "maximum": 20,
+                "description": "Explosionsradius (m)"
+              },
+              "grav": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 40,
+                "description": "Fallbeschleunigung"
+              }
+            }
+          },
+          "guided": {
+            "type": "object",
+            "required": [
+              "turn"
+            ],
+            "properties": {
+              "turn": {
+                "type": "number",
+                "minimum": 5,
+                "maximum": 240
+              },
+              "time": {
+                "type": "number",
+                "minimum": 0.5,
+                "maximum": 20
+              }
+            }
+          },
+          "model": {
+            "oneOf": [
+              {
+                "enum": [
+                  "pistol",
+                  "luger",
+                  "tt33",
+                  "revolver",
+                  "kar98",
+                  "mosin",
+                  "enfield",
+                  "springfield",
+                  "garand",
+                  "g43",
+                  "svt",
+                  "carbine",
+                  "thompson",
+                  "mp40",
+                  "ppsh",
+                  "sten",
+                  "grease",
+                  "stg44",
+                  "bar",
+                  "mg42",
+                  "bren",
+                  "dp28",
+                  "kar98s",
+                  "springs",
+                  "mosins",
+                  "enfields",
+                  "trenchgun",
+                  "bazooka",
+                  "panzerschreck",
+                  "m1919",
+                  "flak88gun",
+                  "m2flame",
+                  "fmw41",
+                  "roks3",
+                  "lifebuoy",
+                  "garandm7",
+                  "kar98gw",
+                  "m2mortar",
+                  "grw36",
+                  "bazookam9",
+                  "piat",
+                  "panzerfaust",
+                  "kar98zf41",
+                  "g43zf4",
+                  "svt40pu",
+                  "m1c",
+                  "arisaka99",
+                  "arisaka99s",
+                  "typ100",
+                  "typ99lmg",
+                  "nambu14",
+                  "fg42",
+                  "p38",
+                  "m1917",
+                  "nagant",
+                  "johnson",
+                  "delisle",
+                  "owen",
+                  "pps43",
+                  "lewis",
+                  "ptrd",
+                  "typ89",
+                  "doublebarrel"
+                ]
+              },
+              {
+                "type": "object",
+                "required": [
+                  "base",
+                  "recolor"
+                ],
+                "properties": {
+                  "base": {
+                    "enum": [
+                      "pistol",
+                      "luger",
+                      "tt33",
+                      "revolver",
+                      "kar98",
+                      "mosin",
+                      "enfield",
+                      "springfield",
+                      "garand",
+                      "g43",
+                      "svt",
+                      "carbine",
+                      "thompson",
+                      "mp40",
+                      "ppsh",
+                      "sten",
+                      "grease",
+                      "stg44",
+                      "bar",
+                      "mg42",
+                      "bren",
+                      "dp28",
+                      "kar98s",
+                      "springs",
+                      "mosins",
+                      "enfields",
+                      "trenchgun",
+                      "bazooka",
+                      "panzerschreck",
+                      "m1919",
+                      "flak88gun",
+                      "m2flame",
+                      "fmw41",
+                      "roks3",
+                      "lifebuoy",
+                      "garandm7",
+                      "kar98gw",
+                      "m2mortar",
+                      "grw36",
+                      "bazookam9",
+                      "piat",
+                      "panzerfaust",
+                      "kar98zf41",
+                      "g43zf4",
+                      "svt40pu",
+                      "m1c",
+                      "arisaka99",
+                      "arisaka99s",
+                      "typ100",
+                      "typ99lmg",
+                      "nambu14",
+                      "fg42",
+                      "p38",
+                      "m1917",
+                      "nagant",
+                      "johnson",
+                      "delisle",
+                      "owen",
+                      "pps43",
+                      "lewis",
+                      "ptrd",
+                      "typ89",
+                      "doublebarrel"
+                    ]
+                  },
+                  "recolor": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "string",
+                      "pattern": "^#[0-9a-fA-F]{6}$"
+                    }
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "required": [
+                  "obj"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "obj": {
+                    "type": "string"
+                  },
+                  "texture": {
+                    "type": "string"
+                  },
+                  "fit": {
+                    "enum": [
+                      "base",
+                      "none"
+                    ]
+                  },
+                  "scale": {
+                    "type": "number"
+                  },
+                  "rotY": {
+                    "type": "number"
+                  },
+                  "offset": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 3,
+                    "maxItems": 3
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "vehicles": {
+      "type": "array",
+      "maxItems": 32,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "base",
+          "name"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_]{1,23}$"
+          },
+          "base": {
+            "enum": [
+              "jeep",
+              "kuebel",
+              "m3ht",
+              "sdkfz251",
+              "sherman",
+              "pz4",
+              "t34",
+              "r75",
+              "m72",
+              "wla",
+              "sdkfz222",
+              "m8",
+              "ba64",
+              "tiger",
+              "pershing",
+              "is2",
+              "blitz",
+              "gmc",
+              "zis5"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "paint": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          },
+          "seats": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "stats": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "hp": {
+                "type": "number",
+                "minimum": 50,
+                "maximum": 5000,
+                "description": "Lebenspunkte"
+              },
+              "maxF": {
+                "type": "number",
+                "minimum": 2,
+                "maximum": 90,
+                "description": "Höchstgeschwindigkeit vorwärts (m/s)"
+              },
+              "maxR": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 30,
+                "description": "rückwärts (m/s)"
+              },
+              "acc": {
+                "type": "number",
+                "minimum": 0.5,
+                "maximum": 40,
+                "description": "Beschleunigung"
+              },
+              "brake": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 60,
+                "description": "Bremsen"
+              },
+              "turn": {
+                "type": "number",
+                "minimum": 0.2,
+                "maximum": 3,
+                "description": "Lenkung"
+              },
+              "roll": {
+                "type": "number",
+                "minimum": 0.2,
+                "maximum": 10,
+                "description": "Rollwiderstand"
+              },
+              "armor": {
+                "enum": [
+                  "light",
+                  "medium",
+                  "heavy"
+                ]
+              }
+            }
+          },
+          "model": {
+            "type": "object",
+            "required": [
+              "obj"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "obj": {
+                "type": "string"
+              },
+              "texture": {
+                "type": "string"
+              },
+              "scale": {
+                "type": "number"
+              },
+              "wheels": {
+                "oneOf": [
+                  {
+                    "enum": [
+                      "base",
+                      "none"
+                    ]
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "x",
+                        "y",
+                        "f",
+                        "r"
+                      ],
+                      "properties": {
+                        "x": {
+                          "type": "number"
+                        },
+                        "y": {
+                          "type": "number"
+                        },
+                        "f": {
+                          "type": "number"
+                        },
+                        "r": {
+                          "type": "number"
+                        },
+                        "w": {
+                          "type": "number"
+                        },
+                        "steer": {
+                          "type": "boolean"
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "skins": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "factions": {
+          "type": "object",
+          "propertyNames": {
+            "enum": [
+              "us",
+              "uk",
+              "su",
+              "de",
+              "de_w",
+              "us_w",
+              "de_afk",
+              "uk_d",
+              "us_m",
+              "jp"
+            ]
+          },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "uniform": {
+                "type": "string"
+              },
+              "pants": {
+                "type": "string"
+              },
+              "helmet": {
+                "type": "string"
+              },
+              "gear": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "vehiclePaint": {
+          "type": "object",
+          "propertyNames": {
+            "enum": [
+              "olive",
+              "green",
+              "sand",
+              "grey",
+              "white"
+            ]
+          },
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "props": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "obj"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_]{1,23}$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "obj": {
+            "type": "string"
+          },
+          "texture": {
+            "type": "string"
+          },
+          "color": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          },
+          "size": {
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 200
+          },
+          "collide": {
+            "type": "boolean"
+          },
+          "material": {
+            "enum": [
+              "wood",
+              "stone",
+              "metal"
+            ]
+          }
+        }
+      }
+    },
+    "maps": {
+      "type": "array",
+      "maxItems": 32,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "theme"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_]{1,23}$"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "theme": {
+            "enum": [
+              "normandy",
+              "stalingrad",
+              "africa",
+              "ardennes",
+              "atlantik",
+              "brecourt",
+              "carentan",
+              "railyard",
+              "harbor",
+              "pacific",
+              "berlin",
+              "ardennes_night",
+              "cassino",
+              "arnhem",
+              "kursk",
+              "iwojima"
+            ]
+          },
+          "size": {
+            "oneOf": [
+              {
+                "enum": [
+                  "small",
+                  "medium",
+                  "large"
+                ]
+              },
+              {
+                "type": "number",
+                "minimum": 96,
+                "maximum": 512
+              }
+            ]
+          },
+          "seed": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "density": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "vegetation": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "cover": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "time": {
+            "enum": [
+              "dawn",
+              "day",
+              "dusk",
+              "night",
+              "cycle"
+            ]
+          },
+          "weather": {
+            "enum": [
+              "clear",
+              "overcast",
+              "rain",
+              "snow",
+              "fog",
+              "sandstorm",
+              "smoke",
+              "storm",
+              "blizzard",
+              "change"
+            ]
+          },
+          "vehicles": {
+            "type": "boolean"
+          },
+          "keepGenerated": {
+            "type": "boolean"
+          },
+          "heightmap": {
+            "type": "object",
+            "required": [
+              "image",
+              "min",
+              "max"
+            ],
+            "properties": {
+              "image": {
+                "type": "string"
+              },
+              "min": {
+                "type": "number"
+              },
+              "max": {
+                "type": "number"
+              },
+              "mode": {
+                "enum": [
+                  "replace",
+                  "add"
+                ]
+              }
+            }
+          },
+          "remove": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "x",
+                "z",
+                "r"
+              ],
+              "properties": {
+                "x": {
+                  "type": "number"
+                },
+                "z": {
+                  "type": "number"
+                },
+                "r": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "objects": {
+            "type": "array",
+            "maxItems": 3000,
+            "items": {
+              "type": "object",
+              "required": [
+                "t",
+                "x",
+                "z"
+              ],
+              "properties": {
+                "t": {
+                  "enum": [
+                    "house",
+                    "church",
+                    "bunker",
+                    "wall",
+                    "sandbags",
+                    "hedge",
+                    "fence",
+                    "wire",
+                    "crate",
+                    "barrel",
+                    "ammo",
+                    "tank",
+                    "truck",
+                    "jeep",
+                    "hedgehog",
+                    "tent",
+                    "rubble",
+                    "rock",
+                    "haystack",
+                    "cart",
+                    "well",
+                    "logs",
+                    "foxhole",
+                    "trenchside",
+                    "mgnest",
+                    "flak",
+                    "fire",
+                    "crater",
+                    "spawnA",
+                    "spawnB",
+                    "spawnDM",
+                    "flagA",
+                    "flagB",
+                    "hq",
+                    "bombA",
+                    "bombB",
+                    "zone",
+                    "defend",
+                    "tree",
+                    "treeAutumn",
+                    "pine",
+                    "pineSnow",
+                    "palm",
+                    "deadtree",
+                    "bush",
+                    "flak88",
+                    "gunpit",
+                    "bunkerwood",
+                    "trenchseg",
+                    "gangway",
+                    "minefield",
+                    "minesign",
+                    "plowed",
+                    "vehicle",
+                    "track",
+                    "boxcar",
+                    "flatcar",
+                    "loco",
+                    "watertower",
+                    "coal",
+                    "platform",
+                    "quaywall",
+                    "pier",
+                    "crane",
+                    "ship",
+                    "cratestack",
+                    "fountain",
+                    "stall",
+                    "lamp",
+                    "bridge",
+                    "jungleTree",
+                    "fern",
+                    "jungleBush",
+                    "logbunker",
+                    "landingcraft",
+                    "surf",
+                    "tramline",
+                    "tram",
+                    "adcolumn",
+                    "barricade",
+                    "dragonteeth",
+                    "rubblehill",
+                    "monument",
+                    "smokeplume",
+                    "housefire",
+                    "tenement",
+                    "olive",
+                    "cypress",
+                    "casDrywall",
+                    "casShrine",
+                    "casArcade",
+                    "casAbbey",
+                    "arnHouse",
+                    "arnBridge",
+                    "arnRamp",
+                    "arnPontoon",
+                    "arnBandstand",
+                    "arnRail",
+                    "kfield",
+                    "kwindmill",
+                    "ktankpit",
+                    "kpakpit",
+                    "khorizon",
+                    "ijpillbox",
+                    "ijtunnel",
+                    "ijcave",
+                    "ijvent",
+                    "trTarget",
+                    "trRail",
+                    "trStand",
+                    "trBerm",
+                    "trRack",
+                    "trSign",
+                    "trGate",
+                    "trCone",
+                    "trPad",
+                    "trRunway",
+                    "trArea",
+                    "emplace",
+                    "prop"
+                  ]
+                },
+                "x": {
+                  "type": "number"
+                },
+                "z": {
+                  "type": "number"
+                },
+                "r": {
+                  "enum": [
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "model": {
+                  "type": "string"
+                },
+                "v": {
+                  "type": "string"
+                },
+                "team": {
+                  "enum": [
+                    0,
+                    1
+                  ]
+                },
+                "k": {
+                  "type": "string"
+                },
+                "ry": {
+                  "type": "number"
+                },
+                "size": {
+                  "type": "number"
+                },
+                "collide": {
+                  "type": "boolean"
+                },
+                "flat": {
+                  "type": "boolean"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

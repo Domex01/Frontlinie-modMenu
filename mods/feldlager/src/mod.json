@@ -1,0 +1,267 @@
+{
+  "format": 1,
+  "id": "feldlager",
+  "name": "Asset-Paket „Feldlager“",
+  "version": "1.0",
+  "author": "Claude für Dominik",
+  "description": "8 neue 3D-Objekte für eigene Karten – Funkstation, Lazarettzelt, Suchscheinwerfer, Feldküche, Fässerstapel, Tarnnetz, Wegweiser, Holzsperre – und die Karte „Feldlager“ als Schaufenster.",
+  "props": [
+    {
+      "id": "funkstation",
+      "name": "Funkstation",
+      "obj": "models/funkstation.obj",
+      "size": 6,
+      "collide": true,
+      "material": "metal"
+    },
+    {
+      "id": "lazarett",
+      "name": "Lazarettzelt",
+      "obj": "models/lazarett.obj",
+      "size": 6,
+      "collide": true,
+      "material": "wood"
+    },
+    {
+      "id": "scheinwerfer",
+      "name": "Suchscheinwerfer",
+      "obj": "models/scheinwerfer.obj",
+      "size": 1.6,
+      "collide": true,
+      "material": "metal"
+    },
+    {
+      "id": "feldkueche",
+      "name": "Feldküche",
+      "obj": "models/feldkueche.obj",
+      "size": 3,
+      "collide": true,
+      "material": "metal"
+    },
+    {
+      "id": "faesser",
+      "name": "Fässerstapel",
+      "obj": "models/faesser.obj",
+      "size": 1.9,
+      "collide": true,
+      "material": "metal"
+    },
+    {
+      "id": "tarnnetz",
+      "name": "Tarnnetz",
+      "obj": "models/tarnnetz.obj",
+      "size": 6.8,
+      "collide": false
+    },
+    {
+      "id": "wegweiser",
+      "name": "Wegweiser",
+      "obj": "models/wegweiser.obj",
+      "texture": "textures/wegweiser.png",
+      "size": 2.6,
+      "collide": true,
+      "material": "wood"
+    },
+    {
+      "id": "holzsperre",
+      "name": "Holz-Panzersperre",
+      "obj": "models/holzsperre.obj",
+      "size": 2.2,
+      "collide": true,
+      "material": "wood"
+    }
+  ],
+  "maps": [
+    {
+      "id": "feldlager",
+      "name": "Feldlager",
+      "theme": "africa",
+      "size": "medium",
+      "seed": 1942,
+      "time": "dusk",
+      "density": 0.4,
+      "vegetation": 0.4,
+      "cover": 0.5,
+      "remove": [
+        {
+          "x": -40,
+          "z": 0,
+          "r": 26
+        },
+        {
+          "x": 40,
+          "z": 0,
+          "r": 26
+        }
+      ],
+      "objects": [
+        {
+          "t": "prop",
+          "model": "lazarett",
+          "x": -40,
+          "z": -10,
+          "ry": 90
+        },
+        {
+          "t": "prop",
+          "model": "funkstation",
+          "x": -46,
+          "z": 8,
+          "ry": 0
+        },
+        {
+          "t": "prop",
+          "model": "feldkueche",
+          "x": -32,
+          "z": 10,
+          "ry": 30
+        },
+        {
+          "t": "prop",
+          "model": "faesser",
+          "x": -34,
+          "z": -18,
+          "ry": 0
+        },
+        {
+          "t": "prop",
+          "model": "tarnnetz",
+          "x": -40,
+          "z": 14,
+          "ry": 0
+        },
+        {
+          "t": "prop",
+          "model": "scheinwerfer",
+          "x": -26,
+          "z": -4,
+          "ry": 90
+        },
+        {
+          "t": "prop",
+          "model": "wegweiser",
+          "x": -24,
+          "z": 18,
+          "ry": 45
+        },
+        {
+          "t": "prop",
+          "model": "holzsperre",
+          "x": -20,
+          "z": 0,
+          "ry": 0
+        },
+        {
+          "t": "prop",
+          "model": "holzsperre",
+          "x": -20,
+          "z": 8,
+          "ry": 30
+        },
+        {
+          "t": "prop",
+          "model": "holzsperre",
+          "x": -20,
+          "z": -8,
+          "ry": 60
+        },
+        {
+          "t": "sandbags",
+          "x": -22,
+          "z": -16,
+          "r": 1,
+          "len": 4,
+          "h": 1
+        },
+        {
+          "t": "tent",
+          "x": -48,
+          "z": -22
+        },
+        {
+          "t": "prop",
+          "model": "lazarett",
+          "x": 40,
+          "z": -10,
+          "ry": 90
+        },
+        {
+          "t": "prop",
+          "model": "funkstation",
+          "x": 46,
+          "z": 8,
+          "ry": 0
+        },
+        {
+          "t": "prop",
+          "model": "feldkueche",
+          "x": 32,
+          "z": 10,
+          "ry": 30
+        },
+        {
+          "t": "prop",
+          "model": "faesser",
+          "x": 34,
+          "z": -18,
+          "ry": 0
+        },
+        {
+          "t": "prop",
+          "model": "tarnnetz",
+          "x": 40,
+          "z": 14,
+          "ry": 0
+        },
+        {
+          "t": "prop",
+          "model": "scheinwerfer",
+          "x": 26,
+          "z": -4,
+          "ry": -90
+        },
+        {
+          "t": "prop",
+          "model": "wegweiser",
+          "x": 24,
+          "z": 18,
+          "ry": 45
+        },
+        {
+          "t": "prop",
+          "model": "holzsperre",
+          "x": 20,
+          "z": 0,
+          "ry": 0
+        },
+        {
+          "t": "prop",
+          "model": "holzsperre",
+          "x": 20,
+          "z": 8,
+          "ry": 30
+        },
+        {
+          "t": "prop",
+          "model": "holzsperre",
+          "x": 20,
+          "z": -8,
+          "ry": 60
+        },
+        {
+          "t": "sandbags",
+          "x": 22,
+          "z": -16,
+          "r": 1,
+          "len": 4,
+          "h": 1
+        },
+        {
+          "t": "tent",
+          "x": 48,
+          "z": -22
+        }
+      ]
+    }
+  ]
+}

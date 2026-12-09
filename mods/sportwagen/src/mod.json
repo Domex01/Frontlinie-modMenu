@@ -1,0 +1,707 @@
+{
+  "format": 1,
+  "id": "sportwagen",
+  "name": "Sportwagen & Umbauten",
+  "version": "1.0",
+  "author": "Claude für Dominik",
+  "description": "Der Supersportwagen „Toro GT“ (eigenes Modell, ~150 km/h), ein Rallye-Kübel, ein Renn-Krad, der schwere Sherman „Jumbo“ – und die Karte „Rennstrecke“ zum Ausprobieren.",
+  "vehicles": [
+    {
+      "id": "toro",
+      "base": "jeep",
+      "name": "Toro GT",
+      "paint": "#e8b414",
+      "seats": [
+        0,
+        2
+      ],
+      "stats": {
+        "hp": 320,
+        "maxF": 42,
+        "maxR": 8,
+        "acc": 13,
+        "brake": 22,
+        "turn": 1.1,
+        "roll": 1.2
+      },
+      "model": {
+        "obj": "models/toro.obj",
+        "wheels": [
+          {
+            "x": -0.86,
+            "y": 0.34,
+            "f": 1.32,
+            "r": 0.34,
+            "w": 0.26,
+            "steer": true
+          },
+          {
+            "x": 0.86,
+            "y": 0.34,
+            "f": 1.32,
+            "r": 0.34,
+            "w": 0.26,
+            "steer": true
+          },
+          {
+            "x": -0.88,
+            "y": 0.36,
+            "f": -1.38,
+            "r": 0.36,
+            "w": 0.32,
+            "steer": false
+          },
+          {
+            "x": 0.88,
+            "y": 0.36,
+            "f": -1.38,
+            "r": 0.36,
+            "w": 0.32,
+            "steer": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "rallye_kuebel",
+      "base": "kuebel",
+      "name": "Rallye-Kübel",
+      "paint": "#b8281c",
+      "stats": {
+        "maxF": 27,
+        "acc": 9,
+        "turn": 1.05,
+        "hp": 340
+      }
+    },
+    {
+      "id": "renn_krad",
+      "base": "wla",
+      "name": "Renn-Krad",
+      "paint": "#1d3f8a",
+      "stats": {
+        "maxF": 32,
+        "acc": 11,
+        "turn": 1.3
+      }
+    },
+    {
+      "id": "jumbo",
+      "base": "sherman",
+      "name": "Sherman „Jumbo“",
+      "paint": "#4b5530",
+      "stats": {
+        "hp": 2150,
+        "maxF": 8.6,
+        "acc": 2.2,
+        "armor": "heavy"
+      }
+    }
+  ],
+  "props": [
+    {
+      "id": "reifenstapel",
+      "name": "Reifenstapel",
+      "obj": "models/reifen.obj",
+      "size": 1.1,
+      "collide": true,
+      "material": "wood"
+    },
+    {
+      "id": "startbogen",
+      "name": "Start/Ziel-Bogen",
+      "obj": "models/startbogen.obj",
+      "size": 14.5,
+      "collide": false
+    }
+  ],
+  "maps": [
+    {
+      "id": "rennstrecke",
+      "name": "Rennstrecke",
+      "theme": "africa",
+      "size": 260,
+      "seed": 77,
+      "time": "day",
+      "weather": "clear",
+      "keepGenerated": false,
+      "vehicles": false,
+      "objects": [
+        {
+          "t": "spawnA",
+          "x": -30,
+          "z": -6
+        },
+        {
+          "t": "spawnA",
+          "x": -30,
+          "z": 0
+        },
+        {
+          "t": "spawnA",
+          "x": -30,
+          "z": 6
+        },
+        {
+          "t": "spawnA",
+          "x": -34,
+          "z": 3
+        },
+        {
+          "t": "spawnB",
+          "x": 30,
+          "z": -6
+        },
+        {
+          "t": "spawnB",
+          "x": 30,
+          "z": 0
+        },
+        {
+          "t": "spawnB",
+          "x": 30,
+          "z": 6
+        },
+        {
+          "t": "spawnB",
+          "x": 34,
+          "z": -3
+        },
+        {
+          "t": "spawnDM",
+          "x": 0,
+          "z": -20
+        },
+        {
+          "t": "spawnDM",
+          "x": 0,
+          "z": 20
+        },
+        {
+          "t": "spawnDM",
+          "x": -50,
+          "z": 0
+        },
+        {
+          "t": "spawnDM",
+          "x": 50,
+          "z": 0
+        },
+        {
+          "t": "flagA",
+          "x": -60,
+          "z": 0
+        },
+        {
+          "t": "flagB",
+          "x": 60,
+          "z": 0
+        },
+        {
+          "t": "hq",
+          "x": 0,
+          "z": 0
+        },
+        {
+          "t": "prop",
+          "model": "startbogen",
+          "x": 0,
+          "z": -70,
+          "ry": 0
+        },
+        {
+          "t": "vehicle",
+          "v": "toro",
+          "team": 0,
+          "x": -4,
+          "z": -66,
+          "r": 1
+        },
+        {
+          "t": "vehicle",
+          "v": "toro",
+          "team": 1,
+          "x": 4,
+          "z": -74,
+          "r": 1
+        },
+        {
+          "t": "vehicle",
+          "v": "rallye_kuebel",
+          "team": 0,
+          "x": -24,
+          "z": -14,
+          "r": 0
+        },
+        {
+          "t": "vehicle",
+          "v": "rallye_kuebel",
+          "team": 1,
+          "x": 24,
+          "z": 14,
+          "r": 2
+        },
+        {
+          "t": "vehicle",
+          "v": "renn_krad",
+          "team": 0,
+          "x": -24,
+          "z": 12,
+          "r": 0
+        },
+        {
+          "t": "vehicle",
+          "v": "renn_krad",
+          "team": 1,
+          "x": 24,
+          "z": -12,
+          "r": 2
+        },
+        {
+          "t": "vehicle",
+          "v": "jumbo",
+          "team": 0,
+          "x": -40,
+          "z": 30,
+          "r": 1
+        },
+        {
+          "t": "vehicle",
+          "k": "tank",
+          "team": 1,
+          "x": 40,
+          "z": -30,
+          "r": 3
+        },
+        {
+          "t": "sandbags",
+          "x": -18,
+          "z": 0,
+          "r": 1,
+          "len": 4,
+          "h": 1
+        },
+        {
+          "t": "sandbags",
+          "x": 18,
+          "z": 0,
+          "r": 1,
+          "len": 4,
+          "h": 1
+        },
+        {
+          "t": "house",
+          "x": 0,
+          "z": 30,
+          "r": 0,
+          "w": 10,
+          "d": 8,
+          "f": 1,
+          "roof": "flat",
+          "s": "plasterSand"
+        },
+        {
+          "t": "tent",
+          "x": -12,
+          "z": -40
+        },
+        {
+          "t": "tent",
+          "x": 12,
+          "z": -40
+        },
+        {
+          "t": "palm",
+          "x": -100,
+          "z": -80
+        },
+        {
+          "t": "palm",
+          "x": 100,
+          "z": 80
+        },
+        {
+          "t": "palm",
+          "x": 0,
+          "z": 5
+        },
+        {
+          "t": "prop",
+          "model": "reifenstapel",
+          "x": 88.0,
+          "z": 0.0,
+          "ry": 0
+        },
+        {
+          "t": "prop",
+          "model": "reifenstapel",
+          "x": 54.6,
+          "z": 0.0,
+          "ry": 0
+        },
+        {
+          "t": "haystack",
+          "x": 87.1,
+          "z": 7.4
+        },
+        {
+          "t": "haystack",
+          "x": 84.4,
+          "z": 14.7
+        },
+        {
+          "t": "haystack",
+          "x": 52.3,
+          "z": 9.1
+        },
+        {
+          "t": "prop",
+          "model": "reifenstapel",
+          "x": 80.0,
+          "z": 21.6,
+          "ry": 0
+        },
+        {
+          "t": "haystack",
+          "x": 74.0,
+          "z": 28.1
+        },
+        {
+          "t": "haystack",
+          "x": 45.9,
+          "z": 17.4
+        },
+        {
+          "t": "haystack",
+          "x": 66.5,
+          "z": 34.1
+        },
+        {
+          "t": "prop",
+          "model": "reifenstapel",
+          "x": 57.6,
+          "z": 39.3,
+          "ry": 0
+        },
+        {
+          "t": "prop",
+          "model": "reifenstapel",
+          "x": 35.7,
+          "z": 24.4,
+          "ry": 0
+        },
+        {
+          "t": "haystack",
+          "x": 47.6,
+          "z": 43.7
+        },
+        {
+          "t": "haystack",
+          "x": 36.6,
+          "z": 47.3
+        },
+        {
+          "t": "haystack",
+          "x": 22.7,
+          "z": 29.3
+        },
+        {
+          "t": "prop",
+          "model": "reifenstapel",
+          "x": 24.8,
+          "z": 49.9,
+          "ry": 0
+        },
+        {
+          "t": "haystack",
+          "x": 12.5,
+          "z": 51.5
+        },
+        {
+          "t": "haystack",
+          "x": 7.8,
+          "z": 31.9
+        },
+        {
+          "t": "haystack",
+          "x": 0.0,
+          "z": 52.0
+        },
+        {
+          "t": "prop",
+          "model": "reifenstapel",
+          "x": -12.5,
+          "z": 51.5,
+          "ry": 0
+        },
+        {
+          "t": "prop",
+          "model": "reifenstapel",
+          "x": -7.8,
+          "z": 31.9,
+          "ry": 0
+        },
+        {
+          "t": "haystack",
+          "x": -24.8,
+          "z": 49.9
+        },
+        {
+          "t": "haystack",
+          "x": -36.6,
+          "z": 47.3
+        },
+        {
+          "t": "haystack",
+          "x": -22.7,
+          "z": 29.3
+        },
+        {
+          "t": "prop",
+          "model": "reifenstapel",
+          "x": -47.6,
+          "z": 43.7,
+          "ry": 0
+        },
+        {
+          "t": "haystack",
+          "x": -57.6,
+          "z": 39.3
+        },
+        {
+          "t": "haystack",
+          "x": -35.7,
+          "z": 24.4
+        },
+        {
+          "t": "haystack",
+          "x": -66.5,
+          "z": 34.1
+        },
+        {
+          "t": "prop",
+          "model": "reifenstapel",
+          "x": -74.0,
+          "z": 28.1,
+          "ry": 0
+        },
+        {
+          "t": "prop",
+          "model": "reifenstapel",
+          "x": -45.9,
+          "z": 17.4,
+          "ry": 0
+        },
+        {
+          "t": "haystack",
+          "x": -80.0,
+          "z": 21.6
+        },
+        {
+          "t": "haystack",
+          "x": -84.4,
+          "z": 14.7
+        },
+        {
+          "t": "haystack",
+          "x": -52.3,
+          "z": 9.1
+        },
+        {
+          "t": "prop",
+          "model": "reifenstapel",
+          "x": -87.1,
+          "z": 7.4,
+          "ry": 0
+        },
+        {
+          "t": "haystack",
+          "x": -88.0,
+          "z": 0.0
+        },
+        {
+          "t": "haystack",
+          "x": -54.6,
+          "z": 0.0
+        },
+        {
+          "t": "haystack",
+          "x": -87.1,
+          "z": -7.4
+        },
+        {
+          "t": "prop",
+          "model": "reifenstapel",
+          "x": -84.4,
+          "z": -14.7,
+          "ry": 0
+        },
+        {
+          "t": "prop",
+          "model": "reifenstapel",
+          "x": -52.3,
+          "z": -9.1,
+          "ry": 0
+        },
+        {
+          "t": "haystack",
+          "x": -80.0,
+          "z": -21.6
+        },
+        {
+          "t": "haystack",
+          "x": -74.0,
+          "z": -28.1
+        },
+        {
+          "t": "haystack",
+          "x": -45.9,
+          "z": -17.4
+        },
+        {
+          "t": "prop",
+          "model": "reifenstapel",
+          "x": -66.5,
+          "z": -34.1,
+          "ry": 0
+        },
+        {
+          "t": "haystack",
+          "x": -57.6,
+          "z": -39.3
+        },
+        {
+          "t": "haystack",
+          "x": -35.7,
+          "z": -24.4
+        },
+        {
+          "t": "haystack",
+          "x": -47.6,
+          "z": -43.7
+        },
+        {
+          "t": "prop",
+          "model": "reifenstapel",
+          "x": -36.6,
+          "z": -47.3,
+          "ry": 0
+        },
+        {
+          "t": "prop",
+          "model": "reifenstapel",
+          "x": -22.7,
+          "z": -29.3,
+          "ry": 0
+        },
+        {
+          "t": "haystack",
+          "x": -24.8,
+          "z": -49.9
+        },
+        {
+          "t": "haystack",
+          "x": -12.5,
+          "z": -51.5
+        },
+        {
+          "t": "haystack",
+          "x": -7.8,
+          "z": -31.9
+        },
+        {
+          "t": "prop",
+          "model": "reifenstapel",
+          "x": -0.0,
+          "z": -52.0,
+          "ry": 0
+        },
+        {
+          "t": "haystack",
+          "x": 12.5,
+          "z": -51.5
+        },
+        {
+          "t": "haystack",
+          "x": 7.8,
+          "z": -31.9
+        },
+        {
+          "t": "haystack",
+          "x": 24.8,
+          "z": -49.9
+        },
+        {
+          "t": "prop",
+          "model": "reifenstapel",
+          "x": 36.6,
+          "z": -47.3,
+          "ry": 0
+        },
+        {
+          "t": "prop",
+          "model": "reifenstapel",
+          "x": 22.7,
+          "z": -29.3,
+          "ry": 0
+        },
+        {
+          "t": "haystack",
+          "x": 47.6,
+          "z": -43.7
+        },
+        {
+          "t": "haystack",
+          "x": 57.6,
+          "z": -39.3
+        },
+        {
+          "t": "haystack",
+          "x": 35.7,
+          "z": -24.4
+        },
+        {
+          "t": "prop",
+          "model": "reifenstapel",
+          "x": 66.5,
+          "z": -34.1,
+          "ry": 0
+        },
+        {
+          "t": "haystack",
+          "x": 74.0,
+          "z": -28.1
+        },
+        {
+          "t": "haystack",
+          "x": 45.9,
+          "z": -17.4
+        },
+        {
+          "t": "haystack",
+          "x": 80.0,
+          "z": -21.6
+        },
+        {
+          "t": "prop",
+          "model": "reifenstapel",
+          "x": 84.4,
+          "z": -14.7,
+          "ry": 0
+        },
+        {
+          "t": "prop",
+          "model": "reifenstapel",
+          "x": 52.3,
+          "z": -9.1,
+          "ry": 0
+        },
+        {
+          "t": "haystack",
+          "x": 87.1,
+          "z": -7.4
+        }
+      ]
+    }
+  ]
+}

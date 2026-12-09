@@ -1,0 +1,88 @@
+{
+  "rifleman": {
+    "name": "Schütze",
+    "desc": "Repetiergewehr oder Gewehrgranate + Pistole. Bajonett [V] und Munitionstasche [5].",
+    "primaries": [
+      "kar98",
+      "garand",
+      "mosin",
+      "g43",
+      "carbine",
+      "enfield",
+      "springfield",
+      "svt40",
+      "garandm7",
+      "kar98gw",
+      "arisaka99",
+      "johnson",
+      "delisle"
+    ],
+    "secondary": "pistol"
+  },
+  "assault": {
+    "name": "Sturm",
+    "desc": "Maschinenpistole + Pistole. S-Minen [5].",
+    "primaries": [
+      "thompson",
+      "mp40",
+      "sten",
+      "ppsh",
+      "stg44",
+      "grease",
+      "typ100",
+      "fg42",
+      "owen",
+      "pps43"
+    ],
+    "secondary": "pistol"
+  },
+  "sniper": {
+    "name": "Scharfschütze",
+    "desc": "Zielfernrohr-Gewehr + Pistole. Fernglas [N]: Gegner markieren (12 s, folgt dem Ziel).",
+    "primaries": [
+      "kar98s",
+      "springs",
+      "mosins",
+      "enfields",
+      "kar98zf41",
+      "g43zf4",
+      "svt40pu",
+      "m1c",
+      "arisaka99s"
+    ],
+    "secondary": "pistol"
+  },
+  "support": {
+    "name": "Unterstützung",
+    "desc": "MG oder Mörser + Pistole. Mit einem MG kannst du ein Lafetten-MG aufbauen [B]. Sanitätstasche [5].",
+    "primaries": [
+      "bar",
+      "bren",
+      "mg42",
+      "dp28",
+      "m2mortar",
+      "grw36",
+      "typ99lmg",
+      "lewis",
+      "typ89"
+    ],
+    "secondary": "pistol"
+  },
+  "engineer": {
+    "name": "Pionier",
+    "desc": "Schrotflinte, Flammenwerfer oder Panzerbüchse + Panzerabwehr. Tellerminen und Sprengladung [5].",
+    "primaries": [
+      "trenchgun",
+      "carbine",
+      "mp40",
+      "m2flame",
+      "fmw41",
+      "roks3",
+      "lifebuoy",
+      "typ100",
+      "ptrd",
+      "doublebarrel"
+    ],
+    "secondary": "launcher"
+  }
+}

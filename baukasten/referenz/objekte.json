@@ -1,0 +1,1306 @@
+{
+  "hinweis": "Kartenobjekte: \"t\" = Typ, x/z in Metern (Kartenmitte = 0/0, +X = Osten, +Z = Süden), r = Vierteldrehung 0–3. fields = übliche Zusatzfelder aus dem Karteneditor.",
+  "punkte": [
+    "spawnA",
+    "spawnB",
+    "spawnDM",
+    "flagA",
+    "flagB",
+    "hq",
+    "bombA",
+    "bombB",
+    "zone",
+    "defend"
+  ],
+  "editorPalette": [
+    {
+      "group": "Gebäude",
+      "t": "house",
+      "name": "Haus",
+      "fields": {
+        "w": 8,
+        "d": 8,
+        "f": 1,
+        "roof": "gable",
+        "s": "stone",
+        "ruin": 0
+      }
+    },
+    {
+      "group": "Gebäude",
+      "t": "house",
+      "name": "Haus 2 Stock",
+      "fields": {
+        "w": 10,
+        "d": 8,
+        "f": 2,
+        "roof": "gable",
+        "s": "plaster",
+        "ruin": 0
+      }
+    },
+    {
+      "group": "Gebäude",
+      "t": "house",
+      "name": "Flachdach",
+      "fields": {
+        "w": 8,
+        "d": 8,
+        "f": 1,
+        "roof": "flat",
+        "s": "plasterSand",
+        "ruin": 0
+      }
+    },
+    {
+      "group": "Gebäude",
+      "t": "house",
+      "name": "Ruine",
+      "fields": {
+        "w": 10,
+        "d": 8,
+        "f": 2,
+        "roof": "none",
+        "s": "brick",
+        "ruin": 0.7
+      }
+    },
+    {
+      "group": "Gebäude",
+      "t": "church",
+      "name": "Kirche",
+      "fields": {}
+    },
+    {
+      "group": "Gebäude",
+      "t": "bunker",
+      "name": "Bunker",
+      "fields": {
+        "w": 8,
+        "d": 7
+      }
+    },
+    {
+      "group": "Gebäude",
+      "t": "bunkerwood",
+      "name": "Holzbunker",
+      "fields": {
+        "w": 10,
+        "d": 5
+      }
+    },
+    {
+      "group": "Gebäude",
+      "t": "tent",
+      "name": "Zelt",
+      "fields": {
+        "w": 5,
+        "d": 4
+      }
+    },
+    {
+      "group": "Gebäude",
+      "t": "house",
+      "name": "Scheune",
+      "fields": {
+        "w": 16,
+        "d": 10,
+        "f": 1,
+        "roof": "gable",
+        "s": "log",
+        "ruin": 0
+      }
+    },
+    {
+      "group": "Gebäude",
+      "t": "house",
+      "name": "Lagerhalle",
+      "fields": {
+        "w": 20,
+        "d": 12,
+        "f": 2,
+        "roof": "flat",
+        "s": "brick",
+        "ruin": 0
+      }
+    },
+    {
+      "group": "Gebäude",
+      "t": "watertower",
+      "name": "Wasserturm",
+      "fields": {}
+    },
+    {
+      "group": "Gebäude",
+      "t": "platform",
+      "name": "Bahnsteig",
+      "fields": {
+        "len": 30
+      }
+    },
+    {
+      "group": "Gebäude",
+      "t": "crane",
+      "name": "Hafenkran",
+      "fields": {}
+    },
+    {
+      "group": "Bahn & Hafen",
+      "t": "track",
+      "name": "Gleis (40 m)",
+      "fields": {
+        "len": 40
+      }
+    },
+    {
+      "group": "Bahn & Hafen",
+      "t": "boxcar",
+      "name": "Güterwagen",
+      "fields": {
+        "v": 0
+      }
+    },
+    {
+      "group": "Bahn & Hafen",
+      "t": "flatcar",
+      "name": "Flachwagen",
+      "fields": {}
+    },
+    {
+      "group": "Bahn & Hafen",
+      "t": "loco",
+      "name": "Lokomotive",
+      "fields": {}
+    },
+    {
+      "group": "Bahn & Hafen",
+      "t": "coal",
+      "name": "Kohlehaufen",
+      "fields": {
+        "s": 2
+      }
+    },
+    {
+      "group": "Bahn & Hafen",
+      "t": "quaywall",
+      "name": "Kaimauer",
+      "fields": {
+        "len": 40,
+        "top": 1.6
+      }
+    },
+    {
+      "group": "Bahn & Hafen",
+      "t": "pier",
+      "name": "Holzsteg",
+      "fields": {
+        "len": 20,
+        "top": 1.4
+      }
+    },
+    {
+      "group": "Bahn & Hafen",
+      "t": "ship",
+      "name": "Frachtschiff",
+      "fields": {
+        "len": 46
+      }
+    },
+    {
+      "group": "Bahn & Hafen",
+      "t": "cratestack",
+      "name": "Kistenstapel",
+      "fields": {
+        "n": 3
+      }
+    },
+    {
+      "group": "Bahn & Hafen",
+      "t": "bridge",
+      "name": "Brücke",
+      "fields": {
+        "len": 14,
+        "w": 6
+      }
+    },
+    {
+      "group": "Stadt & Feld",
+      "t": "fountain",
+      "name": "Brunnen (Platz)",
+      "fields": {}
+    },
+    {
+      "group": "Stadt & Feld",
+      "t": "stall",
+      "name": "Marktstand",
+      "fields": {}
+    },
+    {
+      "group": "Stadt & Feld",
+      "t": "lamp",
+      "name": "Laterne",
+      "fields": {}
+    },
+    {
+      "group": "Stadt & Feld",
+      "t": "plowed",
+      "name": "Acker",
+      "fields": {
+        "w": 30,
+        "d": 20
+      }
+    },
+    {
+      "group": "Stadt & Feld",
+      "t": "gunpit",
+      "name": "Geschützstellung",
+      "fields": {
+        "rad": 5
+      }
+    },
+    {
+      "group": "Stadt & Feld",
+      "t": "minesign",
+      "name": "Minen-Schild",
+      "fields": {}
+    },
+    {
+      "group": "Deckung",
+      "t": "sandbags",
+      "name": "Sandsäcke",
+      "fields": {
+        "len": 4,
+        "h": 1
+      }
+    },
+    {
+      "group": "Deckung",
+      "t": "wall",
+      "name": "Mauer",
+      "fields": {
+        "len": 8,
+        "h": 1.3,
+        "s": "stone"
+      }
+    },
+    {
+      "group": "Deckung",
+      "t": "fence",
+      "name": "Zaun",
+      "fields": {
+        "len": 6
+      }
+    },
+    {
+      "group": "Deckung",
+      "t": "hedge",
+      "name": "Hecke",
+      "fields": {
+        "len": 10,
+        "h": 2.5
+      }
+    },
+    {
+      "group": "Deckung",
+      "t": "wire",
+      "name": "Stacheldraht",
+      "fields": {
+        "len": 10
+      }
+    },
+    {
+      "group": "Deckung",
+      "t": "crate",
+      "name": "Kiste",
+      "fields": {
+        "st": 1,
+        "s": 1
+      }
+    },
+    {
+      "group": "Deckung",
+      "t": "barrel",
+      "name": "Fass (explosiv)",
+      "fields": {}
+    },
+    {
+      "group": "Deckung",
+      "t": "ammo",
+      "name": "Munitionskiste",
+      "fields": {}
+    },
+    {
+      "group": "Deckung",
+      "t": "hedgehog",
+      "name": "Panzersperre",
+      "fields": {}
+    },
+    {
+      "group": "Deckung",
+      "t": "rubble",
+      "name": "Trümmer",
+      "fields": {
+        "s": 1.2,
+        "seed": 5
+      }
+    },
+    {
+      "group": "Deckung",
+      "t": "logs",
+      "name": "Baumstämme",
+      "fields": {}
+    },
+    {
+      "group": "Deckung",
+      "t": "trenchside",
+      "name": "Grabenwand",
+      "fields": {}
+    },
+    {
+      "group": "Natur",
+      "t": "tree",
+      "name": "Laubbaum",
+      "fields": {
+        "s": 1
+      }
+    },
+    {
+      "group": "Natur",
+      "t": "treeAutumn",
+      "name": "Herbstbaum",
+      "fields": {
+        "s": 1
+      }
+    },
+    {
+      "group": "Natur",
+      "t": "pine",
+      "name": "Tanne",
+      "fields": {
+        "s": 1
+      }
+    },
+    {
+      "group": "Natur",
+      "t": "pineSnow",
+      "name": "Tanne (Schnee)",
+      "fields": {
+        "s": 1
+      }
+    },
+    {
+      "group": "Natur",
+      "t": "palm",
+      "name": "Palme",
+      "fields": {
+        "s": 1
+      }
+    },
+    {
+      "group": "Natur",
+      "t": "deadtree",
+      "name": "Toter Baum",
+      "fields": {
+        "s": 1
+      }
+    },
+    {
+      "group": "Natur",
+      "t": "bush",
+      "name": "Busch",
+      "fields": {
+        "s": 1
+      }
+    },
+    {
+      "group": "Natur",
+      "t": "rock",
+      "name": "Felsen",
+      "fields": {
+        "s": 1.6,
+        "seed": 3
+      }
+    },
+    {
+      "group": "Natur",
+      "t": "haystack",
+      "name": "Heuballen",
+      "fields": {}
+    },
+    {
+      "group": "Pazifik & Berlin",
+      "t": "logbunker",
+      "name": "Holzstamm-Bunker",
+      "fields": {
+        "w": 7,
+        "d": 5,
+        "team": 1
+      }
+    },
+    {
+      "group": "Pazifik & Berlin",
+      "t": "landingcraft",
+      "name": "Landungsboot",
+      "fields": {
+        "v": 0
+      }
+    },
+    {
+      "group": "Pazifik & Berlin",
+      "t": "landingcraft",
+      "name": "Landungsboot (Wrack)",
+      "fields": {
+        "v": 1
+      }
+    },
+    {
+      "group": "Pazifik & Berlin",
+      "t": "house",
+      "name": "Bambushütte",
+      "fields": {
+        "w": 7,
+        "d": 5,
+        "f": 1,
+        "roof": "gable",
+        "s": "bamboo",
+        "ruin": 0
+      }
+    },
+    {
+      "group": "Pazifik & Berlin",
+      "t": "jungleTree",
+      "name": "Urwaldbaum",
+      "fields": {
+        "s": 1
+      }
+    },
+    {
+      "group": "Pazifik & Berlin",
+      "t": "fern",
+      "name": "Farn",
+      "fields": {
+        "s": 1
+      }
+    },
+    {
+      "group": "Pazifik & Berlin",
+      "t": "jungleBush",
+      "name": "Lianenbusch",
+      "fields": {
+        "s": 1
+      }
+    },
+    {
+      "group": "Pazifik & Berlin",
+      "t": "tram",
+      "name": "Straßenbahn (ausgebrannt)",
+      "fields": {
+        "v": 0
+      }
+    },
+    {
+      "group": "Pazifik & Berlin",
+      "t": "tramline",
+      "name": "Straßenbahnschienen",
+      "fields": {
+        "len": 40
+      }
+    },
+    {
+      "group": "Pazifik & Berlin",
+      "t": "adcolumn",
+      "name": "Litfaßsäule",
+      "fields": {}
+    },
+    {
+      "group": "Pazifik & Berlin",
+      "t": "barricade",
+      "name": "Barrikade",
+      "fields": {
+        "len": 6,
+        "seed": 3
+      }
+    },
+    {
+      "group": "Pazifik & Berlin",
+      "t": "dragonteeth",
+      "name": "Höckerlinie",
+      "fields": {
+        "n": 4
+      }
+    },
+    {
+      "group": "Pazifik & Berlin",
+      "t": "monument",
+      "name": "Denkmal (zerstört)",
+      "fields": {}
+    },
+    {
+      "group": "Pazifik & Berlin",
+      "t": "tenement",
+      "name": "Mietshaus-Ruine",
+      "fields": {
+        "w": 12,
+        "d": 10,
+        "f": 4,
+        "s": "plasterGrey",
+        "ruin": 0.4
+      }
+    },
+    {
+      "group": "Pazifik & Berlin",
+      "t": "housefire",
+      "name": "Hausbrand",
+      "fields": {
+        "s": 3,
+        "h": 2,
+        "n": 3,
+        "plume": 1
+      }
+    },
+    {
+      "group": "Pazifik & Berlin",
+      "t": "smokeplume",
+      "name": "Rauchsäule",
+      "fields": {
+        "s": 1
+      }
+    },
+    {
+      "group": "Cassino & Arnheim",
+      "t": "casAbbey",
+      "name": "Klosterruine",
+      "fields": {
+        "w": 30,
+        "d": 50,
+        "seed": 7
+      }
+    },
+    {
+      "group": "Cassino & Arnheim",
+      "t": "casArcade",
+      "name": "Bogengang",
+      "fields": {
+        "len": 13,
+        "dep": 3.2,
+        "ruin": 0.3,
+        "seed": 5
+      }
+    },
+    {
+      "group": "Cassino & Arnheim",
+      "t": "casDrywall",
+      "name": "Trockenmauer",
+      "fields": {
+        "len": 5,
+        "h": 1
+      }
+    },
+    {
+      "group": "Cassino & Arnheim",
+      "t": "casShrine",
+      "name": "Wegkapelle",
+      "fields": {}
+    },
+    {
+      "group": "Cassino & Arnheim",
+      "t": "olive",
+      "name": "Olivenbaum",
+      "fields": {
+        "s": 1
+      }
+    },
+    {
+      "group": "Cassino & Arnheim",
+      "t": "cypress",
+      "name": "Zypresse",
+      "fields": {
+        "s": 1
+      }
+    },
+    {
+      "group": "Cassino & Arnheim",
+      "t": "arnHouse",
+      "name": "Giebelhaus",
+      "fields": {
+        "w": 7,
+        "d": 10,
+        "f": 3,
+        "s": "brick",
+        "g": 0,
+        "ruin": 0,
+        "seed": 11
+      }
+    },
+    {
+      "group": "Cassino & Arnheim",
+      "t": "arnHouse",
+      "name": "Giebelhaus (glatt)",
+      "fields": {
+        "w": 8,
+        "d": 10,
+        "f": 2,
+        "s": "brick",
+        "g": 1,
+        "ruin": 0,
+        "seed": 12
+      }
+    },
+    {
+      "group": "Cassino & Arnheim",
+      "t": "arnBridge",
+      "name": "Straßenbrücke (Bogen)",
+      "fields": {
+        "span": 32,
+        "lv": 12,
+        "w": 12,
+        "y": 5.6
+      }
+    },
+    {
+      "group": "Cassino & Arnheim",
+      "t": "arnRamp",
+      "name": "Brückenrampe (Mauern)",
+      "fields": {
+        "len": 30,
+        "w": 12
+      }
+    },
+    {
+      "group": "Cassino & Arnheim",
+      "t": "arnPontoon",
+      "name": "Pontonbrücke",
+      "fields": {
+        "len": 40,
+        "w": 6,
+        "y": 0.95
+      }
+    },
+    {
+      "group": "Cassino & Arnheim",
+      "t": "arnBandstand",
+      "name": "Musikpavillon",
+      "fields": {}
+    },
+    {
+      "group": "Cassino & Arnheim",
+      "t": "arnRail",
+      "name": "Geländer",
+      "fields": {
+        "len": 8
+      }
+    },
+    {
+      "group": "Fahrzeuge",
+      "t": "vehicle",
+      "name": "Jeep/Kübel (Alliierte)",
+      "fields": {
+        "k": "light",
+        "team": 0
+      }
+    },
+    {
+      "group": "Fahrzeuge",
+      "t": "vehicle",
+      "name": "Jeep/Kübel (Achse)",
+      "fields": {
+        "k": "light",
+        "team": 1
+      }
+    },
+    {
+      "group": "Fahrzeuge",
+      "t": "vehicle",
+      "name": "Halbkette (Alliierte)",
+      "fields": {
+        "k": "ht",
+        "team": 0
+      }
+    },
+    {
+      "group": "Fahrzeuge",
+      "t": "vehicle",
+      "name": "Halbkette (Achse)",
+      "fields": {
+        "k": "ht",
+        "team": 1
+      }
+    },
+    {
+      "group": "Fahrzeuge",
+      "t": "vehicle",
+      "name": "Panzer (Alliierte)",
+      "fields": {
+        "k": "tank",
+        "team": 0
+      }
+    },
+    {
+      "group": "Fahrzeuge",
+      "t": "vehicle",
+      "name": "Panzer (Achse)",
+      "fields": {
+        "k": "tank",
+        "team": 1
+      }
+    },
+    {
+      "group": "Fahrzeuge",
+      "t": "vehicle",
+      "name": "Motorrad (Alliierte)",
+      "fields": {
+        "k": "bike",
+        "team": 0
+      }
+    },
+    {
+      "group": "Fahrzeuge",
+      "t": "vehicle",
+      "name": "Motorrad (Achse)",
+      "fields": {
+        "k": "bike",
+        "team": 1
+      }
+    },
+    {
+      "group": "Fahrzeuge",
+      "t": "vehicle",
+      "name": "Spähwagen (Alliierte)",
+      "fields": {
+        "k": "scout",
+        "team": 0
+      }
+    },
+    {
+      "group": "Fahrzeuge",
+      "t": "vehicle",
+      "name": "Spähwagen (Achse)",
+      "fields": {
+        "k": "scout",
+        "team": 1
+      }
+    },
+    {
+      "group": "Fahrzeuge",
+      "t": "vehicle",
+      "name": "Schwerer Panzer (Alliierte)",
+      "fields": {
+        "k": "heavy",
+        "team": 0
+      }
+    },
+    {
+      "group": "Fahrzeuge",
+      "t": "vehicle",
+      "name": "Tiger (Achse)",
+      "fields": {
+        "k": "heavy",
+        "team": 1
+      }
+    },
+    {
+      "group": "Fahrzeuge",
+      "t": "vehicle",
+      "name": "Lastwagen (Alliierte)",
+      "fields": {
+        "k": "truck",
+        "team": 0
+      }
+    },
+    {
+      "group": "Fahrzeuge",
+      "t": "vehicle",
+      "name": "Lastwagen (Achse)",
+      "fields": {
+        "k": "truck",
+        "team": 1
+      }
+    },
+    {
+      "group": "Fahrzeuge",
+      "t": "vehicle",
+      "name": "Jagdflugzeug (Alliierte)",
+      "fields": {
+        "k": "fighter",
+        "team": 0
+      }
+    },
+    {
+      "group": "Fahrzeuge",
+      "t": "vehicle",
+      "name": "Jagdflugzeug (Achse)",
+      "fields": {
+        "k": "fighter",
+        "team": 1
+      }
+    },
+    {
+      "group": "Fahrzeuge",
+      "t": "vehicle",
+      "name": "Jagdbomber (Alliierte)",
+      "fields": {
+        "k": "attacker",
+        "team": 0
+      }
+    },
+    {
+      "group": "Fahrzeuge",
+      "t": "vehicle",
+      "name": "Jagdbomber (Achse)",
+      "fields": {
+        "k": "attacker",
+        "team": 1
+      }
+    },
+    {
+      "group": "Fahrzeuge",
+      "t": "vehicle",
+      "name": "Hubschrauber (Alliierte)",
+      "fields": {
+        "k": "heli",
+        "team": 0
+      }
+    },
+    {
+      "group": "Fahrzeuge",
+      "t": "vehicle",
+      "name": "Hubschrauber (Achse)",
+      "fields": {
+        "k": "heli",
+        "team": 1
+      }
+    },
+    {
+      "group": "Fahrzeuge",
+      "t": "tank",
+      "name": "Panzerwrack",
+      "fields": {}
+    },
+    {
+      "group": "Fahrzeuge",
+      "t": "truck",
+      "name": "LKW-Wrack",
+      "fields": {}
+    },
+    {
+      "group": "Fahrzeuge",
+      "t": "jeep",
+      "name": "Jeep-Wrack",
+      "fields": {}
+    },
+    {
+      "group": "Fahrzeuge",
+      "t": "cart",
+      "name": "Karren",
+      "fields": {}
+    },
+    {
+      "group": "Fahrzeuge",
+      "t": "well",
+      "name": "Brunnen",
+      "fields": {}
+    },
+    {
+      "group": "Fahrzeuge",
+      "t": "fire",
+      "name": "Feuer",
+      "fields": {}
+    },
+    {
+      "group": "Fahrzeuge",
+      "t": "vehicle",
+      "name": "Sturmboot (Alliierte)",
+      "fields": {
+        "k": "boat",
+        "team": 0
+      }
+    },
+    {
+      "group": "Fahrzeuge",
+      "t": "vehicle",
+      "name": "Sturmboot (Achse)",
+      "fields": {
+        "k": "boat",
+        "team": 1
+      }
+    },
+    {
+      "group": "Fahrzeuge",
+      "t": "vehicle",
+      "name": "Landungsboot fahrbar (Alliierte)",
+      "fields": {
+        "k": "lcvp",
+        "team": 0
+      }
+    },
+    {
+      "group": "Fahrzeuge",
+      "t": "vehicle",
+      "name": "Landungsboot fahrbar (Achse)",
+      "fields": {
+        "k": "lcvp",
+        "team": 1
+      }
+    },
+    {
+      "group": "Spiel",
+      "t": "spawnA",
+      "name": "Spawn Alliierte",
+      "fields": {}
+    },
+    {
+      "group": "Spiel",
+      "t": "spawnB",
+      "name": "Spawn Achse",
+      "fields": {}
+    },
+    {
+      "group": "Spiel",
+      "t": "spawnDM",
+      "name": "Spawn Deathmatch",
+      "fields": {}
+    },
+    {
+      "group": "Spiel",
+      "t": "flagA",
+      "name": "Flagge Alliierte",
+      "fields": {}
+    },
+    {
+      "group": "Spiel",
+      "t": "flagB",
+      "name": "Flagge Achse",
+      "fields": {}
+    },
+    {
+      "group": "Spiel",
+      "t": "hq",
+      "name": "HQ-Punkt",
+      "fields": {}
+    },
+    {
+      "group": "Spiel",
+      "t": "bombA",
+      "name": "Bombenziel A",
+      "fields": {}
+    },
+    {
+      "group": "Spiel",
+      "t": "bombB",
+      "name": "Bombenziel B",
+      "fields": {}
+    },
+    {
+      "group": "Spiel",
+      "t": "zone",
+      "name": "Sektor (Mission)",
+      "fields": {
+        "i": 0
+      }
+    },
+    {
+      "group": "Spiel",
+      "t": "defend",
+      "name": "Stellung (Mission)",
+      "fields": {}
+    },
+    {
+      "group": "Spiel",
+      "t": "flak",
+      "name": "Flak (Mission)",
+      "fields": {}
+    },
+    {
+      "group": "Spiel",
+      "t": "flak88",
+      "name": "Flak 88 (benutzbar)",
+      "fields": {}
+    },
+    {
+      "group": "Spiel",
+      "t": "mgnest",
+      "name": "MG-Nest",
+      "fields": {}
+    },
+    {
+      "group": "Spiel",
+      "t": "emplace",
+      "name": "Pak (Alliierte)",
+      "fields": {
+        "k": "pak",
+        "team": 0
+      }
+    },
+    {
+      "group": "Spiel",
+      "t": "emplace",
+      "name": "Pak (Achse)",
+      "fields": {
+        "k": "pak",
+        "team": 1
+      }
+    },
+    {
+      "group": "Spiel",
+      "t": "emplace",
+      "name": "Flak (Alliierte)",
+      "fields": {
+        "k": "flak",
+        "team": 0
+      }
+    },
+    {
+      "group": "Spiel",
+      "t": "emplace",
+      "name": "Flak (Achse)",
+      "fields": {
+        "k": "flak",
+        "team": 1
+      }
+    },
+    {
+      "group": "Spiel",
+      "t": "emplace",
+      "name": "Mörserstellung (Alliierte)",
+      "fields": {
+        "k": "moerser",
+        "team": 0
+      }
+    },
+    {
+      "group": "Spiel",
+      "t": "emplace",
+      "name": "Mörserstellung (Achse)",
+      "fields": {
+        "k": "moerser",
+        "team": 1
+      }
+    },
+    {
+      "group": "Kursk & Iwo Jima",
+      "t": "kfield",
+      "name": "Weizenfeld",
+      "fields": {
+        "w": 30,
+        "d": 20,
+        "v": 0,
+        "seed": 3
+      }
+    },
+    {
+      "group": "Kursk & Iwo Jima",
+      "t": "kfield",
+      "name": "Sonnenblumenfeld",
+      "fields": {
+        "w": 30,
+        "d": 20,
+        "v": 1,
+        "seed": 5
+      }
+    },
+    {
+      "group": "Kursk & Iwo Jima",
+      "t": "kwindmill",
+      "name": "Windmühle",
+      "fields": {
+        "seed": 3
+      }
+    },
+    {
+      "group": "Kursk & Iwo Jima",
+      "t": "house",
+      "name": "Holzhaus (Isba)",
+      "fields": {
+        "w": 8,
+        "d": 6,
+        "f": 1,
+        "roof": "gable",
+        "s": "izba",
+        "ruin": 0
+      }
+    },
+    {
+      "group": "Kursk & Iwo Jima",
+      "t": "ktankpit",
+      "name": "Panzerstellung",
+      "fields": {
+        "w": 6,
+        "d": 9
+      }
+    },
+    {
+      "group": "Kursk & Iwo Jima",
+      "t": "kpakpit",
+      "name": "Pak-Stellung (Kulisse)",
+      "fields": {
+        "team": 0
+      }
+    },
+    {
+      "group": "Kursk & Iwo Jima",
+      "t": "khorizon",
+      "name": "Rauch am Horizont",
+      "fields": {
+        "n": 4,
+        "seed": 9
+      }
+    },
+    {
+      "group": "Kursk & Iwo Jima",
+      "t": "ijpillbox",
+      "name": "Betonbunker",
+      "fields": {
+        "w": 5.5,
+        "d": 4.6,
+        "team": 1
+      }
+    },
+    {
+      "group": "Kursk & Iwo Jima",
+      "t": "ijtunnel",
+      "name": "Stollen (durch Hügel)",
+      "fields": {
+        "L": 26,
+        "hw": 1.5
+      }
+    },
+    {
+      "group": "Kursk & Iwo Jima",
+      "t": "ijcave",
+      "name": "Höhleneingang",
+      "fields": {
+        "seed": 3
+      }
+    },
+    {
+      "group": "Kursk & Iwo Jima",
+      "t": "ijvent",
+      "name": "Schwefelquelle",
+      "fields": {
+        "s": 2.5,
+        "seed": 5
+      }
+    }
+  ],
+  "alleTypen": [
+    "adcolumn",
+    "ammo",
+    "arnBandstand",
+    "arnBridge",
+    "arnHouse",
+    "arnPontoon",
+    "arnRail",
+    "arnRamp",
+    "barrel",
+    "barricade",
+    "bombA",
+    "bombB",
+    "boxcar",
+    "bridge",
+    "bunker",
+    "bunkerwood",
+    "bush",
+    "cart",
+    "casAbbey",
+    "casArcade",
+    "casDrywall",
+    "casShrine",
+    "church",
+    "coal",
+    "crane",
+    "crate",
+    "crater",
+    "cratestack",
+    "cypress",
+    "deadtree",
+    "defend",
+    "dragonteeth",
+    "emplace",
+    "fence",
+    "fern",
+    "fire",
+    "flagA",
+    "flagB",
+    "flak",
+    "flak88",
+    "flatcar",
+    "fountain",
+    "foxhole",
+    "gangway",
+    "gunpit",
+    "haystack",
+    "hedge",
+    "hedgehog",
+    "house",
+    "housefire",
+    "hq",
+    "ijcave",
+    "ijpillbox",
+    "ijtunnel",
+    "ijvent",
+    "jeep",
+    "jungleBush",
+    "jungleTree",
+    "kfield",
+    "khorizon",
+    "kpakpit",
+    "ktankpit",
+    "kwindmill",
+    "lamp",
+    "landingcraft",
+    "loco",
+    "logbunker",
+    "logs",
+    "mgnest",
+    "minefield",
+    "minesign",
+    "monument",
+    "olive",
+    "palm",
+    "pier",
+    "pine",
+    "pineSnow",
+    "platform",
+    "plowed",
+    "quaywall",
+    "rock",
+    "rubble",
+    "rubblehill",
+    "sandbags",
+    "ship",
+    "smokeplume",
+    "spawnA",
+    "spawnB",
+    "spawnDM",
+    "stall",
+    "surf",
+    "tank",
+    "tenement",
+    "tent",
+    "trArea",
+    "trBerm",
+    "trCone",
+    "trGate",
+    "trPad",
+    "trRack",
+    "trRail",
+    "trRunway",
+    "trSign",
+    "trStand",
+    "trTarget",
+    "track",
+    "tram",
+    "tramline",
+    "tree",
+    "treeAutumn",
+    "trenchseg",
+    "trenchside",
+    "truck",
+    "vehicle",
+    "wall",
+    "watertower",
+    "well",
+    "wire",
+    "zone"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "hinweis": "usemtl-Namen in OBJ-Dateien von props (oder \"#rrggbb\"). Ohne usemtl gilt color bzw. texture.",
+  "farben": {
+    "wood": "#7a5a3a",
+    "woodDark": "#4a3524",
+    "stone": "#8a877e",
+    "concrete": "#9a9890",
+    "brick": "#8a4a36",
+    "metal": "#5a5e62",
+    "rust": "#7a4a2a",
+    "olive": "#4b5232",
+    "roof": "#5a3a2e",
+    "cloth": "#8a7a5a",
+    "canvas": "#9a8e6a",
+    "glass": "#9ab4c4",
+    "sand": "#b8a878",
+    "white": "#dddddd",
+    "black": "#222222",
+    "red": "#9a2a22",
+    "green": "#3e5a2e"
+  },
+  "kollision": [
+    "wood",
+    "stone",
+    "metal"
+  ]
+}
