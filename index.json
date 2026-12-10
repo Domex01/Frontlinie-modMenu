@@ -128,6 +128,22 @@
       "suggestion": null,
       "created": "2026-12-09T21:27:53.741Z",
       "updated": "2026-12-09T21:27:53.747Z"
+    },
+    {
+      "id": "scharfschuetzen-duell",
+      "name": "Scharfschützen-Duell",
+      "version": "1.0",
+      "author": "Claude für Dominik",
+      "description": "Zwei neue Scharfschützengewehre – Kar98k Zf. 6×42 (6-fach) und Mosin-Nagant PE (4-fach) – und die kleine Karte „Ruinen-Duell“: zwei zerschossene Häuserzeilen mit vielen Fensterplätzen, dazwischen Niemandsland mit Trümmern, Kratern und Wracks.",
+      "file": "mods/scharfschuetzen-duell/scharfschuetzen-duell-1.0.zip",
+      "size": 1581,
+      "sha256": "c2e604fb6c6927b35d613ec69a3106ca74f42909dbe80cd16d64250a134717f6",
+      "weapons": 2,
+      "maps": 1,
+      "props": 0,
+      "suggestion": null,
+      "created": "2026-12-09T21:28:47.782Z",
+      "updated": "2026-12-09T21:28:47.782Z"
     }
   ],
   "updated": "2026-12-09T21:20:48.510Z"
