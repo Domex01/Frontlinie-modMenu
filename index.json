@@ -2,6 +2,22 @@
   "format": 1,
   "mods": [
     {
+      "id": "kuens-nachbau",
+      "name": "Kuens – Nachbau",
+      "version": "1.0",
+      "author": "Dominik & Claude",
+      "description": "Kuens–Caines (Passeier) im Maßstab 1:1 auf 512 × 512 m: echtes Gelände, Straßen, Apfelanlagen, Wald, Spronserbach und die Häuser nach ihren Grundrissen. Gelände: Autonome Provinz Bozen – Südtirol, Digitales Geländemodell 2,5 m. Karte: © OpenStreetMap-Mitwirkende (ODbL). Braucht Spielversion 27.",
+      "file": "mods/kuens-nachbau/kuens-nachbau-1.0.zip",
+      "size": 1243267,
+      "sha256": "ff7669383c06ff14eeae626ed2276cf1d72207dbeef1061b99adb8ab55bdae8c",
+      "weapons": 0,
+      "maps": 1,
+      "props": 88,
+      "suggestion": null,
+      "created": "2026-12-10T21:25:12.215Z",
+      "updated": "2026-12-10T21:25:12.220Z"
+    },
+    {
       "id": "sportwagen",
       "name": "Sportwagen & Umbauten",
       "version": "1.2",
@@ -226,5 +242,5 @@
       "updated": "2026-12-09T21:30:57.009Z"
     }
   ],
-  "updated": "2026-12-09T17:44:49.133Z"
+  "updated": "2026-12-10T21:25:12.220Z"
 }

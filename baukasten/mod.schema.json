@@ -1105,6 +1105,29 @@
               "stone",
               "metal"
             ]
+          },
+          "materials": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "texture": {
+                  "type": "string"
+                },
+                "color": {
+                  "type": "string"
+                },
+                "rough": {
+                  "type": "number"
+                },
+                "metal": {
+                  "type": "number"
+                },
+                "opacity": {
+                  "type": "number"
+                }
+              }
+            }
           }
         }
       }
@@ -1243,6 +1266,69 @@
                   "replace",
                   "add"
                 ]
+              },
+              "encoding": {
+                "enum": [
+                  "gray",
+                  "rg16"
+                ]
+              }
+            }
+          },
+          "ground": {
+            "type": "object",
+            "properties": {
+              "image": {
+                "type": "string"
+              },
+              "layers": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "enum": [
+                    "grass",
+                    "meadow",
+                    "dirt",
+                    "mud",
+                    "gravel",
+                    "cobble",
+                    "concrete",
+                    "asphalt",
+                    "forestFloor",
+                    "sand",
+                    "sandRock",
+                    "snow",
+                    "snowMud",
+                    "rubbleGround",
+                    "jungleFloor"
+                  ]
+                }
+              }
+            }
+          },
+          "surround": {
+            "type": "object",
+            "required": [
+              "image",
+              "size",
+              "min",
+              "max"
+            ],
+            "properties": {
+              "image": {
+                "type": "string"
+              },
+              "size": {
+                "type": "number",
+                "minimum": 200,
+                "maximum": 8000
+              },
+              "min": {
+                "type": "number"
+              },
+              "max": {
+                "type": "number"
               }
             }
           },
@@ -1270,7 +1356,7 @@
           },
           "objects": {
             "type": "array",
-            "maxItems": 3000,
+            "maxItems": 6000,
             "items": {
               "type": "object",
               "required": [
@@ -1406,6 +1492,10 @@
                     "zBox",
                     "zDoor",
                     "zBarricade",
+                    "orchard",
+                    "road",
+                    "stream",
+                    "wallLine",
                     "prop"
                   ]
                 },
@@ -1449,6 +1539,32 @@
                 },
                 "flat": {
                   "type": "boolean"
+                },
+                "conform": {
+                  "type": "boolean"
+                },
+                "dy": {
+                  "type": "number"
+                },
+                "x2": {
+                  "type": "number"
+                },
+                "z2": {
+                  "type": "number"
+                },
+                "pts": {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "type": "number"
+                    }
+                  }
+                },
+                "w": {
+                  "type": "number"
                 }
               }
             }

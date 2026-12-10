@@ -16,6 +16,8 @@ const VEH_TYPES = {}, VEH_MODELS = {}; for (const v of RF.fahrzeuge) { VEH_TYPES
 const FACTIONS = Object.fromEntries(Object.keys(RFR.fraktionen).map(k => [k, {}])), VEH_PAINT = Object.fromEntries(RFR.fahrzeugLackierungen.map(k => [k, {}]));
 const GunMats = Object.fromEntries(RM.waffenMaterialien.map(k => [k, () => 0]));
 // ---- aus 25_mods.js ----
+const GROUND_TEX_OK = ['grass', 'meadow', 'dirt', 'mud', 'gravel', 'cobble', 'concrete', 'asphalt', 'forestFloor', 'sand', 'sandRock', 'snow', 'snowMud', 'rubbleGround', 'jungleFloor'];
+
 const MOD_FORMAT = 2; // 2: Baukasten-Modelle (kit), Fahrzeug-Spawns; Format-1-Pakete laufen weiter
 const MOD_FORMATS = [1, 2];
 
@@ -250,6 +252,17 @@ function modValidate(man, files) {
     if (p.color != null && !/^#[0-9a-f]{6}$/i.test(p.color)) E.push(P + '.color: Farbe als "#rrggbb"');
     if (p.size != null && !num(p.size, 0.1, 200)) E.push(P + '.size: 0,1–200 (Meter, längste Seite)');
     if (p.material != null && !MOD_COLL_MATS.includes(p.material)) E.push(P + '.material: ' + MOD_COLL_MATS.join(', '));
+    if (p.materials != null) { // v27
+      if (typeof p.materials !== 'object' || Array.isArray(p.materials) || Object.keys(p.materials).length > 64) E.push(P + '.materials: Objekt { usemtl-Name: { texture, color, rough, metal, opacity } }, höchstens 64');
+      else for (const [k, d] of Object.entries(p.materials)) {
+        const Q = P + '.materials.' + k;
+        if (k.length > 32 || !d || typeof d !== 'object') { E.push(Q + ': Name max. 32 Zeichen, Wert ein Objekt'); continue; }
+        if (d.texture != null && (!str(d.texture, 200) || !/\.(png|jpe?g)$/i.test(d.texture) || !has(d.texture))) E.push(Q + '.texture: PNG/JPG im Paket');
+        if (d.color != null && !/^#[0-9a-f]{6}$/i.test(d.color)) E.push(Q + '.color: "#rrggbb"');
+        for (const f of ['rough', 'metal']) if (d[f] != null && !num(d[f], 0, 1)) E.push(Q + `.${f}: 0–1`);
+        if (d.opacity != null && !num(d.opacity, 0.05, 1)) E.push(Q + '.opacity: 0,05–1');
+      }
+    }
   });
   const weapons = Array.isArray(man.weapons) ? man.weapons : [], wIds = new Set();
   if (man.weapons != null && !Array.isArray(man.weapons)) E.push('weapons: muss eine Liste sein');
@@ -338,13 +351,28 @@ function modValidate(man, files) {
       if (!H || typeof H !== 'object' || !str(H.image, 200) || !has(H.image)) E.push(P + '.heightmap.image: Bilddatei (PNG) im Paket');
       if (H && (!num(H.min, -100, 300) || !num(H.max, -100, 300) || H.max < H.min)) E.push(P + '.heightmap: min und max (Meter, max ≥ min)');
       if (H && H.mode != null && !['replace', 'add'].includes(H.mode)) E.push(P + '.heightmap.mode: "replace" oder "add"');
+      if (H && H.encoding != null && !['gray', 'rg16'].includes(H.encoding)) E.push(P + '.heightmap.encoding: "gray" (Graustufen) oder "rg16" (16 Bit: Rot = hohes, Grün = tiefes Byte)');
       if (m.keepGenerated !== false) W.push(P + ': Höhenbild mit erzeugten Objekten – Häuser können schweben oder einsinken. Tipp: "keepGenerated": false');
+    }
+    if (m.surround != null) { // v27
+      const U = m.surround;
+      if (!U || typeof U !== 'object' || !str(U.image, 200) || !/\.png$/i.test(U.image) || !has(U.image)) E.push(P + '.surround.image: PNG im Paket (16 Bit: Rot = hohes, Grün = tiefes Byte)');
+      if (U && (!num(U.size, 200, 8000) || !num(U.min, -500, 4000) || !num(U.max, -500, 4000) || U.max < U.min)) E.push(P + '.surround: size (200–8000 m), min und max (Meter, gleicher Nullpunkt wie heightmap)');
+      else if (U && U.size < half * 2 + 200) W.push(P + '.surround.size: kleiner als Karte + 2 × 100 m – die Umgebung ist kaum zu sehen');
+    }
+    if (m.ground != null) { // v27
+      const G = m.ground;
+      if (!G || typeof G !== 'object') E.push(P + '.ground: Objekt { image, layers }');
+      else {
+        if (G.image != null && (!str(G.image, 200) || !/\.png$/i.test(G.image) || !has(G.image))) E.push(P + '.ground.image: PNG im Paket (Rot = 2. Bodenart, Grün = 3. Bodenart)');
+        if (G.layers != null && !(Array.isArray(G.layers) && G.layers.length === 3 && G.layers.every(x => GROUND_TEX_OK.includes(x)))) E.push(P + '.ground.layers: genau 3 aus ' + GROUND_TEX_OK.join(', '));
+      }
     }
     if (m.remove != null && (!Array.isArray(m.remove) || m.remove.some(r => !r || !num(r.x, -600, 600) || !num(r.z, -600, 600) || !num(r.r, 0.5, 600)))) E.push(P + '.remove: Liste aus { "x", "z", "r" }');
     const objs = m.objects == null ? [] : m.objects;
     if (!Array.isArray(objs)) E.push(P + '.objects: muss eine Liste sein');
     else {
-      if (objs.length > 3000) E.push(P + '.objects: höchstens 3000');
+      if (objs.length > 6000) E.push(P + '.objects: höchstens 6000');
       let spawns = { A: 0, B: 0, DM: 0, Z: 0 };
       const zMap = Array.isArray(m.modes) && m.modes.includes('zombie');
       const zDoors = new Set(), zZones = new Set();
@@ -356,6 +384,20 @@ function modValidate(man, files) {
         if (o.t === 'vehicle' && o.v != null && !vIds.has(o.v) && !ground.includes(o.v)) E.push(Q + `.v: Fahrzeug "${o.v}" gibt es weder in dieser Mod noch im Spiel (siehe referenz/fahrzeuge.json)`);
         if (!num(o.x, -half + 1, half - 1) || !num(o.z, -half + 1, half - 1)) E.push(Q + `: x und z müssen innerhalb ±${half - 1} liegen`);
         if (o.r != null && !(Number.isInteger(o.r) && o.r >= 0 && o.r <= 3)) E.push(Q + '.r: Vierteldrehung 0–3');
+        const inB = (x, z) => num(x, -half + 0.5, half - 0.5) && num(z, -half + 0.5, half - 0.5);
+        if (o.t === 'orchard') { // v27
+          if (!inB(o.x2, o.z2)) E.push(Q + `: x2 und z2 (Ende der Reihe) innerhalb ±${half - 0.5}`); else if (Math.hypot(o.x2 - o.x, o.z2 - o.z) > 400) E.push(Q + ': Reihe höchstens 400 m lang');
+          if (o.k != null && !['apple', 'vine'].includes(o.k)) E.push(Q + '.k: "apple" oder "vine"');
+          for (const [f, a, b] of [['sp', 0.5, 5], ['pe', 3, 30], ['s', 0.6, 1.4]]) if (o[f] != null && !num(o[f], a, b)) E.push(Q + `.${f}: ${a}–${b}`);
+          if (o.net != null && o.net !== 0 && o.net !== 1) E.push(Q + '.net: 0 oder 1');
+        }
+        if (o.t === 'wallLine') { if (o.s != null && !['stone', 'retaining', 'wood', 'concrete'].includes(o.s)) E.push(Q + '.s: stone, retaining, wood oder concrete'); if (o.h != null && !num(o.h, 0.4, 6)) E.push(Q + '.h: 0,4–6 m'); }
+        if (o.t === 'road' || o.t === 'stream' || o.t === 'wallLine') {
+          if (!Array.isArray(o.pts) || o.pts.length < 2 || o.pts.length > 2000 || o.pts.some(q => !Array.isArray(q) || q.length !== 2 || !inB(q[0], q[1]))) E.push(Q + `.pts: Liste aus 2–2000 Punkten [x, z] innerhalb ±${half - 0.5}`);
+          if (o.t !== 'wallLine' && o.w != null && !num(o.w, o.t === 'road' ? 0.6 : 0.5, o.t === 'road' ? 24 : 20)) E.push(Q + '.w: Breite in Metern');
+          if (o.t === 'road' && o.s != null && !['asphalt', 'gravel', 'dirt', 'cobble', 'concrete', 'grassTrack'].includes(o.s)) E.push(Q + '.s: asphalt, gravel, dirt, cobble, concrete oder grassTrack');
+        }
+        if (o.t === 'prop') { if (o.conform != null && typeof o.conform !== 'boolean') E.push(Q + '.conform: true/false'); if (o.dy != null && !num(o.dy, -50, 50)) E.push(Q + '.dy: −50–50 m'); }
         if (o.t === 'spawnA') spawns.A++; if (o.t === 'spawnB') spawns.B++; if (o.t === 'spawnDM') spawns.DM++; if (o.t === 'zPlayer') spawns.Z++;
         if (o.t === 'zWall') { if (!(WEAPONS[o.weapon] && (WEAPONS[o.weapon].slot === 1 || WEAPONS[o.weapon].slot === 2)) && !wIds.has(o.weapon)) E.push(Q + `.weapon: Waffe "${o.weapon}" gibt es weder in dieser Mod noch im Spiel (siehe referenz/waffen.json)`); if (o.price != null && !num(o.price, 1, 99999)) E.push(Q + '.price: 1–99999 Punkte'); }
         if (o.t === 'zSpawn' && o.zone != null && !(Number.isInteger(o.zone) && o.zone >= 0 && o.zone <= 9)) E.push(Q + '.zone: 0–9');

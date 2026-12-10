@@ -231,6 +231,7 @@ Eine Waffe mit vorhandenem Modell, aber anderen Farben – als eigene Waffe:
 | `material` | Treffer-Material für die Kollision: `wood`, `stone`, `metal` |
 | `texture` | Bild für Teile ohne Farb-`usemtl` (UV im OBJ nötig) |
 | `color` | `#rrggbb` für Teile ohne `usemtl` und ohne Textur |
+| `materials` | ab Spielversion 27: eigene Materialien je `usemtl`-Name, z. B. `{ "putz": { "texture": "tex/putz.png", "color": "#f6f3ec", "rough": 0.95 }, "glas": { "color": "#9ab4c4", "opacity": 0.4 } }` (Felder: `texture`, `color`, `rough`, `metal`, `opacity`). Gleiche Materialien aller Objekte einer Mod werden zusammen gezeichnet |
 
 Farben je Teil über `usemtl`: Namen aus `referenz/objekt-materialien.json` (`wood`, `woodDark`, `stone`, `concrete`, `brick`, `metal`, `rust`, `olive`, `roof`, `cloth`, `canvas`, `glass`, `sand`, `white`, `black`, `red`, `green`) oder `#rrggbb`.
 
@@ -377,6 +378,7 @@ Typen und übliche Felder stehen in `referenz/objekte.json` (`editorPalette`, ge
 | `ry` | Drehung in Grad (frei, nicht nur Vierteldrehungen) |
 | `size` | Größe in Metern (längste Seite), Standard = `size` des Props |
 | `collide` | überschreibt `collide` des Props |
+| `conform` | ab Spielversion 27: `true` = jede Ecke folgt dem Gelände (für Wege, Mauern, Zäune auf Hängen) |
 | `dy` | Höhe über dem Boden in Metern (z. B. negativ zum Eingraben) |
 
 Die Karte erscheint nach dem Aktivieren unter **„Eigene Karte“** in der Weltauswahl (auch in der Mehrspieler-Lobby). Eine Mod-Karte enthält Mod-Objekte – Mitspieler brauchen dafür die Mod, das regelt der Abgleich automatisch.
@@ -412,10 +414,43 @@ Der Modus **Zombies** läuft auf jeder Karte: Ohne eigene Punkte starten die Spi
 - Zone 0 ist immer offen. Jede Zone mit zSpawn braucht eine zDoor, die sie öffnet (sonst warnt das Prüfwerkzeug).
 - Fairness: Wandwaffen in der Nähe des Starts günstig (500–1000), starke Waffen weiter weg und teurer.
 
+### 6.5 Nachbauten echter Orte (ab Spielversion 27)
+
+Für Karten nach echten Höhen- und Kartendaten (z. B. Geländemodell der Provinz und OpenStreetMap):
+
+```json
+{ "id": "kuens", "name": "Kuens (Nachbau)", "theme": "normandy", "size": 512, "keepGenerated": false,
+  "heightmap": { "image": "maps/hoehe.png", "min": 0, "max": 180, "encoding": "rg16" },
+  "ground":    { "image": "maps/boden.png", "layers": ["meadow", "forestFloor", "asphalt"] },
+  "surround":  { "image": "maps/umgebung.png", "size": 1920, "min": -65, "max": 427 },
+  "objects": [
+    { "t": "road", "x": 0, "z": 0, "pts": [[0, 0], [40, 12], [80, 10]], "w": 4.5, "s": "asphalt" },
+    { "t": "stream", "x": -90, "z": 200, "pts": [[-90, 200], [-60, 215]], "w": 3 },
+    { "t": "wallLine", "x": 10, "z": 20, "pts": [[10, 20], [30, 24]], "s": "retaining", "h": 2 },
+    { "t": "orchard", "x": 20, "z": 40, "x2": 80, "z2": 46, "sp": 0.95 },
+    { "t": "orchard", "x": 20, "z": 60, "x2": 60, "z2": 62, "k": "vine" }
+  ] }
+```
+
+| Feld / Typ | Bedeutung |
+|---|---|
+| `heightmap.encoding` | `"rg16"` = 16-Bit-Höhe: Rot = hohes Byte, Grün = tiefes Byte (Wert/65535 zwischen `min` und `max`). Ohne Treppenstufen an Hängen. Standard `"gray"` |
+| `ground` | Bodenarten aus einem Bild über die ganze Karte: **Rot** = 2. Bodenart, **Grün** = 3. Bodenart, sonst die 1. `layers` = drei aus `grass`, `meadow` (Wiese), `forestFloor` (Waldboden mit Nadeln), `asphalt`, `dirt`, `mud`, `gravel`, `cobble`, `concrete`, `sand`, `sandRock`, `snow`, `snowMud`, `rubbleGround`, `jungleFloor`. Auf der 2. Bodenart wächst kein Gras |
+| `surround` | Gelände **außerhalb** des Spielfelds (nur Optik): quadratisches 16-Bit-Höhenbild (`rg16`), `size` Meter um die Kartenmitte, `min`/`max` mit demselben Nullpunkt wie `heightmap`. Wiesen, Wald an steilen Hängen und Fels färbt das Spiel selbst |
+| `road` | Band entlang `pts` ([x, z]-Punkte), folgt dem Gelände. `w` Breite (Meter), `s`: `asphalt`, `gravel`, `dirt`, `cobble`, `concrete`, `grassTrack` |
+| `stream` | Bach mit Kiesbett entlang `pts`, `w` Breite des Wassers |
+| `wallLine` | Mauer entlang `pts` mit Kollision: `s` `stone` (frei stehend), `retaining` (Stützmauer, füllt die Stufe im Hang), `wood` (Holzzaun), `concrete`; `h` Höhe |
+| `orchard` | eine Reihe Spindel-Apfelbäume (Südtiroler Anlage) von `x`/`z` bis `x2`/`z2` mit Betonpfählen und Hagelnetz; `k: "vine"` = Reben am Drahtrahmen. `sp` Baumabstand, `pe` Pfahlabstand, `net` 0/1, `s` Größe. Man läuft hindurch, Kugeln auch |
+
+- Punkte (`pts`, `x2`/`z2`) müssen innerhalb der Karte liegen; `x`/`z` = erster Punkt.
+- Viele Reihen sind kein Problem: Bäume werden als Instanzen in 64-m-Kacheln gezeichnet (40 000 Bäume ≈ 550 Zeichenaufrufe).
+- Häuser nach echten Grundrissen: als `props` (je Haus ein OBJ, gedreht mit `ry`), Kollision folgt ab v27 bei schräg stehenden Objekten der gedrehten Grundfläche (2-m-Raster) statt eines großen Quaders.
+- Quellen in `description` nennen, z. B. „Karte: © OpenStreetMap-Mitwirkende (ODbL)“.
+
 ## 7. Grenzen & Sicherheit
 
 - Mods enthalten **nur Daten** (JSON, OBJ, Bilder) – kein Programmcode. Das hält Mitspieler sicher.
-- Max. 64 Waffen und 32 Karten je Mod, 16 aktive Mods, 3000 Objekte je Karte, 64 MB je ZIP.
+- Max. 64 Waffen und 32 Karten je Mod, 16 aktive Mods, 6000 Objekte je Karte (bis Spielversion 26: 3000), 64 MB je ZIP.
 - Flugzeuge, Boote, neue Spielmodi, Soundeffekte oder Skripte gehen (noch) nicht. Fahrzeuge nur auf Basis vorhandener Bodenfahrzeuge (Fahrverhalten, Sitze, Bordwaffen kommen von der Basis).
 
 ## 8. Fehlersuche
