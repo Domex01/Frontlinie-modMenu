@@ -14,7 +14,9 @@
     "zPlayer",
     "zSpawn",
     "zWall",
-    "zBox"
+    "zBox",
+    "zDoor",
+    "zBarricade"
   ],
   "editorPalette": [
     {
@@ -1045,8 +1047,7 @@
       "t": "zWall",
       "name": "Zombies: Wandwaffe",
       "fields": {
-        "weapon": "mp40",
-        "price": 1000
+        "weapon": "mp40"
       }
     },
     {
@@ -1054,6 +1055,25 @@
       "t": "zBox",
       "name": "Zombies: Platz der Zufallskiste",
       "fields": {}
+    },
+    {
+      "group": "Spiel",
+      "t": "zDoor",
+      "name": "Zombies: Tür (öffnet Zone)",
+      "fields": {
+        "opens": 1,
+        "w": 3,
+        "price": 1000
+      }
+    },
+    {
+      "group": "Spiel",
+      "t": "zBarricade",
+      "name": "Zombies: Barrikade",
+      "fields": {
+        "w": 3,
+        "boards": 6
+      }
     },
     {
       "group": "Spiel",
@@ -1334,7 +1354,9 @@
     "watertower",
     "well",
     "wire",
+    "zBarricade",
     "zBox",
+    "zDoor",
     "zPlayer",
     "zSpawn",
     "zWall",

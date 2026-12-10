@@ -1404,6 +1404,8 @@
                     "zSpawn",
                     "zWall",
                     "zBox",
+                    "zDoor",
+                    "zBarricade",
                     "prop"
                   ]
                 },

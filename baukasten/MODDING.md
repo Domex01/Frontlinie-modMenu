@@ -381,7 +381,7 @@ Typen und übliche Felder stehen in `referenz/objekte.json` (`editorPalette`, ge
 
 Die Karte erscheint nach dem Aktivieren unter **„Eigene Karte“** in der Weltauswahl (auch in der Mehrspieler-Lobby). Eine Mod-Karte enthält Mod-Objekte – Mitspieler brauchen dafür die Mod, das regelt der Abgleich automatisch.
 
-### 6.4 Zombie-Karten (ab Spielversion 25)
+### 6.4 Zombie-Karten (ab Spielversion 25, Türen und Barrikaden ab 26)
 
 Der Modus **Zombies** läuft auf jeder Karte: Ohne eigene Punkte starten die Spieler in der Kartenmitte, rundherum stehen 6 Wandwaffen und eine Zufallskiste, die Zombies kommen vom Rand. Mit diesen Kartenpunkten baust du eine eigene Zombie-Karte:
 
@@ -402,10 +402,14 @@ Der Modus **Zombies** läuft auf jeder Karte: Ohne eigene Punkte starten die Spi
 | `zSpawn` | `zone` (0–9) | Hier kommen Zombies heraus. Zurzeit nur Zone 0 (weitere Zonen öffnen später Türen) |
 | `zWall` | `weapon`, `price`, `r` | Wandwaffe: `weapon` = Spiel-Waffen-ID (→ `referenz/waffen.json`) oder `id` einer Waffe dieser Mod. `r` = Vierteldrehung, die Vorderseite zeigt nach +Z bei `r` 0. Ohne `price`: Preis nach Waffenart (Pistole/Repetierer 500, MP 1000, Schrotflinte/Sturmgewehr 1500, MG/Flammenwerfer 2500) |
 | `zBox` | `r` | möglicher Platz der Zufallskiste; die Kiste zieht nach 4–7 Zügen an einen anderen zBox-Platz |
+| `zDoor` | `opens`, `price`, `w`, `r`, `look` | Tür, Tor oder Trümmerhaufen (`look`: `tuer`, `tor`, `truemmer`), sperrt eine Lücke der Breite `w` (Standard 3 m). Für `price` Punkte (Standard 1000) verschwindet sie und öffnet die Zone `opens` (1–9): deren zSpawn-Punkte werden aktiv |
+| `zBarricade` | `w`, `boards`, `r` | Fenster/Loch mit `boards` Brettern (1–8, Standard 6). Zombies reißen ein Brett pro Sekunde ab und kommen erst durch, wenn alle weg sind. Spieler bringen sie mit der Benutzen-Taste wieder an (+10 Punkte, höchstens 500 je Welle). Schüsse gehen durch |
 
 - `"modes": ["zombie"]` kennzeichnet die Karte als Zombie-Karte. Dann reicht **ein zPlayer**, spawnA/spawnB sind nicht nötig (fehlen sie, starten auch andere Modi an den zPlayer-Punkten).
 - Gibt es zWall- bzw. zBox-Punkte, ersetzen sie die Standard-Kaufstellen. Fehlt `zSpawn`, kommen die Zombies vom Rand.
 - Kaufstellen nicht in Häuser oder Wände setzen, mindestens 2 m Platz davor lassen. Zombie-Austritte mindestens 25 m von zPlayer entfernt.
+- Türen und Barrikaden sitzen in einer **Lücke einer Mauer** (`wall`, `h` ≥ 2,4), die Vierteldrehung `r` wie die Mauer. Die Lücke mindestens **3 m** breit lassen – schmaler finden die Zombies im 1-m-Wegraster keinen Weg hindurch.
+- Zone 0 ist immer offen. Jede Zone mit zSpawn braucht eine zDoor, die sie öffnet (sonst warnt das Prüfwerkzeug).
 - Fairness: Wandwaffen in der Nähe des Starts günstig (500–1000), starke Waffen weiter weg und teurer.
 
 ## 7. Grenzen & Sicherheit

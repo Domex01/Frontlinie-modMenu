@@ -347,6 +347,7 @@ function modValidate(man, files) {
       if (objs.length > 3000) E.push(P + '.objects: höchstens 3000');
       let spawns = { A: 0, B: 0, DM: 0, Z: 0 };
       const zMap = Array.isArray(m.modes) && m.modes.includes('zombie');
+      const zDoors = new Set(), zZones = new Set();
       objs.forEach((o, j) => {
         const Q = `${P}.objects[${j}]`;
         if (!o || typeof o !== 'object') { E.push(Q + ': kein Objekt'); return; }
@@ -358,8 +359,12 @@ function modValidate(man, files) {
         if (o.t === 'spawnA') spawns.A++; if (o.t === 'spawnB') spawns.B++; if (o.t === 'spawnDM') spawns.DM++; if (o.t === 'zPlayer') spawns.Z++;
         if (o.t === 'zWall') { if (!(WEAPONS[o.weapon] && (WEAPONS[o.weapon].slot === 1 || WEAPONS[o.weapon].slot === 2)) && !wIds.has(o.weapon)) E.push(Q + `.weapon: Waffe "${o.weapon}" gibt es weder in dieser Mod noch im Spiel (siehe referenz/waffen.json)`); if (o.price != null && !num(o.price, 1, 99999)) E.push(Q + '.price: 1–99999 Punkte'); }
         if (o.t === 'zSpawn' && o.zone != null && !(Number.isInteger(o.zone) && o.zone >= 0 && o.zone <= 9)) E.push(Q + '.zone: 0–9');
+        if (o.t === 'zDoor') { if (!(Number.isInteger(o.opens) && o.opens >= 1 && o.opens <= 9)) E.push(Q + '.opens: Zone 1–9, die diese Tür öffnet'); if (o.w != null && !num(o.w, 1, 12)) E.push(Q + '.w: Breite 1–12 m'); if (o.price != null && !num(o.price, 1, 99999)) E.push(Q + '.price: 1–99999 Punkte'); if (o.look != null && !['tuer', 'tor', 'truemmer'].includes(o.look)) E.push(Q + '.look: tuer, tor oder truemmer'); zDoors.add(o.opens); }
+        if (o.t === 'zBarricade') { if (o.w != null && !num(o.w, 1.5, 6)) E.push(Q + '.w: Breite 1,5–6 m'); else if (o.w != null && o.w < 2.8) W.push(Q + '.w: unter 2,8 m finden die Zombies oft keinen Weg durch die Lücke (Wegfindung im 1-m-Raster)'); if (o.boards != null && !(Number.isInteger(o.boards) && o.boards >= 1 && o.boards <= 8)) E.push(Q + '.boards: 1–8 Bretter'); }
+        if (o.t === 'zSpawn' && o.zone > 0) zZones.add(o.zone);
         if (/^z[A-Z]/.test(o.t) && !zMap) W.push(Q + `: ${o.t} wirkt nur im Zombiemodus – Tipp: "modes": ["zombie"] an der Karte`);
       });
+      for (const z of zZones) if (!zDoors.has(z)) W.push(P + `: zSpawn in Zone ${z}, aber keine zDoor mit "opens": ${z} – dort kommen nie Zombies heraus`);
       if (zMap && !spawns.Z) E.push(P + ': Zombie-Karte ("modes": ["zombie"]) braucht mindestens einen zPlayer');
       else if (zMap) { /* Zombie-Karte: spawnA/spawnB optional (fehlen sie, nimmt das Spiel die zPlayer-Punkte) */ }
       else if (m.keepGenerated === false && (!spawns.A || !spawns.B)) E.push(P + ': ohne erzeugte Objekte braucht die Karte mindestens je einen spawnA und spawnB (für Deathmatch auch spawnDM)');
