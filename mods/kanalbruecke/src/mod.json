@@ -1,0 +1,898 @@
+{
+ "format": 1,
+ "id": "kanalbruecke",
+ "name": "Kanalbrücke bei Nacht",
+ "version": "1.0",
+ "author": "Claude für Dominik",
+ "description": "Nachtkarte „Kanalbrücke“: Ein Kanal trennt zwei Dörfer, eine Stahlbrücke und zwei Holzstege sind die einzigen trockenen Übergänge, Bunker sichern beide Ufer. Dazu 6 Objekte für eigene Karten: Stahlbrücke, Brückengeländer, Fußgängersteg, Wasserfläche, Stacheldrahtrolle, Leuchtmast.",
+ "props": [
+  {
+   "id": "bruecke",
+   "name": "Stahlbrücke (Kanal)",
+   "obj": "models/bruecke.obj",
+   "size": 23,
+   "collide": false
+  },
+  {
+   "id": "gelaender",
+   "name": "Brückengeländer (18 m)",
+   "obj": "models/gelaender.obj",
+   "size": 18,
+   "collide": true,
+   "material": "metal"
+  },
+  {
+   "id": "steg",
+   "name": "Fußgängersteg",
+   "obj": "models/steg.obj",
+   "size": 21,
+   "collide": false
+  },
+  {
+   "id": "wasser",
+   "name": "Wasserfläche (10 m)",
+   "obj": "models/wasser.obj",
+   "size": 10,
+   "collide": false
+  },
+  {
+   "id": "drahtrolle",
+   "name": "Stacheldrahtrolle",
+   "obj": "models/drahtrolle.obj",
+   "size": 6,
+   "collide": true,
+   "material": "metal"
+  },
+  {
+   "id": "leuchtmast",
+   "name": "Leuchtmast",
+   "obj": "models/leuchtmast.obj",
+   "size": 8,
+   "collide": false
+  }
+ ],
+ "maps": [
+  {
+   "id": "kanalbruecke",
+   "name": "Kanalbrücke bei Nacht",
+   "theme": "normandy",
+   "size": "medium",
+   "seed": 606,
+   "time": "night",
+   "weather": "clear",
+   "keepGenerated": false,
+   "vehicles": true,
+   "heightmap": {
+    "image": "maps/kanal_hoehe.png",
+    "min": 0,
+    "max": 4,
+    "mode": "replace"
+   },
+   "objects": [
+    {
+     "t": "prop",
+     "model": "bruecke",
+     "x": 0,
+     "z": 0,
+     "ry": 0,
+     "dy": -4
+    },
+    {
+     "t": "prop",
+     "model": "gelaender",
+     "x": 0,
+     "z": -4.2,
+     "ry": 90
+    },
+    {
+     "t": "prop",
+     "model": "gelaender",
+     "x": 0,
+     "z": 4.2,
+     "ry": 90
+    },
+    {
+     "t": "prop",
+     "model": "steg",
+     "x": 0,
+     "z": -55,
+     "ry": 0,
+     "dy": -4
+    },
+    {
+     "t": "prop",
+     "model": "gelaender",
+     "x": 0,
+     "z": -56.3,
+     "ry": 90
+    },
+    {
+     "t": "prop",
+     "model": "gelaender",
+     "x": 0,
+     "z": -53.7,
+     "ry": 90
+    },
+    {
+     "t": "prop",
+     "model": "steg",
+     "x": 0,
+     "z": 55,
+     "ry": 0,
+     "dy": -4
+    },
+    {
+     "t": "prop",
+     "model": "gelaender",
+     "x": 0,
+     "z": 53.7,
+     "ry": 90
+    },
+    {
+     "t": "prop",
+     "model": "gelaender",
+     "x": 0,
+     "z": 56.3,
+     "ry": 90
+    },
+    {
+     "t": "prop",
+     "model": "wasser",
+     "x": 0,
+     "z": -94.75,
+     "ry": 0,
+     "size": 8.5,
+     "dy": 0.6
+    },
+    {
+     "t": "prop",
+     "model": "wasser",
+     "x": 0,
+     "z": -86.25,
+     "ry": 0,
+     "size": 8.5,
+     "dy": 0.6
+    },
+    {
+     "t": "prop",
+     "model": "wasser",
+     "x": 0,
+     "z": -77.75,
+     "ry": 0,
+     "size": 8.5,
+     "dy": 0.6
+    },
+    {
+     "t": "prop",
+     "model": "wasser",
+     "x": 0,
+     "z": -69.25,
+     "ry": 0,
+     "size": 8.5,
+     "dy": 0.6
+    },
+    {
+     "t": "prop",
+     "model": "wasser",
+     "x": 0,
+     "z": -60.75,
+     "ry": 0,
+     "size": 8.5,
+     "dy": 0.6
+    },
+    {
+     "t": "prop",
+     "model": "wasser",
+     "x": 0,
+     "z": -48.6,
+     "ry": 0,
+     "size": 9.8,
+     "dy": 0.6
+    },
+    {
+     "t": "prop",
+     "model": "wasser",
+     "x": 0,
+     "z": -38.8,
+     "ry": 0,
+     "size": 9.8,
+     "dy": 0.6
+    },
+    {
+     "t": "prop",
+     "model": "wasser",
+     "x": 0,
+     "z": -29.0,
+     "ry": 0,
+     "size": 9.8,
+     "dy": 0.6
+    },
+    {
+     "t": "prop",
+     "model": "wasser",
+     "x": 0,
+     "z": -19.2,
+     "ry": 0,
+     "size": 9.8,
+     "dy": 0.6
+    },
+    {
+     "t": "prop",
+     "model": "wasser",
+     "x": 0,
+     "z": -9.4,
+     "ry": 0,
+     "size": 9.8,
+     "dy": 0.6
+    },
+    {
+     "t": "prop",
+     "model": "wasser",
+     "x": 0,
+     "z": 9.4,
+     "ry": 0,
+     "size": 9.8,
+     "dy": 0.6
+    },
+    {
+     "t": "prop",
+     "model": "wasser",
+     "x": 0,
+     "z": 19.2,
+     "ry": 0,
+     "size": 9.8,
+     "dy": 0.6
+    },
+    {
+     "t": "prop",
+     "model": "wasser",
+     "x": 0,
+     "z": 29.0,
+     "ry": 0,
+     "size": 9.8,
+     "dy": 0.6
+    },
+    {
+     "t": "prop",
+     "model": "wasser",
+     "x": 0,
+     "z": 38.8,
+     "ry": 0,
+     "size": 9.8,
+     "dy": 0.6
+    },
+    {
+     "t": "prop",
+     "model": "wasser",
+     "x": 0,
+     "z": 48.6,
+     "ry": 0,
+     "size": 9.8,
+     "dy": 0.6
+    },
+    {
+     "t": "prop",
+     "model": "wasser",
+     "x": 0,
+     "z": 60.75,
+     "ry": 0,
+     "size": 8.5,
+     "dy": 0.6
+    },
+    {
+     "t": "prop",
+     "model": "wasser",
+     "x": 0,
+     "z": 69.25,
+     "ry": 0,
+     "size": 8.5,
+     "dy": 0.6
+    },
+    {
+     "t": "prop",
+     "model": "wasser",
+     "x": 0,
+     "z": 77.75,
+     "ry": 0,
+     "size": 8.5,
+     "dy": 0.6
+    },
+    {
+     "t": "prop",
+     "model": "wasser",
+     "x": 0,
+     "z": 86.25,
+     "ry": 0,
+     "size": 8.5,
+     "dy": 0.6
+    },
+    {
+     "t": "prop",
+     "model": "wasser",
+     "x": 0,
+     "z": 94.75,
+     "ry": 0,
+     "size": 8.5,
+     "dy": 0.6
+    },
+    {
+     "t": "hq",
+     "x": 0,
+     "z": 0
+    },
+    {
+     "t": "bunker",
+     "x": -24,
+     "z": -14,
+     "r": 1,
+     "w": 8,
+     "d": 7
+    },
+    {
+     "t": "bunker",
+     "x": 24,
+     "z": 14,
+     "r": 3,
+     "w": 8,
+     "d": 7
+    },
+    {
+     "t": "bunker",
+     "x": -24,
+     "z": 64,
+     "r": 1,
+     "w": 8,
+     "d": 7
+    },
+    {
+     "t": "bunker",
+     "x": 24,
+     "z": -64,
+     "r": 3,
+     "w": 8,
+     "d": 7
+    },
+    {
+     "t": "sandbags",
+     "x": -15,
+     "z": -10,
+     "r": 1,
+     "len": 4,
+     "h": 1
+    },
+    {
+     "t": "sandbags",
+     "x": 15,
+     "z": 10,
+     "r": 3,
+     "len": 4,
+     "h": 1
+    },
+    {
+     "t": "sandbags",
+     "x": -15,
+     "z": 10,
+     "r": 1,
+     "len": 4,
+     "h": 1
+    },
+    {
+     "t": "sandbags",
+     "x": 15,
+     "z": -10,
+     "r": 3,
+     "len": 4,
+     "h": 1
+    },
+    {
+     "t": "sandbags",
+     "x": -13,
+     "z": 48,
+     "r": 1,
+     "len": 4,
+     "h": 1
+    },
+    {
+     "t": "sandbags",
+     "x": 13,
+     "z": -48,
+     "r": 3,
+     "len": 4,
+     "h": 1
+    },
+    {
+     "t": "prop",
+     "model": "leuchtmast",
+     "x": -12,
+     "z": 6,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "leuchtmast",
+     "x": 12,
+     "z": -6,
+     "ry": 180
+    },
+    {
+     "t": "prop",
+     "model": "leuchtmast",
+     "x": -12,
+     "z": -60,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "leuchtmast",
+     "x": 12,
+     "z": 60,
+     "ry": 180
+    },
+    {
+     "t": "prop",
+     "model": "drahtrolle",
+     "x": -12,
+     "z": -30,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "drahtrolle",
+     "x": 12,
+     "z": 30,
+     "ry": 180
+    },
+    {
+     "t": "prop",
+     "model": "drahtrolle",
+     "x": -12,
+     "z": 30,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "drahtrolle",
+     "x": 12,
+     "z": -30,
+     "ry": 180
+    },
+    {
+     "t": "prop",
+     "model": "drahtrolle",
+     "x": -12,
+     "z": -80,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "drahtrolle",
+     "x": 12,
+     "z": 80,
+     "ry": 180
+    },
+    {
+     "t": "prop",
+     "model": "drahtrolle",
+     "x": -12,
+     "z": 80,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "drahtrolle",
+     "x": 12,
+     "z": -80,
+     "ry": 180
+    },
+    {
+     "t": "house",
+     "x": -45,
+     "z": -30,
+     "r": 0,
+     "w": 10,
+     "d": 8,
+     "f": 2,
+     "roof": "gable",
+     "s": "stone",
+     "ruin": 0
+    },
+    {
+     "t": "house",
+     "x": 45,
+     "z": 30,
+     "r": 2,
+     "w": 10,
+     "d": 8,
+     "f": 2,
+     "roof": "gable",
+     "s": "stone",
+     "ruin": 0
+    },
+    {
+     "t": "house",
+     "x": -48,
+     "z": 22,
+     "r": 1,
+     "w": 8,
+     "d": 8,
+     "f": 1,
+     "roof": "gable",
+     "s": "plaster",
+     "ruin": 0
+    },
+    {
+     "t": "house",
+     "x": 48,
+     "z": -22,
+     "r": 3,
+     "w": 8,
+     "d": 8,
+     "f": 1,
+     "roof": "gable",
+     "s": "plaster",
+     "ruin": 0
+    },
+    {
+     "t": "house",
+     "x": -72,
+     "z": 55,
+     "r": 0,
+     "w": 16,
+     "d": 10,
+     "f": 1,
+     "roof": "gable",
+     "s": "log",
+     "ruin": 0
+    },
+    {
+     "t": "house",
+     "x": 72,
+     "z": -55,
+     "r": 2,
+     "w": 16,
+     "d": 10,
+     "f": 1,
+     "roof": "gable",
+     "s": "log",
+     "ruin": 0
+    },
+    {
+     "t": "house",
+     "x": -38,
+     "z": 80,
+     "r": 0,
+     "w": 10,
+     "d": 8,
+     "f": 2,
+     "roof": "none",
+     "s": "stone",
+     "ruin": 0.6
+    },
+    {
+     "t": "house",
+     "x": 38,
+     "z": -80,
+     "r": 2,
+     "w": 10,
+     "d": 8,
+     "f": 2,
+     "roof": "none",
+     "s": "stone",
+     "ruin": 0.6
+    },
+    {
+     "t": "wall",
+     "x": -30,
+     "z": 28,
+     "r": 1,
+     "len": 8,
+     "h": 1.3,
+     "s": "stone"
+    },
+    {
+     "t": "wall",
+     "x": 30,
+     "z": -28,
+     "r": 3,
+     "len": 8,
+     "h": 1.3,
+     "s": "stone"
+    },
+    {
+     "t": "hedge",
+     "x": -62,
+     "z": -62,
+     "r": 0,
+     "len": 10,
+     "h": 2.5
+    },
+    {
+     "t": "hedge",
+     "x": 62,
+     "z": 62,
+     "r": 2,
+     "len": 10,
+     "h": 2.5
+    },
+    {
+     "t": "hedge",
+     "x": -32,
+     "z": -52,
+     "r": 1,
+     "len": 10,
+     "h": 2.5
+    },
+    {
+     "t": "hedge",
+     "x": 32,
+     "z": 52,
+     "r": 3,
+     "len": 10,
+     "h": 2.5
+    },
+    {
+     "t": "hedge",
+     "x": -60,
+     "z": -10,
+     "r": 1,
+     "len": 10,
+     "h": 2.5
+    },
+    {
+     "t": "hedge",
+     "x": 60,
+     "z": 10,
+     "r": 3,
+     "len": 10,
+     "h": 2.5
+    },
+    {
+     "t": "lamp",
+     "x": -30,
+     "z": 0
+    },
+    {
+     "t": "lamp",
+     "x": 30,
+     "z": 0
+    },
+    {
+     "t": "lamp",
+     "x": -58,
+     "z": 38
+    },
+    {
+     "t": "lamp",
+     "x": 58,
+     "z": -38
+    },
+    {
+     "t": "lamp",
+     "x": -52,
+     "z": -46
+    },
+    {
+     "t": "lamp",
+     "x": 52,
+     "z": 46
+    },
+    {
+     "t": "tree",
+     "x": -82,
+     "z": -82,
+     "s": 1
+    },
+    {
+     "t": "tree",
+     "x": 82,
+     "z": 82,
+     "s": 1
+    },
+    {
+     "t": "tree",
+     "x": -86,
+     "z": 22,
+     "s": 1
+    },
+    {
+     "t": "tree",
+     "x": 86,
+     "z": -22,
+     "s": 1
+    },
+    {
+     "t": "pine",
+     "x": -42,
+     "z": -86,
+     "s": 1
+    },
+    {
+     "t": "pine",
+     "x": 42,
+     "z": 86,
+     "s": 1
+    },
+    {
+     "t": "tree",
+     "x": -24,
+     "z": 88,
+     "s": 1
+    },
+    {
+     "t": "tree",
+     "x": 24,
+     "z": -88,
+     "s": 1
+    },
+    {
+     "t": "pine",
+     "x": -88,
+     "z": -40,
+     "s": 1
+    },
+    {
+     "t": "pine",
+     "x": 88,
+     "z": 40,
+     "s": 1
+    },
+    {
+     "t": "tree",
+     "x": -60,
+     "z": 80,
+     "s": 1
+    },
+    {
+     "t": "tree",
+     "x": 60,
+     "z": -80,
+     "s": 1
+    },
+    {
+     "t": "crate",
+     "x": -36,
+     "z": -14
+    },
+    {
+     "t": "crate",
+     "x": 36,
+     "z": 14
+    },
+    {
+     "t": "ammo",
+     "x": -30,
+     "z": -20
+    },
+    {
+     "t": "ammo",
+     "x": 30,
+     "z": 20
+    },
+    {
+     "t": "vehicle",
+     "k": "light",
+     "team": 0,
+     "x": -70,
+     "z": -24
+    },
+    {
+     "t": "vehicle",
+     "k": "light",
+     "team": 1,
+     "x": 70,
+     "z": 24
+    },
+    {
+     "t": "spawnA",
+     "x": -85,
+     "z": -8
+    },
+    {
+     "t": "spawnB",
+     "x": 85,
+     "z": 8
+    },
+    {
+     "t": "spawnA",
+     "x": -85,
+     "z": 0
+    },
+    {
+     "t": "spawnB",
+     "x": 85,
+     "z": 0
+    },
+    {
+     "t": "spawnA",
+     "x": -85,
+     "z": 8
+    },
+    {
+     "t": "spawnB",
+     "x": 85,
+     "z": -8
+    },
+    {
+     "t": "spawnA",
+     "x": -80,
+     "z": -4
+    },
+    {
+     "t": "spawnB",
+     "x": 80,
+     "z": 4
+    },
+    {
+     "t": "spawnA",
+     "x": -80,
+     "z": 4
+    },
+    {
+     "t": "spawnB",
+     "x": 80,
+     "z": -4
+    },
+    {
+     "t": "flagA",
+     "x": -74,
+     "z": 0
+    },
+    {
+     "t": "flagB",
+     "x": 74,
+     "z": 0
+    },
+    {
+     "t": "bombA",
+     "x": -45,
+     "z": -48
+    },
+    {
+     "t": "bombB",
+     "x": 45,
+     "z": 48
+    },
+    {
+     "t": "spawnDM",
+     "x": -58,
+     "z": 4
+    },
+    {
+     "t": "spawnDM",
+     "x": 58,
+     "z": -4
+    },
+    {
+     "t": "spawnDM",
+     "x": -28,
+     "z": -64
+    },
+    {
+     "t": "spawnDM",
+     "x": 28,
+     "z": 64
+    },
+    {
+     "t": "spawnDM",
+     "x": -22,
+     "z": 86
+    },
+    {
+     "t": "spawnDM",
+     "x": 22,
+     "z": -86
+    },
+    {
+     "t": "spawnDM",
+     "x": -52,
+     "z": 62
+    },
+    {
+     "t": "spawnDM",
+     "x": 52,
+     "z": -62
+    }
+   ]
+  }
+ ]
+}
