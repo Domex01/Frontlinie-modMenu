@@ -1,0 +1,27 @@
+{
+ "format": 1,
+ "id": "winter-ausruestung",
+ "name": "Winter-Ausrüstung",
+ "version": "1.0",
+ "author": "Claude für Dominik",
+ "description": "Fünf weiß getünchte Winter-Waffen (PPSch-41, Mosin-Nagant, MG 42, Gewehr 43, Bren) und Winteruniformen für Rote Armee und Briten. Die Uniformen gelten auf allen Karten, solange die Mod aktiv ist – für Winterkarten aktivieren. Ist noch eine andere Skin-Mod aktiv, gewinnt die zuletzt geladene.",
+ "weapons": [
+  { "id": "ppsh_winter", "base": "ppsh", "name": "PPSch-41 „Wintertarn“", "faction": "su",
+    "model": { "base": "ppsh", "recolor": { "walnut": "#e4e2da", "beech": "#e4e2da", "blued": "#b8bcbe", "black": "#5a5e60" } } },
+  { "id": "mosin_winter", "base": "mosin", "name": "Mosin-Nagant „Wintertarn“", "faction": "su",
+    "model": { "base": "mosin", "recolor": { "walnut": "#dcd8cc", "beech": "#dcd8cc", "blued": "#4a4e52", "steel": "#c8ccce" } } },
+  { "id": "mg42_winter", "base": "mg42", "name": "MG 42 „Wintertarn“", "faction": "de",
+    "model": { "base": "mg42", "recolor": { "blued": "#e6e6e0", "black": "#c4c6c2", "bakelite": "#d4d4cc", "steel": "#6a6e70" } } },
+  { "id": "g43_winter", "base": "g43", "name": "Gewehr 43 „Wintertarn“", "faction": "de",
+    "model": { "base": "g43", "recolor": { "walnut": "#e0ddd2", "beech": "#e0ddd2", "blued": "#d0d2d0", "black": "#3c4044" } } },
+  { "id": "bren_winter", "base": "bren", "name": "Bren „Wintertarn“", "faction": "uk",
+    "model": { "base": "bren", "recolor": { "blued": "#dfe0da", "black": "#a8acaa", "walnut": "#cfcabd", "parker": "#bcc0bc" } } }
+ ],
+ "skins": {
+  "factions": {
+   "su": { "uniform": "#dcdcd4", "pants": "#c8c8bf", "helmet": "#e2e2dc", "gear": "#6b5a3a" },
+   "uk": { "uniform": "#d6d4ca", "pants": "#8a7f5e", "helmet": "#d0d0c8", "gear": "#8a7c55" }
+  },
+  "vehiclePaint": { "white": "#d8dad6" }
+ }
+}
