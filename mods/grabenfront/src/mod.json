@@ -1,0 +1,1874 @@
+{
+ "format": 1,
+ "id": "grabenfront",
+ "name": "Schützengraben-Front 1944",
+ "version": "1.0",
+ "author": "Claude für Dominik",
+ "description": "7 neue Graben-Objekte – Unterstand-Eingang, Feldtelefon, Grabenperiskop, Grabenbrücke, Schanzkorb, Grabenleiter, Munitionsstapel – und die Karte „Grabenfront“: zwei Grabenlinien mit Feuerbuchten und Verbindungsgräben, dazwischen Niemandsland mit Kratern und Stacheldraht.",
+ "props": [
+  {
+   "id": "unterstand",
+   "name": "Unterstand-Eingang",
+   "obj": "models/unterstand.obj",
+   "size": 4.0,
+   "collide": true,
+   "material": "wood"
+  },
+  {
+   "id": "feldtelefon",
+   "name": "Feldtelefon",
+   "obj": "models/feldtelefon.obj",
+   "size": 0.66,
+   "collide": true,
+   "material": "wood"
+  },
+  {
+   "id": "periskop",
+   "name": "Grabenperiskop",
+   "obj": "models/periskop.obj",
+   "size": 2.52,
+   "collide": false
+  },
+  {
+   "id": "grabenbruecke",
+   "name": "Grabenbrücke (Bohlen)",
+   "obj": "models/grabenbruecke.obj",
+   "size": 5.2,
+   "collide": true,
+   "material": "wood"
+  },
+  {
+   "id": "schanzkorb",
+   "name": "Schanzkorb",
+   "obj": "models/schanzkorb.obj",
+   "size": 1.25,
+   "collide": true,
+   "material": "wood"
+  },
+  {
+   "id": "leiter",
+   "name": "Grabenleiter",
+   "obj": "models/leiter.obj",
+   "size": 2.5,
+   "collide": false
+  },
+  {
+   "id": "munitionsstapel",
+   "name": "Munitionsstapel",
+   "obj": "models/munitionsstapel.obj",
+   "size": 1.4,
+   "collide": true,
+   "material": "wood"
+  }
+ ],
+ "maps": [
+  {
+   "id": "grabenfront",
+   "name": "Grabenfront",
+   "theme": "normandy",
+   "size": "large",
+   "seed": 1916,
+   "time": "dawn",
+   "weather": "fog",
+   "keepGenerated": false,
+   "vehicles": false,
+   "heightmap": {
+    "image": "maps/grabenfront.png",
+    "min": 0.0,
+    "max": 3.0,
+    "mode": "replace"
+   },
+   "objects": [
+    {
+     "t": "prop",
+     "model": "schanzkorb",
+     "x": -40.2,
+     "z": -111.5,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "schanzkorb",
+     "x": 40.2,
+     "z": 111.5,
+     "ry": 180
+    },
+    {
+     "t": "prop",
+     "model": "schanzkorb",
+     "x": -40.2,
+     "z": -107.0,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "schanzkorb",
+     "x": 40.2,
+     "z": 107.0,
+     "ry": 180
+    },
+    {
+     "t": "prop",
+     "model": "periskop",
+     "x": -42.1,
+     "z": -113.0,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "periskop",
+     "x": 42.1,
+     "z": 113.0,
+     "ry": 180
+    },
+    {
+     "t": "prop",
+     "model": "leiter",
+     "x": -42.4,
+     "z": -108.5,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "leiter",
+     "x": 42.4,
+     "z": 108.5,
+     "ry": 180
+    },
+    {
+     "t": "prop",
+     "model": "schanzkorb",
+     "x": -40.2,
+     "z": -93.5,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "schanzkorb",
+     "x": 40.2,
+     "z": 93.5,
+     "ry": 180
+    },
+    {
+     "t": "prop",
+     "model": "schanzkorb",
+     "x": -40.2,
+     "z": -89.0,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "schanzkorb",
+     "x": 40.2,
+     "z": 89.0,
+     "ry": 180
+    },
+    {
+     "t": "prop",
+     "model": "feldtelefon",
+     "x": -43.85,
+     "z": -94.0,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "feldtelefon",
+     "x": 43.85,
+     "z": 94.0,
+     "ry": 180
+    },
+    {
+     "t": "prop",
+     "model": "leiter",
+     "x": -42.4,
+     "z": -90.0,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "leiter",
+     "x": 42.4,
+     "z": 90.0,
+     "ry": 180
+    },
+    {
+     "t": "prop",
+     "model": "unterstand",
+     "x": -54.6,
+     "z": -84.0,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "unterstand",
+     "x": 54.6,
+     "z": 84.0,
+     "ry": 180
+    },
+    {
+     "t": "prop",
+     "model": "schanzkorb",
+     "x": -40.2,
+     "z": -75.5,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "schanzkorb",
+     "x": 40.2,
+     "z": 75.5,
+     "ry": 180
+    },
+    {
+     "t": "prop",
+     "model": "schanzkorb",
+     "x": -40.2,
+     "z": -71.0,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "schanzkorb",
+     "x": 40.2,
+     "z": 71.0,
+     "ry": 180
+    },
+    {
+     "t": "prop",
+     "model": "munitionsstapel",
+     "x": -43.7,
+     "z": -75.0,
+     "ry": 90
+    },
+    {
+     "t": "prop",
+     "model": "munitionsstapel",
+     "x": 43.7,
+     "z": 75.0,
+     "ry": 270
+    },
+    {
+     "t": "prop",
+     "model": "periskop",
+     "x": -42.1,
+     "z": -72.0,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "periskop",
+     "x": 42.1,
+     "z": 72.0,
+     "ry": 180
+    },
+    {
+     "t": "prop",
+     "model": "grabenbruecke",
+     "x": -49.0,
+     "z": -66.0,
+     "ry": 0,
+     "dy": 1.7999999999999998
+    },
+    {
+     "t": "prop",
+     "model": "grabenbruecke",
+     "x": 49.0,
+     "z": 66.0,
+     "ry": 180,
+     "dy": 1.7999999999999998
+    },
+    {
+     "t": "prop",
+     "model": "schanzkorb",
+     "x": -40.2,
+     "z": -57.5,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "schanzkorb",
+     "x": 40.2,
+     "z": 57.5,
+     "ry": 180
+    },
+    {
+     "t": "prop",
+     "model": "schanzkorb",
+     "x": -40.2,
+     "z": -53.0,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "schanzkorb",
+     "x": 40.2,
+     "z": 53.0,
+     "ry": 180
+    },
+    {
+     "t": "prop",
+     "model": "periskop",
+     "x": -42.1,
+     "z": -59.0,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "periskop",
+     "x": 42.1,
+     "z": 59.0,
+     "ry": 180
+    },
+    {
+     "t": "prop",
+     "model": "leiter",
+     "x": -42.4,
+     "z": -54.5,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "leiter",
+     "x": 42.4,
+     "z": 54.5,
+     "ry": 180
+    },
+    {
+     "t": "prop",
+     "model": "schanzkorb",
+     "x": -40.2,
+     "z": -39.5,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "schanzkorb",
+     "x": 40.2,
+     "z": 39.5,
+     "ry": 180
+    },
+    {
+     "t": "prop",
+     "model": "schanzkorb",
+     "x": -40.2,
+     "z": -35.0,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "schanzkorb",
+     "x": 40.2,
+     "z": 35.0,
+     "ry": 180
+    },
+    {
+     "t": "prop",
+     "model": "feldtelefon",
+     "x": -43.85,
+     "z": -40.0,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "feldtelefon",
+     "x": 43.85,
+     "z": 40.0,
+     "ry": 180
+    },
+    {
+     "t": "prop",
+     "model": "leiter",
+     "x": -42.4,
+     "z": -36.0,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "leiter",
+     "x": 42.4,
+     "z": 36.0,
+     "ry": 180
+    },
+    {
+     "t": "prop",
+     "model": "unterstand",
+     "x": -54.6,
+     "z": -30.0,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "unterstand",
+     "x": 54.6,
+     "z": 30.0,
+     "ry": 180
+    },
+    {
+     "t": "prop",
+     "model": "schanzkorb",
+     "x": -40.2,
+     "z": -21.5,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "schanzkorb",
+     "x": 40.2,
+     "z": 21.5,
+     "ry": 180
+    },
+    {
+     "t": "prop",
+     "model": "schanzkorb",
+     "x": -40.2,
+     "z": -17.0,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "schanzkorb",
+     "x": 40.2,
+     "z": 17.0,
+     "ry": 180
+    },
+    {
+     "t": "prop",
+     "model": "munitionsstapel",
+     "x": -43.7,
+     "z": -21.0,
+     "ry": 90
+    },
+    {
+     "t": "prop",
+     "model": "munitionsstapel",
+     "x": 43.7,
+     "z": 21.0,
+     "ry": 270
+    },
+    {
+     "t": "prop",
+     "model": "periskop",
+     "x": -42.1,
+     "z": -18.0,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "periskop",
+     "x": 42.1,
+     "z": 18.0,
+     "ry": 180
+    },
+    {
+     "t": "prop",
+     "model": "grabenbruecke",
+     "x": -49.0,
+     "z": -12.0,
+     "ry": 0,
+     "dy": 1.7999999999999998
+    },
+    {
+     "t": "prop",
+     "model": "grabenbruecke",
+     "x": 49.0,
+     "z": 12.0,
+     "ry": 180,
+     "dy": 1.7999999999999998
+    },
+    {
+     "t": "prop",
+     "model": "schanzkorb",
+     "x": -40.2,
+     "z": -3.5,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "schanzkorb",
+     "x": 40.2,
+     "z": 3.5,
+     "ry": 180
+    },
+    {
+     "t": "prop",
+     "model": "schanzkorb",
+     "x": -40.2,
+     "z": 1.0,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "schanzkorb",
+     "x": 40.2,
+     "z": -1.0,
+     "ry": 180
+    },
+    {
+     "t": "prop",
+     "model": "periskop",
+     "x": -42.1,
+     "z": -5.0,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "periskop",
+     "x": 42.1,
+     "z": 5.0,
+     "ry": 180
+    },
+    {
+     "t": "prop",
+     "model": "leiter",
+     "x": -42.4,
+     "z": -0.5,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "leiter",
+     "x": 42.4,
+     "z": 0.5,
+     "ry": 180
+    },
+    {
+     "t": "prop",
+     "model": "schanzkorb",
+     "x": -40.2,
+     "z": 14.5,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "schanzkorb",
+     "x": 40.2,
+     "z": -14.5,
+     "ry": 180
+    },
+    {
+     "t": "prop",
+     "model": "schanzkorb",
+     "x": -40.2,
+     "z": 19.0,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "schanzkorb",
+     "x": 40.2,
+     "z": -19.0,
+     "ry": 180
+    },
+    {
+     "t": "prop",
+     "model": "feldtelefon",
+     "x": -43.85,
+     "z": 14.0,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "feldtelefon",
+     "x": 43.85,
+     "z": -14.0,
+     "ry": 180
+    },
+    {
+     "t": "prop",
+     "model": "leiter",
+     "x": -42.4,
+     "z": 18.0,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "leiter",
+     "x": 42.4,
+     "z": -18.0,
+     "ry": 180
+    },
+    {
+     "t": "prop",
+     "model": "unterstand",
+     "x": -54.6,
+     "z": 24.0,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "unterstand",
+     "x": 54.6,
+     "z": -24.0,
+     "ry": 180
+    },
+    {
+     "t": "prop",
+     "model": "schanzkorb",
+     "x": -40.2,
+     "z": 32.5,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "schanzkorb",
+     "x": 40.2,
+     "z": -32.5,
+     "ry": 180
+    },
+    {
+     "t": "prop",
+     "model": "schanzkorb",
+     "x": -40.2,
+     "z": 37.0,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "schanzkorb",
+     "x": 40.2,
+     "z": -37.0,
+     "ry": 180
+    },
+    {
+     "t": "prop",
+     "model": "munitionsstapel",
+     "x": -43.7,
+     "z": 33.0,
+     "ry": 90
+    },
+    {
+     "t": "prop",
+     "model": "munitionsstapel",
+     "x": 43.7,
+     "z": -33.0,
+     "ry": 270
+    },
+    {
+     "t": "prop",
+     "model": "periskop",
+     "x": -42.1,
+     "z": 36.0,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "periskop",
+     "x": 42.1,
+     "z": -36.0,
+     "ry": 180
+    },
+    {
+     "t": "prop",
+     "model": "schanzkorb",
+     "x": -40.2,
+     "z": 50.5,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "schanzkorb",
+     "x": 40.2,
+     "z": -50.5,
+     "ry": 180
+    },
+    {
+     "t": "prop",
+     "model": "schanzkorb",
+     "x": -40.2,
+     "z": 55.0,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "schanzkorb",
+     "x": 40.2,
+     "z": -55.0,
+     "ry": 180
+    },
+    {
+     "t": "prop",
+     "model": "periskop",
+     "x": -42.1,
+     "z": 49.0,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "periskop",
+     "x": 42.1,
+     "z": -49.0,
+     "ry": 180
+    },
+    {
+     "t": "prop",
+     "model": "leiter",
+     "x": -42.4,
+     "z": 53.5,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "leiter",
+     "x": 42.4,
+     "z": -53.5,
+     "ry": 180
+    },
+    {
+     "t": "prop",
+     "model": "schanzkorb",
+     "x": -40.2,
+     "z": 68.5,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "schanzkorb",
+     "x": 40.2,
+     "z": -68.5,
+     "ry": 180
+    },
+    {
+     "t": "prop",
+     "model": "schanzkorb",
+     "x": -40.2,
+     "z": 73.0,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "schanzkorb",
+     "x": 40.2,
+     "z": -73.0,
+     "ry": 180
+    },
+    {
+     "t": "prop",
+     "model": "feldtelefon",
+     "x": -43.85,
+     "z": 68.0,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "feldtelefon",
+     "x": 43.85,
+     "z": -68.0,
+     "ry": 180
+    },
+    {
+     "t": "prop",
+     "model": "leiter",
+     "x": -42.4,
+     "z": 72.0,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "leiter",
+     "x": 42.4,
+     "z": -72.0,
+     "ry": 180
+    },
+    {
+     "t": "prop",
+     "model": "unterstand",
+     "x": -54.6,
+     "z": 78.0,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "unterstand",
+     "x": 54.6,
+     "z": -78.0,
+     "ry": 180
+    },
+    {
+     "t": "prop",
+     "model": "schanzkorb",
+     "x": -40.2,
+     "z": 86.5,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "schanzkorb",
+     "x": 40.2,
+     "z": -86.5,
+     "ry": 180
+    },
+    {
+     "t": "prop",
+     "model": "schanzkorb",
+     "x": -40.2,
+     "z": 91.0,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "schanzkorb",
+     "x": 40.2,
+     "z": -91.0,
+     "ry": 180
+    },
+    {
+     "t": "prop",
+     "model": "munitionsstapel",
+     "x": -43.7,
+     "z": 87.0,
+     "ry": 90
+    },
+    {
+     "t": "prop",
+     "model": "munitionsstapel",
+     "x": 43.7,
+     "z": -87.0,
+     "ry": 270
+    },
+    {
+     "t": "prop",
+     "model": "periskop",
+     "x": -42.1,
+     "z": 90.0,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "periskop",
+     "x": 42.1,
+     "z": -90.0,
+     "ry": 180
+    },
+    {
+     "t": "prop",
+     "model": "grabenbruecke",
+     "x": -49.0,
+     "z": 96.0,
+     "ry": 0,
+     "dy": 1.7999999999999998
+    },
+    {
+     "t": "prop",
+     "model": "grabenbruecke",
+     "x": 49.0,
+     "z": -96.0,
+     "ry": 180,
+     "dy": 1.7999999999999998
+    },
+    {
+     "t": "prop",
+     "model": "schanzkorb",
+     "x": -40.2,
+     "z": 104.5,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "schanzkorb",
+     "x": 40.2,
+     "z": -104.5,
+     "ry": 180
+    },
+    {
+     "t": "prop",
+     "model": "schanzkorb",
+     "x": -40.2,
+     "z": 109.0,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "schanzkorb",
+     "x": 40.2,
+     "z": -109.0,
+     "ry": 180
+    },
+    {
+     "t": "prop",
+     "model": "periskop",
+     "x": -42.1,
+     "z": 103.0,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "periskop",
+     "x": 42.1,
+     "z": -103.0,
+     "ry": 180
+    },
+    {
+     "t": "prop",
+     "model": "leiter",
+     "x": -42.4,
+     "z": 107.5,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "leiter",
+     "x": 42.4,
+     "z": -107.5,
+     "ry": 180
+    },
+    {
+     "t": "prop",
+     "model": "grabenbruecke",
+     "x": -71,
+     "z": 51,
+     "ry": 90,
+     "dy": 1.7999999999999998
+    },
+    {
+     "t": "prop",
+     "model": "grabenbruecke",
+     "x": 71,
+     "z": -51,
+     "ry": 270,
+     "dy": 1.7999999999999998
+    },
+    {
+     "t": "prop",
+     "model": "grabenbruecke",
+     "x": -71,
+     "z": -51,
+     "ry": 90,
+     "dy": 1.7999999999999998
+    },
+    {
+     "t": "prop",
+     "model": "grabenbruecke",
+     "x": 71,
+     "z": 51,
+     "ry": 270,
+     "dy": 1.7999999999999998
+    },
+    {
+     "t": "prop",
+     "model": "munitionsstapel",
+     "x": -94,
+     "z": 48.5,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "munitionsstapel",
+     "x": 94,
+     "z": -48.5,
+     "ry": 180
+    },
+    {
+     "t": "prop",
+     "model": "munitionsstapel",
+     "x": -94,
+     "z": -48.5,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "munitionsstapel",
+     "x": 94,
+     "z": 48.5,
+     "ry": 180
+    },
+    {
+     "t": "prop",
+     "model": "feldtelefon",
+     "x": -92.5,
+     "z": 41.7,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "feldtelefon",
+     "x": 92.5,
+     "z": -41.7,
+     "ry": 180
+    },
+    {
+     "t": "bunkerwood",
+     "x": -86,
+     "z": 0,
+     "r": 1,
+     "w": 10,
+     "d": 5
+    },
+    {
+     "t": "bunkerwood",
+     "x": 86,
+     "z": 0,
+     "r": 3,
+     "w": 10,
+     "d": 5
+    },
+    {
+     "t": "tent",
+     "x": -100,
+     "z": -24
+    },
+    {
+     "t": "tent",
+     "x": 100,
+     "z": 24
+    },
+    {
+     "t": "tent",
+     "x": -100,
+     "z": 24
+    },
+    {
+     "t": "tent",
+     "x": 100,
+     "z": -24
+    },
+    {
+     "t": "sandbags",
+     "x": -96,
+     "z": -14,
+     "r": 1,
+     "len": 4,
+     "h": 1
+    },
+    {
+     "t": "sandbags",
+     "x": 96,
+     "z": 14,
+     "r": 3,
+     "len": 4,
+     "h": 1
+    },
+    {
+     "t": "sandbags",
+     "x": -96,
+     "z": 14,
+     "r": 1,
+     "len": 4,
+     "h": 1
+    },
+    {
+     "t": "sandbags",
+     "x": 96,
+     "z": -14,
+     "r": 3,
+     "len": 4,
+     "h": 1
+    },
+    {
+     "t": "ammo",
+     "x": -114,
+     "z": -14
+    },
+    {
+     "t": "ammo",
+     "x": 114,
+     "z": 14
+    },
+    {
+     "t": "ammo",
+     "x": -114,
+     "z": 14
+    },
+    {
+     "t": "ammo",
+     "x": 114,
+     "z": -14
+    },
+    {
+     "t": "tree",
+     "x": -118,
+     "z": -95,
+     "s": 1.1
+    },
+    {
+     "t": "tree",
+     "x": 118,
+     "z": 95,
+     "s": 1.1
+    },
+    {
+     "t": "tree",
+     "x": -115,
+     "z": 80,
+     "s": 1.1
+    },
+    {
+     "t": "tree",
+     "x": 115,
+     "z": -80,
+     "s": 1.1
+    },
+    {
+     "t": "tree",
+     "x": -108,
+     "z": 108,
+     "s": 1.1
+    },
+    {
+     "t": "tree",
+     "x": 108,
+     "z": -108,
+     "s": 1.1
+    },
+    {
+     "t": "tree",
+     "x": -120,
+     "z": -60,
+     "s": 1.1
+    },
+    {
+     "t": "tree",
+     "x": 120,
+     "z": 60,
+     "s": 1.1
+    },
+    {
+     "t": "tree",
+     "x": -96,
+     "z": -105,
+     "s": 1.1
+    },
+    {
+     "t": "tree",
+     "x": 96,
+     "z": 105,
+     "s": 1.1
+    },
+    {
+     "t": "tree",
+     "x": -75,
+     "z": 112,
+     "s": 1.1
+    },
+    {
+     "t": "tree",
+     "x": 75,
+     "z": -112,
+     "s": 1.1
+    },
+    {
+     "t": "house",
+     "x": -100,
+     "z": -80,
+     "r": 0,
+     "w": 10,
+     "d": 8,
+     "f": 1,
+     "roof": "gable",
+     "s": "stone",
+     "ruin": 0.4
+    },
+    {
+     "t": "house",
+     "x": 100,
+     "z": 80,
+     "r": 2,
+     "w": 10,
+     "d": 8,
+     "f": 1,
+     "roof": "gable",
+     "s": "stone",
+     "ruin": 0.4
+    },
+    {
+     "t": "house",
+     "x": -104,
+     "z": 78,
+     "r": 0,
+     "w": 8,
+     "d": 8,
+     "f": 2,
+     "roof": "gable",
+     "s": "stone",
+     "ruin": 0.6
+    },
+    {
+     "t": "house",
+     "x": 104,
+     "z": -78,
+     "r": 2,
+     "w": 8,
+     "d": 8,
+     "f": 2,
+     "roof": "gable",
+     "s": "stone",
+     "ruin": 0.6
+    },
+    {
+     "t": "spawnA",
+     "x": -110,
+     "z": -8
+    },
+    {
+     "t": "spawnB",
+     "x": 110,
+     "z": 8
+    },
+    {
+     "t": "spawnA",
+     "x": -110,
+     "z": 0
+    },
+    {
+     "t": "spawnB",
+     "x": 110,
+     "z": 0
+    },
+    {
+     "t": "spawnA",
+     "x": -110,
+     "z": 8
+    },
+    {
+     "t": "spawnB",
+     "x": 110,
+     "z": -8
+    },
+    {
+     "t": "spawnA",
+     "x": -106,
+     "z": -4
+    },
+    {
+     "t": "spawnB",
+     "x": 106,
+     "z": 4
+    },
+    {
+     "t": "spawnA",
+     "x": -106,
+     "z": 4
+    },
+    {
+     "t": "spawnB",
+     "x": 106,
+     "z": -4
+    },
+    {
+     "t": "flagA",
+     "x": -100,
+     "z": 0
+    },
+    {
+     "t": "flagB",
+     "x": 100,
+     "z": 0
+    },
+    {
+     "t": "bombA",
+     "x": -70,
+     "z": -75
+    },
+    {
+     "t": "bombB",
+     "x": 70,
+     "z": 75
+    },
+    {
+     "t": "spawnDM",
+     "x": -60,
+     "z": -100
+    },
+    {
+     "t": "spawnDM",
+     "x": 60,
+     "z": 100
+    },
+    {
+     "t": "spawnDM",
+     "x": -20,
+     "z": -60
+    },
+    {
+     "t": "spawnDM",
+     "x": 20,
+     "z": 60
+    },
+    {
+     "t": "spawnDM",
+     "x": -25,
+     "z": 25
+    },
+    {
+     "t": "spawnDM",
+     "x": 25,
+     "z": -25
+    },
+    {
+     "t": "spawnDM",
+     "x": -75,
+     "z": 85
+    },
+    {
+     "t": "spawnDM",
+     "x": 75,
+     "z": -85
+    },
+    {
+     "t": "house",
+     "x": -12,
+     "z": -32,
+     "r": 0,
+     "w": 10,
+     "d": 8,
+     "f": 1,
+     "roof": "none",
+     "s": "brick",
+     "ruin": 0.75
+    },
+    {
+     "t": "house",
+     "x": 12,
+     "z": 32,
+     "r": 2,
+     "w": 10,
+     "d": 8,
+     "f": 1,
+     "roof": "none",
+     "s": "brick",
+     "ruin": 0.75
+    },
+    {
+     "t": "wire",
+     "x": -33,
+     "z": -111.77270670417366,
+     "r": 1,
+     "len": 10
+    },
+    {
+     "t": "wire",
+     "x": 33,
+     "z": 111.77270670417366,
+     "r": 3,
+     "len": 10
+    },
+    {
+     "t": "wire",
+     "x": -33,
+     "z": -94.61291531331833,
+     "r": 0,
+     "len": 10
+    },
+    {
+     "t": "wire",
+     "x": 33,
+     "z": 94.61291531331833,
+     "r": 2,
+     "len": 10
+    },
+    {
+     "t": "wire",
+     "x": -33,
+     "z": -82.60024223738638,
+     "r": 0,
+     "len": 10
+    },
+    {
+     "t": "wire",
+     "x": 33,
+     "z": 82.60024223738638,
+     "r": 2,
+     "len": 10
+    },
+    {
+     "t": "wire",
+     "x": -33,
+     "z": -69.3755168021913,
+     "r": 0,
+     "len": 10
+    },
+    {
+     "t": "wire",
+     "x": 33,
+     "z": 69.3755168021913,
+     "r": 2,
+     "len": 10
+    },
+    {
+     "t": "wire",
+     "x": -33,
+     "z": -55.6031224224761,
+     "r": 0,
+     "len": 10
+    },
+    {
+     "t": "wire",
+     "x": 33,
+     "z": 55.6031224224761,
+     "r": 2,
+     "len": 10
+    },
+    {
+     "t": "wire",
+     "x": -33,
+     "z": -41.544973281320985,
+     "r": 0,
+     "len": 10
+    },
+    {
+     "t": "wire",
+     "x": 33,
+     "z": 41.544973281320985,
+     "r": 2,
+     "len": 10
+    },
+    {
+     "t": "wire",
+     "x": -33,
+     "z": -24.199187118914523,
+     "r": 1,
+     "len": 10
+    },
+    {
+     "t": "wire",
+     "x": 33,
+     "z": 24.199187118914523,
+     "r": 3,
+     "len": 10
+    },
+    {
+     "t": "wire",
+     "x": -33,
+     "z": -13.06803035344933,
+     "r": 1,
+     "len": 10
+    },
+    {
+     "t": "wire",
+     "x": 33,
+     "z": 13.06803035344933,
+     "r": 3,
+     "len": 10
+    },
+    {
+     "t": "wire",
+     "x": -33,
+     "z": 2.097433113642182,
+     "r": 1,
+     "len": 10
+    },
+    {
+     "t": "wire",
+     "x": 33,
+     "z": -2.097433113642182,
+     "r": 3,
+     "len": 10
+    },
+    {
+     "t": "wire",
+     "x": -33,
+     "z": 16.171648211821342,
+     "r": 0,
+     "len": 10
+    },
+    {
+     "t": "wire",
+     "x": 33,
+     "z": -16.171648211821342,
+     "r": 2,
+     "len": 10
+    },
+    {
+     "t": "wire",
+     "x": -33,
+     "z": 29.97256619901222,
+     "r": 0,
+     "len": 10
+    },
+    {
+     "t": "wire",
+     "x": 33,
+     "z": -29.97256619901222,
+     "r": 2,
+     "len": 10
+    },
+    {
+     "t": "wire",
+     "x": -33,
+     "z": 44.59469379960484,
+     "r": 1,
+     "len": 10
+    },
+    {
+     "t": "wire",
+     "x": 33,
+     "z": -44.59469379960484,
+     "r": 3,
+     "len": 10
+    },
+    {
+     "t": "wire",
+     "x": -33,
+     "z": 57.18293714686813,
+     "r": 0,
+     "len": 10
+    },
+    {
+     "t": "wire",
+     "x": 33,
+     "z": -57.18293714686813,
+     "r": 2,
+     "len": 10
+    },
+    {
+     "t": "wire",
+     "x": -33,
+     "z": 70.5713273189722,
+     "r": 0,
+     "len": 10
+    },
+    {
+     "t": "wire",
+     "x": 33,
+     "z": -70.5713273189722,
+     "r": 2,
+     "len": 10
+    },
+    {
+     "t": "wire",
+     "x": -33,
+     "z": 87.17891772608958,
+     "r": 1,
+     "len": 10
+    },
+    {
+     "t": "wire",
+     "x": 33,
+     "z": -87.17891772608958,
+     "r": 3,
+     "len": 10
+    },
+    {
+     "t": "wire",
+     "x": -33,
+     "z": 99.56416258246387,
+     "r": 1,
+     "len": 10
+    },
+    {
+     "t": "wire",
+     "x": 33,
+     "z": -99.56416258246387,
+     "r": 3,
+     "len": 10
+    },
+    {
+     "t": "crater",
+     "x": -13.4,
+     "z": 6.3
+    },
+    {
+     "t": "crater",
+     "x": 13.4,
+     "z": -6.3
+    },
+    {
+     "t": "crater",
+     "x": -10.8,
+     "z": 18.4
+    },
+    {
+     "t": "crater",
+     "x": 10.8,
+     "z": -18.4
+    },
+    {
+     "t": "crater",
+     "x": -23.1,
+     "z": 45.8
+    },
+    {
+     "t": "crater",
+     "x": 23.1,
+     "z": -45.8
+    },
+    {
+     "t": "crater",
+     "x": -23.3,
+     "z": 68.2
+    },
+    {
+     "t": "crater",
+     "x": 23.3,
+     "z": -68.2
+    },
+    {
+     "t": "crater",
+     "x": -28.3,
+     "z": 88.6
+    },
+    {
+     "t": "crater",
+     "x": 28.3,
+     "z": -88.6
+    },
+    {
+     "t": "crater",
+     "x": -12.9,
+     "z": 36.8
+    },
+    {
+     "t": "crater",
+     "x": 12.9,
+     "z": -36.8
+    },
+    {
+     "t": "crater",
+     "x": -8.1,
+     "z": -113.4
+    },
+    {
+     "t": "crater",
+     "x": 8.1,
+     "z": 113.4
+    },
+    {
+     "t": "crater",
+     "x": -16.3,
+     "z": -6.2
+    },
+    {
+     "t": "crater",
+     "x": 16.3,
+     "z": 6.2
+    },
+    {
+     "t": "crater",
+     "x": -25.9,
+     "z": -99.1
+    },
+    {
+     "t": "crater",
+     "x": 25.9,
+     "z": 99.1
+    },
+    {
+     "t": "crater",
+     "x": -3.1,
+     "z": -48.9
+    },
+    {
+     "t": "crater",
+     "x": 3.1,
+     "z": 48.9
+    },
+    {
+     "t": "crater",
+     "x": -12.1,
+     "z": 69.5
+    },
+    {
+     "t": "crater",
+     "x": 12.1,
+     "z": -69.5
+    },
+    {
+     "t": "crater",
+     "x": -23.9,
+     "z": -82.1
+    },
+    {
+     "t": "crater",
+     "x": 23.9,
+     "z": 82.1
+    },
+    {
+     "t": "crater",
+     "x": -5.8,
+     "z": 80.0
+    },
+    {
+     "t": "crater",
+     "x": 5.8,
+     "z": -80.0
+    },
+    {
+     "t": "crater",
+     "x": -23.6,
+     "z": -16.2
+    },
+    {
+     "t": "crater",
+     "x": 23.6,
+     "z": 16.2
+    },
+    {
+     "t": "deadtree",
+     "x": -6.2,
+     "z": -87.0,
+     "s": 1.29
+    },
+    {
+     "t": "deadtree",
+     "x": 6.2,
+     "z": 87.0,
+     "s": 1.29
+    },
+    {
+     "t": "deadtree",
+     "x": -28.4,
+     "z": 81.2,
+     "s": 1.16
+    },
+    {
+     "t": "deadtree",
+     "x": 28.4,
+     "z": -81.2,
+     "s": 1.16
+    },
+    {
+     "t": "deadtree",
+     "x": -22.9,
+     "z": 78.5,
+     "s": 0.95
+    },
+    {
+     "t": "deadtree",
+     "x": 22.9,
+     "z": -78.5,
+     "s": 0.95
+    },
+    {
+     "t": "deadtree",
+     "x": -27.5,
+     "z": -5.6,
+     "s": 0.95
+    },
+    {
+     "t": "deadtree",
+     "x": 27.5,
+     "z": 5.6,
+     "s": 0.95
+    },
+    {
+     "t": "deadtree",
+     "x": -27.9,
+     "z": 41.2,
+     "s": 0.82
+    },
+    {
+     "t": "deadtree",
+     "x": 27.9,
+     "z": -41.2,
+     "s": 0.82
+    },
+    {
+     "t": "deadtree",
+     "x": -10.3,
+     "z": -50.2,
+     "s": 1.26
+    },
+    {
+     "t": "deadtree",
+     "x": 10.3,
+     "z": 50.2,
+     "s": 1.26
+    },
+    {
+     "t": "rubble",
+     "x": -6.2,
+     "z": -8.9,
+     "s": 1.2,
+     "seed": 1
+    },
+    {
+     "t": "rubble",
+     "x": 6.2,
+     "z": 8.9,
+     "s": 1.2,
+     "seed": 1
+    },
+    {
+     "t": "rubble",
+     "x": -18.2,
+     "z": 15.7,
+     "s": 1.2,
+     "seed": 2
+    },
+    {
+     "t": "rubble",
+     "x": 18.2,
+     "z": -15.7,
+     "s": 1.2,
+     "seed": 2
+    },
+    {
+     "t": "rubble",
+     "x": -19.6,
+     "z": -73.8,
+     "s": 1.2,
+     "seed": 3
+    },
+    {
+     "t": "rubble",
+     "x": 19.6,
+     "z": 73.8,
+     "s": 1.2,
+     "seed": 3
+    },
+    {
+     "t": "rubble",
+     "x": -9.6,
+     "z": -3.5,
+     "s": 1.2,
+     "seed": 4
+    },
+    {
+     "t": "rubble",
+     "x": 9.6,
+     "z": 3.5,
+     "s": 1.2,
+     "seed": 4
+    },
+    {
+     "t": "rubble",
+     "x": -10.5,
+     "z": -69.2,
+     "s": 1.2,
+     "seed": 5
+    },
+    {
+     "t": "rubble",
+     "x": 10.5,
+     "z": 69.2,
+     "s": 1.2,
+     "seed": 5
+    },
+    {
+     "t": "logs",
+     "x": -16.5,
+     "z": -99.4
+    },
+    {
+     "t": "logs",
+     "x": 16.5,
+     "z": 99.4
+    },
+    {
+     "t": "logs",
+     "x": -8.7,
+     "z": -97.9
+    },
+    {
+     "t": "logs",
+     "x": 8.7,
+     "z": 97.9
+    },
+    {
+     "t": "logs",
+     "x": -26.2,
+     "z": 59.4
+    },
+    {
+     "t": "logs",
+     "x": 26.2,
+     "z": -59.4
+    },
+    {
+     "t": "hq",
+     "x": 0,
+     "z": 0
+    }
+   ]
+  }
+ ]
+}
