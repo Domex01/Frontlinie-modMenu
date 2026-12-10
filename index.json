@@ -176,6 +176,22 @@
       "suggestion": null,
       "created": "2026-12-09T21:29:43.273Z",
       "updated": "2026-12-09T21:29:43.274Z"
+    },
+    {
+      "id": "grabenfront",
+      "name": "Schützengraben-Front 1944",
+      "version": "1.0",
+      "author": "Claude für Dominik",
+      "description": "7 neue Graben-Objekte – Unterstand-Eingang, Feldtelefon, Grabenperiskop, Grabenbrücke, Schanzkorb, Grabenleiter, Munitionsstapel – und die Karte „Grabenfront“: zwei Grabenlinien mit Feuerbuchten und Verbindungsgräben, dazwischen Niemandsland mit Kratern und Stacheldraht.",
+      "file": "mods/grabenfront/grabenfront-1.0.zip",
+      "size": 11816,
+      "sha256": "480e72c472d4a6f30d0ad15f214a0b89a061665211ad7506d1642d6705256d89",
+      "weapons": 0,
+      "maps": 1,
+      "props": 7,
+      "suggestion": null,
+      "created": "2026-12-09T21:30:57.009Z",
+      "updated": "2026-12-09T21:30:57.009Z"
     }
   ],
   "updated": "2026-12-09T21:20:48.510Z"
