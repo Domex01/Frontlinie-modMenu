@@ -112,6 +112,22 @@
       "suggestion": null,
       "created": "2026-12-09T12:00:45.593Z",
       "updated": "2026-12-09T12:19:51.740Z"
+    },
+    {
+      "id": "winter-ausruestung",
+      "name": "Winter-Ausrüstung",
+      "version": "1.0",
+      "author": "Claude für Dominik",
+      "description": "Fünf weiß getünchte Winter-Waffen (PPSch-41, Mosin-Nagant, MG 42, Gewehr 43, Bren) und Winteruniformen für Rote Armee und Briten. Die Uniformen gelten auf allen Karten, solange die Mod aktiv ist – für Winterkarten aktivieren. Ist noch eine andere Skin-Mod aktiv, gewinnt die zuletzt geladene.",
+      "file": "mods/winter-ausruestung/winter-ausruestung-1.0.zip",
+      "size": 854,
+      "sha256": "e1ead8696ef0940925578702874beec3e5ca92d0992e075f6096af631ff44881",
+      "weapons": 5,
+      "maps": 0,
+      "props": 0,
+      "suggestion": null,
+      "created": "2026-12-09T21:27:53.741Z",
+      "updated": "2026-12-09T21:27:53.747Z"
     }
   ],
   "updated": "2026-12-09T21:20:48.510Z"
