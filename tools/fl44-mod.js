@@ -331,6 +331,7 @@ function modValidate(man, files) {
     if (m.seed != null && !num(m.seed, 1, 2 ** 31)) E.push(P + '.seed: ganze Zahl ab 1');
     if (m.time != null && !TIMES[m.time]) E.push(P + '.time: ' + Object.keys(TIMES).join(', '));
     if (m.weather != null && !WEATHERS[m.weather]) E.push(P + '.weather: ' + Object.keys(WEATHERS).join(', '));
+    if (m.modes != null && (!Array.isArray(m.modes) || !m.modes.length || m.modes.some(x => x !== 'zombie'))) E.push(P + '.modes: Liste, zurzeit nur ["zombie"]');
     const half = (THEMES[m.theme] && THEMES[m.theme].size || (typeof m.size === 'number' ? m.size : MAP_SIZES[m.size] || 200)) / 2;
     if (m.heightmap != null) {
       const H = m.heightmap;
@@ -344,7 +345,8 @@ function modValidate(man, files) {
     if (!Array.isArray(objs)) E.push(P + '.objects: muss eine Liste sein');
     else {
       if (objs.length > 3000) E.push(P + '.objects: höchstens 3000');
-      let spawns = { A: 0, B: 0, DM: 0 };
+      let spawns = { A: 0, B: 0, DM: 0, Z: 0 };
+      const zMap = Array.isArray(m.modes) && m.modes.includes('zombie');
       objs.forEach((o, j) => {
         const Q = `${P}.objects[${j}]`;
         if (!o || typeof o !== 'object') { E.push(Q + ': kein Objekt'); return; }
@@ -353,9 +355,14 @@ function modValidate(man, files) {
         if (o.t === 'vehicle' && o.v != null && !vIds.has(o.v) && !ground.includes(o.v)) E.push(Q + `.v: Fahrzeug "${o.v}" gibt es weder in dieser Mod noch im Spiel (siehe referenz/fahrzeuge.json)`);
         if (!num(o.x, -half + 1, half - 1) || !num(o.z, -half + 1, half - 1)) E.push(Q + `: x und z müssen innerhalb ±${half - 1} liegen`);
         if (o.r != null && !(Number.isInteger(o.r) && o.r >= 0 && o.r <= 3)) E.push(Q + '.r: Vierteldrehung 0–3');
-        if (o.t === 'spawnA') spawns.A++; if (o.t === 'spawnB') spawns.B++; if (o.t === 'spawnDM') spawns.DM++;
+        if (o.t === 'spawnA') spawns.A++; if (o.t === 'spawnB') spawns.B++; if (o.t === 'spawnDM') spawns.DM++; if (o.t === 'zPlayer') spawns.Z++;
+        if (o.t === 'zWall') { if (!(WEAPONS[o.weapon] && (WEAPONS[o.weapon].slot === 1 || WEAPONS[o.weapon].slot === 2)) && !wIds.has(o.weapon)) E.push(Q + `.weapon: Waffe "${o.weapon}" gibt es weder in dieser Mod noch im Spiel (siehe referenz/waffen.json)`); if (o.price != null && !num(o.price, 1, 99999)) E.push(Q + '.price: 1–99999 Punkte'); }
+        if (o.t === 'zSpawn' && o.zone != null && !(Number.isInteger(o.zone) && o.zone >= 0 && o.zone <= 9)) E.push(Q + '.zone: 0–9');
+        if (/^z[A-Z]/.test(o.t) && !zMap) W.push(Q + `: ${o.t} wirkt nur im Zombiemodus – Tipp: "modes": ["zombie"] an der Karte`);
       });
-      if (m.keepGenerated === false && (!spawns.A || !spawns.B)) E.push(P + ': ohne erzeugte Objekte braucht die Karte mindestens je einen spawnA und spawnB (für Deathmatch auch spawnDM)');
+      if (zMap && !spawns.Z) E.push(P + ': Zombie-Karte ("modes": ["zombie"]) braucht mindestens einen zPlayer');
+      else if (zMap) { /* Zombie-Karte: spawnA/spawnB optional (fehlen sie, nimmt das Spiel die zPlayer-Punkte) */ }
+      else if (m.keepGenerated === false && (!spawns.A || !spawns.B)) E.push(P + ': ohne erzeugte Objekte braucht die Karte mindestens je einen spawnA und spawnB (für Deathmatch auch spawnDM)');
       else if (m.keepGenerated === false && !spawns.DM) W.push(P + ': kein spawnDM – Deathmatch nutzt dann die Team-Spawns');
     }
   });

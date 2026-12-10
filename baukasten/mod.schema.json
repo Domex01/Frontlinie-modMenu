@@ -1213,6 +1213,14 @@
           "keepGenerated": {
             "type": "boolean"
           },
+          "modes": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "zombie"
+              ]
+            }
+          },
           "heightmap": {
             "type": "object",
             "required": [
@@ -1392,6 +1400,10 @@
                     "trRunway",
                     "trArea",
                     "emplace",
+                    "zPlayer",
+                    "zSpawn",
+                    "zWall",
+                    "zBox",
                     "prop"
                   ]
                 },

@@ -10,7 +10,11 @@
     "bombA",
     "bombB",
     "zone",
-    "defend"
+    "defend",
+    "zPlayer",
+    "zSpawn",
+    "zWall",
+    "zBox"
   ],
   "editorPalette": [
     {
@@ -1024,6 +1028,35 @@
     },
     {
       "group": "Spiel",
+      "t": "zPlayer",
+      "name": "Zombies: Spielerstart",
+      "fields": {}
+    },
+    {
+      "group": "Spiel",
+      "t": "zSpawn",
+      "name": "Zombies: Austritt",
+      "fields": {
+        "zone": 0
+      }
+    },
+    {
+      "group": "Spiel",
+      "t": "zWall",
+      "name": "Zombies: Wandwaffe",
+      "fields": {
+        "weapon": "mp40",
+        "price": 1000
+      }
+    },
+    {
+      "group": "Spiel",
+      "t": "zBox",
+      "name": "Zombies: Platz der Zufallskiste",
+      "fields": {}
+    },
+    {
+      "group": "Spiel",
       "t": "emplace",
       "name": "Pak (Alliierte)",
       "fields": {
@@ -1301,6 +1334,10 @@
     "watertower",
     "well",
     "wire",
+    "zBox",
+    "zPlayer",
+    "zSpawn",
+    "zWall",
     "zone"
   ]
 }

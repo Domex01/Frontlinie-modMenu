@@ -381,6 +381,33 @@ Typen und übliche Felder stehen in `referenz/objekte.json` (`editorPalette`, ge
 
 Die Karte erscheint nach dem Aktivieren unter **„Eigene Karte“** in der Weltauswahl (auch in der Mehrspieler-Lobby). Eine Mod-Karte enthält Mod-Objekte – Mitspieler brauchen dafür die Mod, das regelt der Abgleich automatisch.
 
+### 6.4 Zombie-Karten (ab Spielversion 25)
+
+Der Modus **Zombies** läuft auf jeder Karte: Ohne eigene Punkte starten die Spieler in der Kartenmitte, rundherum stehen 6 Wandwaffen und eine Zufallskiste, die Zombies kommen vom Rand. Mit diesen Kartenpunkten baust du eine eigene Zombie-Karte:
+
+```json
+{ "id": "bunkerdorf_z", "name": "Bunkerdorf (Zombies)", "theme": "normandy", "size": "small", "time": "night",
+  "keepGenerated": false, "modes": ["zombie"],
+  "objects": [
+    { "t": "zPlayer", "x": 0, "z": 0 },
+    { "t": "zSpawn", "x": -50, "z": 30 },
+    { "t": "zWall", "x": 4, "z": -6, "r": 2, "weapon": "mp40", "price": 1000 },
+    { "t": "zBox", "x": -10, "z": -8 }, { "t": "zBox", "x": 22, "z": 14 }
+  ] }
+```
+
+| Typ (`t`) | Felder | Bedeutung |
+|---|---|---|
+| `zPlayer` | – | Startpunkt der Spieler (mehrere setzen; die Mitte aller zPlayer ist der Spielerbereich) |
+| `zSpawn` | `zone` (0–9) | Hier kommen Zombies heraus. Zurzeit nur Zone 0 (weitere Zonen öffnen später Türen) |
+| `zWall` | `weapon`, `price`, `r` | Wandwaffe: `weapon` = Spiel-Waffen-ID (→ `referenz/waffen.json`) oder `id` einer Waffe dieser Mod. `r` = Vierteldrehung, die Vorderseite zeigt nach +Z bei `r` 0. Ohne `price`: Preis nach Waffenart (Pistole/Repetierer 500, MP 1000, Schrotflinte/Sturmgewehr 1500, MG/Flammenwerfer 2500) |
+| `zBox` | `r` | möglicher Platz der Zufallskiste; die Kiste zieht nach 4–7 Zügen an einen anderen zBox-Platz |
+
+- `"modes": ["zombie"]` kennzeichnet die Karte als Zombie-Karte. Dann reicht **ein zPlayer**, spawnA/spawnB sind nicht nötig (fehlen sie, starten auch andere Modi an den zPlayer-Punkten).
+- Gibt es zWall- bzw. zBox-Punkte, ersetzen sie die Standard-Kaufstellen. Fehlt `zSpawn`, kommen die Zombies vom Rand.
+- Kaufstellen nicht in Häuser oder Wände setzen, mindestens 2 m Platz davor lassen. Zombie-Austritte mindestens 25 m von zPlayer entfernt.
+- Fairness: Wandwaffen in der Nähe des Starts günstig (500–1000), starke Waffen weiter weg und teurer.
+
 ## 7. Grenzen & Sicherheit
 
 - Mods enthalten **nur Daten** (JSON, OBJ, Bilder) – kein Programmcode. Das hält Mitspieler sicher.

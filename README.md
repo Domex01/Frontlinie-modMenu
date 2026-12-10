@@ -2,7 +2,7 @@
 
 Hier liegen die Community-Mods für **Frontlinie 1944** und die Vorschläge der Spieler.
 
-Die Mods brauchen **Frontlinie 1944 ab v22** (Mod-Format 2: Baukasten-Modelle, Fahrzeug-Spawns, Lenkraketen mit Kamera). Für die Karte **Kuens** (Basen im Norden/Süden) und viele Mod-Objekte auf einer Karte am besten **ab v24** – dort stehen die Start-Fahrzeuge an den richtigen Basen und Mod-Objekte werden zusammengefasst (läuft auch auf schwächeren Rechnern flüssig).
+Die Mods brauchen **Frontlinie 1944 ab v22** (Mod-Format 2: Baukasten-Modelle, Fahrzeug-Spawns, Lenkraketen mit Kamera). Für die Karte **Kuens** (Basen im Norden/Süden) und viele Mod-Objekte auf einer Karte am besten **ab v24** – dort stehen die Start-Fahrzeuge an den richtigen Basen und Mod-Objekte werden zusammengefasst (läuft auch auf schwächeren Rechnern flüssig). Zombie-Karten (`"modes": ["zombie"]`) brauchen **ab v25** – dort gibt es den Zombiemodus.
 
 ## Im Spiel
 
