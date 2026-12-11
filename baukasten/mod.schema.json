@@ -10,7 +10,10 @@
   "additionalProperties": false,
   "properties": {
     "format": {
-      "const": 1
+      "enum": [
+        1,
+        2
+      ]
     },
     "id": {
       "type": "string",
@@ -245,6 +248,12 @@
                 "maximum": 30,
                 "description": "Schrotstreuung (Grad)"
               },
+              "vdmg": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 3000,
+                "description": "Schaden gegen Fahrzeuge (Panzerabwehr; sonst 2 × Explosionsschaden)"
+              },
               "mode": {
                 "enum": [
                   "semi",
@@ -445,6 +454,177 @@
                   "typ89",
                   "doublebarrel"
                 ]
+              },
+              {
+                "type": "object",
+                "required": [
+                  "kit"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "kit": {
+                    "type": "array",
+                    "maxItems": 900,
+                    "items": {
+                      "type": "array",
+                      "prefixItems": [
+                        {
+                          "enum": [
+                            "box",
+                            "cyl",
+                            "cylX",
+                            "cylY",
+                            "prof",
+                            "rod",
+                            "sph",
+                            "torus",
+                            "lathe",
+                            "barrel",
+                            "frontPost",
+                            "rearNotch",
+                            "peep",
+                            "peepX",
+                            "trigGuard"
+                          ]
+                        }
+                      ]
+                    },
+                    "description": "Bauschritte, siehe MODDING.md 4.2"
+                  },
+                  "from": {
+                    "enum": [
+                      "pistol",
+                      "luger",
+                      "tt33",
+                      "revolver",
+                      "kar98",
+                      "mosin",
+                      "enfield",
+                      "springfield",
+                      "garand",
+                      "g43",
+                      "svt",
+                      "carbine",
+                      "thompson",
+                      "mp40",
+                      "ppsh",
+                      "sten",
+                      "grease",
+                      "stg44",
+                      "bar",
+                      "mg42",
+                      "bren",
+                      "dp28",
+                      "kar98s",
+                      "springs",
+                      "mosins",
+                      "enfields",
+                      "trenchgun",
+                      "bazooka",
+                      "panzerschreck",
+                      "m1919",
+                      "flak88gun",
+                      "m2flame",
+                      "fmw41",
+                      "roks3",
+                      "lifebuoy",
+                      "garandm7",
+                      "kar98gw",
+                      "m2mortar",
+                      "grw36",
+                      "bazookam9",
+                      "piat",
+                      "panzerfaust",
+                      "kar98zf41",
+                      "g43zf4",
+                      "svt40pu",
+                      "m1c",
+                      "arisaka99",
+                      "arisaka99s",
+                      "typ100",
+                      "typ99lmg",
+                      "nambu14",
+                      "fg42",
+                      "p38",
+                      "m1917",
+                      "nagant",
+                      "johnson",
+                      "delisle",
+                      "owen",
+                      "pps43",
+                      "lewis",
+                      "ptrd",
+                      "typ89",
+                      "doublebarrel"
+                    ]
+                  },
+                  "round": {
+                    "type": "array",
+                    "items": {
+                      "type": "array"
+                    }
+                  },
+                  "info": {
+                    "type": "object",
+                    "properties": {
+                      "sight": {
+                        "type": "object",
+                        "required": [
+                          "type",
+                          "y",
+                          "rear",
+                          "front",
+                          "eye"
+                        ],
+                        "properties": {
+                          "type": {
+                            "enum": [
+                              "iron",
+                              "peep",
+                              "frame"
+                            ]
+                          },
+                          "y": {
+                            "type": "number"
+                          },
+                          "x": {
+                            "type": "number"
+                          },
+                          "rear": {
+                            "type": "number"
+                          },
+                          "front": {
+                            "type": "number"
+                          },
+                          "eye": {
+                            "type": "number"
+                          }
+                        }
+                      },
+                      "grip": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        }
+                      },
+                      "fore": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        }
+                      },
+                      "muzzle": {
+                        "type": "number"
+                      },
+                      "my": {
+                        "type": "number"
+                      },
+                      "launcher": {
+                        "type": "boolean"
+                      }
+                    }
+                  }
+                }
               },
               {
                 "type": "object",
@@ -678,13 +858,100 @@
               }
             }
           },
-          "model": {
+          "spawn": {
             "type": "object",
             "required": [
-              "obj"
+              "perTeam"
             ],
+            "properties": {
+              "perTeam": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 4
+              },
+              "factions": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "us",
+                    "uk",
+                    "su",
+                    "de",
+                    "de_w",
+                    "us_w",
+                    "de_afk",
+                    "uk_d",
+                    "us_m",
+                    "jp"
+                  ]
+                }
+              }
+            }
+          },
+          "seatPos": {
+            "type": "array",
+            "items": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 4
+            }
+          },
+          "driverCam": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "model": {
+            "type": "object",
             "additionalProperties": false,
             "properties": {
+              "kit": {
+                "type": "array",
+                "maxItems": 1800,
+                "items": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "enum": [
+                        "box",
+                        "cyl",
+                        "rod",
+                        "prof",
+                        "plan",
+                        "lathe",
+                        "loft",
+                        "ell",
+                        "wheel",
+                        "decal"
+                      ]
+                    }
+                  ]
+                },
+                "description": "Bauschritte, siehe MODDING.md 5a.1"
+              },
+              "from": {
+                "const": "base"
+              },
+              "boxes": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 6,
+                  "maxItems": 6
+                }
+              },
               "obj": {
                 "type": "string"
               },
@@ -838,6 +1105,29 @@
               "stone",
               "metal"
             ]
+          },
+          "materials": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "texture": {
+                  "type": "string"
+                },
+                "color": {
+                  "type": "string"
+                },
+                "rough": {
+                  "type": "number"
+                },
+                "metal": {
+                  "type": "number"
+                },
+                "opacity": {
+                  "type": "number"
+                }
+              }
+            }
           }
         }
       }
@@ -946,6 +1236,14 @@
           "keepGenerated": {
             "type": "boolean"
           },
+          "modes": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "zombie"
+              ]
+            }
+          },
           "heightmap": {
             "type": "object",
             "required": [
@@ -968,6 +1266,94 @@
                   "replace",
                   "add"
                 ]
+              },
+              "encoding": {
+                "enum": [
+                  "gray",
+                  "rg16"
+                ]
+              }
+            }
+          },
+          "ground": {
+            "type": "object",
+            "properties": {
+              "image": {
+                "type": "string"
+              },
+              "layers": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "enum": [
+                    "grass",
+                    "meadow",
+                    "dirt",
+                    "mud",
+                    "gravel",
+                    "cobble",
+                    "concrete",
+                    "asphalt",
+                    "forestFloor",
+                    "sand",
+                    "sandRock",
+                    "snow",
+                    "snowMud",
+                    "rubbleGround",
+                    "jungleFloor"
+                  ]
+                }
+              }
+            }
+          },
+          "intro": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 80
+                },
+                {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "string",
+                    "maxLength": 80
+                  }
+                }
+              ]
+            }
+          },
+          "mode": {
+            "type": "string"
+          },
+          "surround": {
+            "type": "object",
+            "required": [
+              "image",
+              "size",
+              "min",
+              "max"
+            ],
+            "properties": {
+              "image": {
+                "type": "string"
+              },
+              "size": {
+                "type": "number",
+                "minimum": 200,
+                "maximum": 8000
+              },
+              "min": {
+                "type": "number"
+              },
+              "max": {
+                "type": "number"
               }
             }
           },
@@ -995,7 +1381,7 @@
           },
           "objects": {
             "type": "array",
-            "maxItems": 3000,
+            "maxItems": 6000,
             "items": {
               "type": "object",
               "required": [
@@ -1125,6 +1511,18 @@
                     "trRunway",
                     "trArea",
                     "emplace",
+                    "zPlayer",
+                    "zSpawn",
+                    "zWall",
+                    "zBox",
+                    "zDoor",
+                    "zBarricade",
+                    "orchard",
+                    "road",
+                    "pave",
+                    "stream",
+                    "wallLine",
+                    "scatter",
                     "prop"
                   ]
                 },
@@ -1167,6 +1565,67 @@
                   "type": "boolean"
                 },
                 "flat": {
+                  "type": "boolean"
+                },
+                "conform": {
+                  "type": "boolean"
+                },
+                "dy": {
+                  "type": "number"
+                },
+                "a": {
+                  "type": "number",
+                  "description": "scatter: Band ab (m)"
+                },
+                "b": {
+                  "type": "number",
+                  "description": "scatter: Band bis (m)"
+                },
+                "d": {
+                  "type": "number",
+                  "description": "scatter: Dichte"
+                },
+                "side": {
+                  "enum": [
+                    -1,
+                    0,
+                    1
+                  ]
+                },
+                "area": {
+                  "type": "boolean"
+                },
+                "x2": {
+                  "type": "number"
+                },
+                "z2": {
+                  "type": "number"
+                },
+                "pts": {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 3,
+                    "items": {
+                      "type": "number"
+                    }
+                  }
+                },
+                "w": {
+                  "type": "number"
+                },
+                "yaw": {
+                  "type": "number"
+                },
+                "mark": {
+                  "enum": [
+                    "c",
+                    "e",
+                    "ce"
+                  ]
+                },
+                "park": {
                   "type": "boolean"
                 }
               }

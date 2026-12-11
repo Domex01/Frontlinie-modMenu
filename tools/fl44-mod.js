@@ -16,7 +16,11 @@ const VEH_TYPES = {}, VEH_MODELS = {}; for (const v of RF.fahrzeuge) { VEH_TYPES
 const FACTIONS = Object.fromEntries(Object.keys(RFR.fraktionen).map(k => [k, {}])), VEH_PAINT = Object.fromEntries(RFR.fahrzeugLackierungen.map(k => [k, {}]));
 const GunMats = Object.fromEntries(RM.waffenMaterialien.map(k => [k, () => 0]));
 // ---- aus 25_mods.js ----
-const MOD_FORMAT = 1;
+const MODES = Object.fromEntries(['dm', 'tdm', 'ctf', 'hq', 'sd', 'mission', 'waves', 'zombie'].map(k => [k, {}])); // Spielmodi (nur Namen, fuer die Pruefung von map.mode)
+const GROUND_TEX_OK = ['grass', 'meadow', 'dirt', 'mud', 'gravel', 'cobble', 'concrete', 'asphalt', 'forestFloor', 'sand', 'sandRock', 'snow', 'snowMud', 'rubbleGround', 'jungleFloor'];
+
+const MOD_FORMAT = 2; // 2: Baukasten-Modelle (kit), Fahrzeug-Spawns; Format-1-Pakete laufen weiter
+const MOD_FORMATS = [1, 2];
 
 const MOD_ID_RE = /^[a-z0-9][a-z0-9_-]{1,31}$/;
 
@@ -28,7 +32,8 @@ const MOD_WSTATS = {
   rpm: [10, 3000, 'Schuss pro Minute'], mag: [1, 999, 'Magazin'], reserve: [0, 5000, 'Reservemunition'], reload: [0.1, 15, 'Nachladezeit (s)'],
   bolt: [0.1, 5, 'Repetierzeit (s, nur mode bolt)'], pump: [0.1, 5, 'Pumpzeit (s, nur mode pump)'],
   spreadHip: [0, 30, 'Streuung aus der Hüfte (Grad)'], spreadAds: [0, 30, 'Streuung beim Zielen (Grad)'], recoilV: [0, 30, 'Rückstoß hoch (Grad)'], recoilH: [0, 30, 'Rückstoß seitlich (Grad)'],
-  adsZoom: [1, 16, 'Zoom beim Zielen'], adsTime: [0, 3, 'Zeit bis Zielen (s)'], move: [0.2, 1.5, 'Laufgeschwindigkeit (1 = normal)'], pellets: [1, 40, 'Schrotkugeln je Schuss'], pelletSpread: [0, 30, 'Schrotstreuung (Grad)']
+  adsZoom: [1, 16, 'Zoom beim Zielen'], adsTime: [0, 3, 'Zeit bis Zielen (s)'], move: [0.2, 1.5, 'Laufgeschwindigkeit (1 = normal)'], pellets: [1, 40, 'Schrotkugeln je Schuss'], pelletSpread: [0, 30, 'Schrotstreuung (Grad)'],
+  vdmg: [0, 3000, 'Schaden gegen Fahrzeuge (Panzerabwehr; sonst 2 × Explosionsschaden)']
 };
 
 const MOD_WMODES = ['semi', 'auto', 'bolt', 'pump'];
@@ -44,6 +49,92 @@ const MOD_VARMOR = ['light', 'medium', 'heavy'];
 const MOD_VMATS = ['paint', 'dark', 'tire', 'steel', 'seat', 'canvas', 'planks', 'lamp', 'glass'];
 
 const modGround = () => Object.keys(VEH_TYPES).filter(k => { const D = VEH_TYPES[k]; return D && !D.air && !D.boat && !/boot/.test(k) && VEH_MODELS[k] && !(D.mod); });
+
+const MOD_GK_OPS = {
+  box: ['m', 'c', 'c', 'c', 'd', 'd', 'd', '?a', '?name', '?a', '?a'],              // f, y, x, Laenge, Hoehe, Breite, Neigung, Teil, Gier, Rollen
+  cyl: ['m', 'c', 'c', 'c', 'c', 'r', 'r', '?seg', '?name', '?b'],                  // f0, f1, y, x, r0, r1, Segmente, Teil, offen
+  cylX: ['m', 'c', 'c', 'c', 'c', 'r', '?seg', '?name', '?r'],                      // f, y, x0, x1, r
+  cylY: ['m', 'c', 'c', 'c', 'c', 'r', '?seg', '?name', '?r'],                      // f, y0, y1, x, r
+  prof: ['m', 'pts', 'd', '?c', '?name', '?d', '?b'],                               // Seitenprofil [[f,y],...], Dicke, x, Teil, Fase, rund
+  rod: ['m', 'p3', 'p3', 'r', '?seg', '?name'],                                     // von [f,y,x] nach [f,y,x]
+  sph: ['m', 'c', 'c', 'c', 'r', '?name', '?r'],                                    // f, y, x, r, Teil, r hoch
+  torus: ['m', 'c', 'c', 'c', 'r', 'r', 'a', '?ax', '?a', '?name'],                 // f, y, x, R, Rohr, Bogen, Achse, Drehung
+  lathe: ['m', 'pts', 'c', 'c', '?seg', '?name'],                                   // Drehkoerper [[r,f],...] entlang der Laufachse, y, x
+  barrel: ['c', 'c', 'c', 'r', 'r', '?m'],                                          // Lauf: f0, f1, y, r0, r1
+  frontPost: ['c', 'c', '?hood', '?m', '?c'],                                       // Korn: f, y, Schutz, Material, Spitze
+  rearNotch: ['c', 'c', '?d', '?m'],                                                // Kimme: f, y, Breite
+  peep: ['c', 'c', '?r', '?m'],                                                     // Lochkimme mittig
+  peepX: ['c', 'c', 'c', 'r', 'm'],                                                 // Lochkimme seitlich
+  trigGuard: ['c', 'c', 'm', '?r']                                                  // Abzugsbuegel
+};
+
+const MOD_GK_PARTS = ['rg', 'mag', 'bolt', 'slide', 'cyl', 'hammer', 'lever', 'pump', 'cover', 'drum', 'trigger', 'belt'];
+
+const MOD_GK_SIGHTS = ['iron', 'peep', 'frame'];
+
+const MOD_VK_OPS = {
+  box: ['m', 'c', 'c', 'c', 'd', 'd', 'd', '?part', '?a', '?a', '?a'],             // x, y, f, Breite, Hoehe, Laenge, Teil, Neigung (x), Gier (y), Rollen (z)
+  cyl: ['m', 'c', 'c', 'c', 'r', 'd', 'ax', '?part', '?seg', '?r'],                 // x, y, f, r, Laenge, Achse "x"|"y"|"f"|[rx,ry,rz], Teil, Segmente, r am Ende
+  rod: ['m', 'p3', 'p3', 'r', '?part', '?seg'],                                     // von [x,y,f] nach [x,y,f]
+  prof: ['m', 'pts', 'd', '?c', '?part', '?d'],                                     // Seitenprofil [[f,y],...] ueber die Breite, Mitte x
+  plan: ['m', 'pts', 'd', 'c', '?part', '?d'],                                      // Grundriss [[x,f],...] von y bis y+Hoehe
+  lathe: ['m', 'pts', 'c', 'c', 'c', '?part', '?seg', '?d', '?d'],                  // Drehkoerper [[r,y],...] um die Hochachse
+  loft: ['m', 'rings', '?part'],                                                   // Querschnitte uebereinander [[y, [[x,f],...]], ...] (gleich viele Punkte je Ring)
+  ell: ['m', 'c', 'c', 'c', 'd', 'd', 'd', '?part', '?a'],                         // Ellipsoid: x, y, f, Halbachsen x/y/f, Teil, Neigung
+  wheel: ['c', 'c', 'c', 'r', 'd', '?wo'],                                          // x, y, f, r, Breite, { steer, spin, tire, hub, hubR }
+  decal: ['dk', 'c', 'c', 'c', 'd', 'face', '?part']                               // Abzeichen
+};
+
+const MOD_VK_PARTS = ['hull', 'turret', 'gun'];
+
+const MOD_DECALS = ['star', 'cross', 'redstar'];
+
+const MOD_VMATS_X = ['trackL', 'trackR'];
+
+function modKitCheck(ops, kind, P, E) {
+  const G = kind === 'gun', spec = G ? MOD_GK_OPS : MOD_VK_OPS, C = G ? 2.5 : 14, D = G ? 3 : 24, R = G ? 0.6 : 4, max = G ? 900 : 1800;
+  const num = (v, lo, hi) => typeof v === 'number' && isFinite(v) && v >= lo && v <= hi;
+  const pt2 = (q, lo) => Array.isArray(q) && q.length === 2 && num(q[0], lo, C) && num(q[1], -C, C);
+  const matOk = v => G ? (typeof v === 'string' && typeof GunMats[v] === 'function' && v[0] !== '_' && !v.startsWith('mod')) : (MOD_VMATS.includes(v) || MOD_VMATS_X.includes(v) || /^#[0-9a-f]{6}$/i.test(v || ''));
+  const T = {
+    m: matOk, c: v => num(v, -C, C), d: v => num(v, 0, D), r: v => num(v, 0, R), a: v => num(v, -7, 7), seg: v => Number.isInteger(v) && v >= 3 && v <= 48,
+    pts: v => Array.isArray(v) && v.length >= 2 && v.length <= 96 && v.every(q => pt2(q, -C)), p3: v => Array.isArray(v) && v.length === 3 && v.every(x => num(x, -C, C)),
+    name: v => MOD_GK_PARTS.includes(v), part: v => MOD_VK_PARTS.includes(v), b: v => typeof v === 'boolean', hood: v => v === 'hood' || v === 'ears' || v === 'none',
+    ax: v => G ? ['x', 'y', 'z'].includes(v) : (['x', 'y', 'f'].includes(v) || (Array.isArray(v) && v.length === 3 && v.every(x => num(x, -7, 7)))),
+    wo: v => v && typeof v === 'object' && !Array.isArray(v) && Object.entries(v).every(([k, x]) => k === 'steer' || k === 'spin' ? typeof x === 'boolean' : k === 'tire' || k === 'hub' ? matOk(x) : k === 'hubR' ? num(x, 0.1, 1) : false),
+    dk: v => MOD_DECALS.includes(v), face: v => ['left', 'right', 'top', 'rear', 'front'].includes(v),
+    rings: v => Array.isArray(v) && v.length >= 2 && v.length <= 24 && v.every(r => Array.isArray(r) && r.length === 2 && num(r[0], -C, C) && Array.isArray(r[1]) && r[1].length >= 3 && r[1].length <= 48 && r[1].length === v[0][1].length && r[1].every(q => pt2(q, -C)))
+  };
+  const L = { m: G ? 'Waffenmaterial (referenz/modelle.json → waffenMaterialien)' : 'Material (' + MOD_VMATS.concat(MOD_VMATS_X).join(', ') + ' oder "#rrggbb")', c: `Zahl ±${C}`, d: `Zahl 0–${D}`, r: `Radius 0–${R}`, a: 'Winkel in rad (±7)', seg: 'ganze Zahl 3–48', pts: 'Liste aus [a, b]-Punkten (2–96)', p3: '[a, b, c]', name: 'Teilname: ' + MOD_GK_PARTS.join(', '), part: 'Teil: ' + MOD_VK_PARTS.join(', '), b: 'true/false', hood: '"hood", "ears" oder "none"', ax: G ? '"x", "y" oder "z"' : '"x", "y", "f" oder [rx, ry, rz]', wo: '{ steer, spin, tire, hub, hubR }', dk: MOD_DECALS.join(', '), face: 'left, right, top, rear, front', rings: '[[y, [[x, f], …]], …] – 2–24 Ringe, je 3–48 Punkte, alle gleich viele' };
+  if (!Array.isArray(ops) || !ops.length) { E.push(P + ': Liste aus Bauschritten, z. B. ["box", ...]'); return; }
+  if (ops.length > max) { E.push(P + `: höchstens ${max} Bauschritte`); return; }
+  let bad = 0;
+  ops.forEach((op, i) => {
+    if (bad > 12) return;
+    const Q = `${P}[${i}]`;
+    if (!Array.isArray(op) || typeof op[0] !== 'string' || !spec[op[0]]) { E.push(Q + ': ["' + Object.keys(spec).join('" | "') + '", …]'); bad++; return; }
+    const sg = spec[op[0]], args = op.slice(1);
+    const need = sg.filter(t => t[0] !== '?').length;
+    if (args.length < need || args.length > sg.length) { E.push(`${Q} (${op[0]}): ${need}–${sg.length} Werte erwartet, ${args.length} bekommen`); bad++; return; }
+    args.forEach((v, j) => {
+      const t = sg[j], opt = t[0] === '?', k = opt ? t.slice(1) : t;
+      if (opt && v == null) return;
+      if (!T[k](v)) { E.push(`${Q} (${op[0]}), Wert ${j + 1}: ${L[k]}`); bad++; }
+    });
+  });
+}
+
+function modGkInfoCheck(inf, P, E) {
+  if (inf == null) return;
+  const num = (v, lo, hi) => typeof v === 'number' && isFinite(v) && v >= lo && v <= hi;
+  if (typeof inf !== 'object') { E.push(P + ': Objekt'); return; }
+  const S = inf.sight;
+  if (S != null && !(S && MOD_GK_SIGHTS.includes(S.type) && num(S.y, -0.5, 0.6) && num(S.rear, -2, 2) && num(S.front, -2, 2) && num(S.eye, 0, 1) && (S.x == null || num(S.x, -0.5, 0.5)))) E.push(P + '.sight: { "type": "' + MOD_GK_SIGHTS.join('" | "') + '", "y", "rear", "front", "eye", "x"? }');
+  for (const k of ['grip', 'fore']) if (inf[k] != null && !(Array.isArray(inf[k]) && inf[k].length === 2 && inf[k].every(v => num(v, -2, 2)))) E.push(P + `.${k}: [f, y]`);
+  if (inf.muzzle != null && !num(inf.muzzle, -1, 3)) E.push(P + '.muzzle: f der Mündung (−1…3)');
+  if (inf.my != null && !num(inf.my, -0.5, 0.5)) E.push(P + '.my: Höhe der Mündung (±0,5)');
+  if (inf.launcher != null && typeof inf.launcher !== 'boolean') E.push(P + '.launcher: true/false');
+}
 
 function modNormPath(p) { return String(p).replace(/\\/g, '/').replace(/^\.?\//, '').replace(/\/{2,}/g, '/'); }
 async function modUnzip(u8) {
@@ -92,7 +183,7 @@ function modValidate(man, files) {
   const num = (v, lo, hi) => typeof v === 'number' && isFinite(v) && v >= lo && v <= hi;
   const str = (v, max) => typeof v === 'string' && v.trim().length > 0 && v.length <= max;
   if (!man || typeof man !== 'object' || Array.isArray(man)) return { errors: ['mod.json: kein JSON-Objekt'], warnings: [] };
-  if (man.format !== MOD_FORMAT) E.push(`format: muss ${MOD_FORMAT} sein`);
+  if (!MOD_FORMATS.includes(man.format)) E.push(`format: ${MOD_FORMATS.join(' oder ')} (aktuell ${MOD_FORMAT})`);
   if (!MOD_ID_RE.test(man.id || '')) E.push('id: 2–32 Zeichen, nur a–z, 0–9, _ und - (z. B. "dominik-panzerpack")');
   if (!str(man.name, 60)) E.push('name: Pflichtfeld, max. 60 Zeichen');
   if (man.version != null && !str(String(man.version), 20)) E.push('version: max. 20 Zeichen');
@@ -112,12 +203,25 @@ function modValidate(man, files) {
     if (v.stats != null) { if (typeof v.stats !== 'object') E.push(P + '.stats: Objekt'); else for (const [k, x] of Object.entries(v.stats)) { if (k === 'armor') { if (!MOD_VARMOR.includes(x)) E.push(P + '.stats.armor: ' + MOD_VARMOR.join(', ')); continue; } const Rg = MOD_VSTATS[k]; if (!Rg) { W.push(P + `.stats.${k}: unbekannter Wert, wird ignoriert`); continue; } if (!num(x, Rg[0], Rg[1])) E.push(P + `.stats.${k}: Zahl von ${Rg[0]} bis ${Rg[1]} (${Rg[2]})`); } }
     if (v.paint != null && !hex(v.paint)) E.push(P + '.paint: Farbe "#rrggbb"');
     if (v.seats != null) { if (!Array.isArray(v.seats) || !v.seats.length || (B && v.seats.some(x => !Number.isInteger(x) || x < 0 || x >= B.seats.length))) E.push(P + '.seats: Liste von Sitz-Nummern der Basis (siehe referenz/fahrzeuge.json)'); else if (B && !v.seats.some(x => B.seats[x].type === 'drive')) E.push(P + '.seats: der Fahrersitz muss dabei sein'); }
+    if (v.spawn != null) {
+      const S = v.spawn;
+      if (!S || typeof S !== 'object' || !(Number.isInteger(S.perTeam) && S.perTeam >= 0 && S.perTeam <= 4)) E.push(P + '.spawn: { "perTeam": 0–4, "factions": [...]? } – so viele stehen zu Rundenbeginn auf jeder Karte an jeder Basis');
+      else if (S.factions != null && !(Array.isArray(S.factions) && S.factions.length && S.factions.every(f => FACTIONS[f]))) E.push(P + '.spawn.factions: Liste aus ' + Object.keys(FACTIONS).join(', '));
+    }
+    if (v.seatPos != null) { const n = Array.isArray(v.seats) ? v.seats.length : B ? B.seats.length : 0; if (!Array.isArray(v.seatPos) || v.seatPos.length !== n || v.seatPos.some(q => q != null && !(Array.isArray(q) && (q.length === 3 || q.length === 4) && q.slice(0, 3).every(x => num(x, -14, 14)) && (q.length === 3 || num(q[3], 0.3, 3))))) E.push(P + `.seatPos: ${n} Einträge [x, y, f] oder [x, y, f, Augenhöhe] (oder null) – je Sitz`); }
+    if (v.driverCam != null && !(Array.isArray(v.driverCam) && v.driverCam.length === 3 && v.driverCam.every(x => num(x, -14, 14)))) E.push(P + '.driverCam: [x, y, f] – Augenpunkt des Fahrers');
     const M = v.model;
-    if (M != null) {
-      if (typeof M !== 'object') E.push(P + '.model: Objekt mit "obj"');
+    if (M != null && typeof M === 'object' && M.kit != null) {
+      modKitCheck(M.kit, 'veh', P + '.model.kit', E);
+      if (M.from != null && M.from !== 'base') E.push(P + '.model.from: "base" (Grundmodell der Basis erweitern) oder weglassen');
+      if (B && B.turret && M.from !== 'base' && !(Array.isArray(M.kit) && M.kit.some(o => Array.isArray(o) && (o.includes('turret') || o.includes('gun'))))) W.push(P + '.model: die Basis hat einen Turm – Teile mit "turret"/"gun" anlegen oder "from": "base"');
+      if (M.obj != null) E.push(P + '.model: "kit" nicht zusammen mit "obj"');
+      if (M.boxes != null && !(Array.isArray(M.boxes) && M.boxes.length && M.boxes.length <= 8 && M.boxes.every(b => Array.isArray(b) && b.length === 6 && b.every(x => num(x, -14, 14))))) E.push(P + '.model.boxes: Liste aus [x0, y0, f0, x1, y1, f1] (Trefferzonen)');
+    } else if (M != null) {
+      if (typeof M !== 'object') E.push(P + '.model: Objekt mit "obj" oder "kit"');
       else {
         if (!str(M.obj, 200) || !/\.obj$/i.test(M.obj)) E.push(P + '.model.obj: Pfad zu einer .obj-Datei'); else if (!has(M.obj)) E.push(P + '.model.obj: Datei fehlt im Paket: ' + M.obj);
-        if (B && B.turret) E.push(P + '.model: Fahrzeuge mit Turm (Panzer) können kein eigenes Modell bekommen – nur Werte und Lackierung');
+        if (B && B.turret) E.push(P + '.model: Fahrzeuge mit Turm (Panzer) können kein OBJ-Modell bekommen – dafür "kit" verwenden');
         if (M.texture != null && !has(M.texture)) E.push(P + '.model.texture: Datei fehlt im Paket: ' + M.texture);
         if (M.scale != null && !num(M.scale, 0.01, 20)) E.push(P + '.model.scale: 0,01–20');
         if (M.wheels != null && M.wheels !== 'base' && M.wheels !== 'none' && !(Array.isArray(M.wheels) && M.wheels.length <= 12 && M.wheels.every(w => w && num(w.x, -5, 5) && num(w.y, 0, 3) && num(w.f, -8, 8) && num(w.r, 0.1, 1.5) && num(w.w != null ? w.w : 0.2, 0.05, 1)))) E.push(P + '.model.wheels: "base", "none" oder Liste aus { x, y, f, r, w, steer }');
@@ -149,6 +253,17 @@ function modValidate(man, files) {
     if (p.color != null && !/^#[0-9a-f]{6}$/i.test(p.color)) E.push(P + '.color: Farbe als "#rrggbb"');
     if (p.size != null && !num(p.size, 0.1, 200)) E.push(P + '.size: 0,1–200 (Meter, längste Seite)');
     if (p.material != null && !MOD_COLL_MATS.includes(p.material)) E.push(P + '.material: ' + MOD_COLL_MATS.join(', '));
+    if (p.materials != null) { // v27
+      if (typeof p.materials !== 'object' || Array.isArray(p.materials) || Object.keys(p.materials).length > 64) E.push(P + '.materials: Objekt { usemtl-Name: { texture, color, rough, metal, opacity } }, höchstens 64');
+      else for (const [k, d] of Object.entries(p.materials)) {
+        const Q = P + '.materials.' + k;
+        if (k.length > 32 || !d || typeof d !== 'object') { E.push(Q + ': Name max. 32 Zeichen, Wert ein Objekt'); continue; }
+        if (d.texture != null && (!str(d.texture, 200) || !/\.(png|jpe?g)$/i.test(d.texture) || !has(d.texture))) E.push(Q + '.texture: PNG/JPG im Paket');
+        if (d.color != null && !/^#[0-9a-f]{6}$/i.test(d.color)) E.push(Q + '.color: "#rrggbb"');
+        for (const f of ['rough', 'metal']) if (d[f] != null && !num(d[f], 0, 1)) E.push(Q + `.${f}: 0–1`);
+        if (d.opacity != null && !num(d.opacity, 0.05, 1)) E.push(Q + '.opacity: 0,05–1');
+      }
+    }
   });
   const weapons = Array.isArray(man.weapons) ? man.weapons : [], wIds = new Set();
   if (man.weapons != null && !Array.isArray(man.weapons)) E.push('weapons: muss eine Liste sein');
@@ -180,6 +295,14 @@ function modValidate(man, files) {
     const m = w.model;
     if (m != null) {
       if (typeof m === 'string') { if (!K.models.has(m)) E.push(P + '.model: vorhandenes Modell (siehe referenz/modelle.json) oder ein Objekt mit "obj"'); }
+      else if (typeof m === 'object' && m.kit != null) {
+        modKitCheck(m.kit, 'gun', P + '.model.kit', E);
+        if (m.from != null && !K.models.has(m.from)) E.push(P + '.model.from: vorhandenes Modell als Grundlage (siehe referenz/modelle.json) oder weglassen');
+        modGkInfoCheck(m.info, P + '.model.info', E);
+        if (m.round != null) modKitCheck(m.round, 'gun', P + '.model.round', E);
+        if (m.from == null && !(m.info && m.info.sight && m.info.grip && m.info.muzzle != null)) W.push(P + '.model.info: ohne "from" sollten sight, grip, fore und muzzle gesetzt sein (sonst gelten die Werte der Basiswaffe)');
+        if (m.obj != null || m.recolor != null) E.push(P + '.model: "kit" nicht zusammen mit "obj" oder "recolor"');
+      }
       else if (typeof m === 'object' && m.recolor != null) {
         if (!K.models.has(m.base)) E.push(P + '.model.base: vorhandenes Modell (siehe referenz/modelle.json)');
         if (typeof m.recolor !== 'object' || !Object.keys(m.recolor).length) E.push(P + '.model.recolor: { "Material": "#rrggbb" }');
@@ -222,20 +345,40 @@ function modValidate(man, files) {
     if (m.seed != null && !num(m.seed, 1, 2 ** 31)) E.push(P + '.seed: ganze Zahl ab 1');
     if (m.time != null && !TIMES[m.time]) E.push(P + '.time: ' + Object.keys(TIMES).join(', '));
     if (m.weather != null && !WEATHERS[m.weather]) E.push(P + '.weather: ' + Object.keys(WEATHERS).join(', '));
+    if (m.modes != null && (!Array.isArray(m.modes) || !m.modes.length || m.modes.some(x => x !== 'zombie'))) E.push(P + '.modes: Liste, zurzeit nur ["zombie"]');
     const half = (THEMES[m.theme] && THEMES[m.theme].size || (typeof m.size === 'number' ? m.size : MAP_SIZES[m.size] || 200)) / 2;
     if (m.heightmap != null) {
       const H = m.heightmap;
       if (!H || typeof H !== 'object' || !str(H.image, 200) || !has(H.image)) E.push(P + '.heightmap.image: Bilddatei (PNG) im Paket');
       if (H && (!num(H.min, -100, 300) || !num(H.max, -100, 300) || H.max < H.min)) E.push(P + '.heightmap: min und max (Meter, max ≥ min)');
       if (H && H.mode != null && !['replace', 'add'].includes(H.mode)) E.push(P + '.heightmap.mode: "replace" oder "add"');
+      if (H && H.encoding != null && !['gray', 'rg16'].includes(H.encoding)) E.push(P + '.heightmap.encoding: "gray" (Graustufen) oder "rg16" (16 Bit: Rot = hohes, Grün = tiefes Byte)');
       if (m.keepGenerated !== false) W.push(P + ': Höhenbild mit erzeugten Objekten – Häuser können schweben oder einsinken. Tipp: "keepGenerated": false');
+    }
+    if (m.intro != null && !(Array.isArray(m.intro) && m.intro.length === 2 && m.intro.every(x => (typeof x === 'string' && x.length <= 80) || (Array.isArray(x) && x.length >= 1 && x.length <= 2 && x.every(t => typeof t === 'string' && t.length <= 80))))) E.push(P + '.intro: zwei Einträge (Team 0, Team 1), je Text oder [Überschrift, Untertitel], max. 80 Zeichen');
+    if (m.mode != null && !(typeof m.mode === 'string' && MODES[m.mode])) E.push(P + '.mode: vorgeschlagener Spielmodus, einer aus ' + Object.keys(MODES).join(', '));
+    if (m.surround != null) { // v27
+      const U = m.surround;
+      if (!U || typeof U !== 'object' || !str(U.image, 200) || !/\.png$/i.test(U.image) || !has(U.image)) E.push(P + '.surround.image: PNG im Paket (16 Bit: Rot = hohes, Grün = tiefes Byte)');
+      if (U && (!num(U.size, 200, 8000) || !num(U.min, -500, 4000) || !num(U.max, -500, 4000) || U.max < U.min)) E.push(P + '.surround: size (200–8000 m), min und max (Meter, gleicher Nullpunkt wie heightmap)');
+      else if (U && U.size < half * 2 + 200) W.push(P + '.surround.size: kleiner als Karte + 2 × 100 m – die Umgebung ist kaum zu sehen');
+    }
+    if (m.ground != null) { // v27
+      const G = m.ground;
+      if (!G || typeof G !== 'object') E.push(P + '.ground: Objekt { image, layers }');
+      else {
+        if (G.image != null && (!str(G.image, 200) || !/\.png$/i.test(G.image) || !has(G.image))) E.push(P + '.ground.image: PNG im Paket (Rot = 2. Bodenart, Grün = 3. Bodenart)');
+        if (G.layers != null && !(Array.isArray(G.layers) && G.layers.length === 3 && G.layers.every(x => GROUND_TEX_OK.includes(x)))) E.push(P + '.ground.layers: genau 3 aus ' + GROUND_TEX_OK.join(', '));
+      }
     }
     if (m.remove != null && (!Array.isArray(m.remove) || m.remove.some(r => !r || !num(r.x, -600, 600) || !num(r.z, -600, 600) || !num(r.r, 0.5, 600)))) E.push(P + '.remove: Liste aus { "x", "z", "r" }');
     const objs = m.objects == null ? [] : m.objects;
     if (!Array.isArray(objs)) E.push(P + '.objects: muss eine Liste sein');
     else {
-      if (objs.length > 3000) E.push(P + '.objects: höchstens 3000');
-      let spawns = { A: 0, B: 0, DM: 0 };
+      if (objs.length > 6000) E.push(P + '.objects: höchstens 6000');
+      let spawns = { A: 0, B: 0, DM: 0, Z: 0 };
+      const zMap = Array.isArray(m.modes) && m.modes.includes('zombie');
+      const zDoors = new Set(), zZones = new Set();
       objs.forEach((o, j) => {
         const Q = `${P}.objects[${j}]`;
         if (!o || typeof o !== 'object') { E.push(Q + ': kein Objekt'); return; }
@@ -244,9 +387,43 @@ function modValidate(man, files) {
         if (o.t === 'vehicle' && o.v != null && !vIds.has(o.v) && !ground.includes(o.v)) E.push(Q + `.v: Fahrzeug "${o.v}" gibt es weder in dieser Mod noch im Spiel (siehe referenz/fahrzeuge.json)`);
         if (!num(o.x, -half + 1, half - 1) || !num(o.z, -half + 1, half - 1)) E.push(Q + `: x und z müssen innerhalb ±${half - 1} liegen`);
         if (o.r != null && !(Number.isInteger(o.r) && o.r >= 0 && o.r <= 3)) E.push(Q + '.r: Vierteldrehung 0–3');
-        if (o.t === 'spawnA') spawns.A++; if (o.t === 'spawnB') spawns.B++; if (o.t === 'spawnDM') spawns.DM++;
+        const inB = (x, z) => num(x, -half + 0.5, half - 0.5) && num(z, -half + 0.5, half - 0.5);
+        if (o.t === 'orchard') { // v27
+          if (!inB(o.x2, o.z2)) E.push(Q + `: x2 und z2 (Ende der Reihe) innerhalb ±${half - 0.5}`); else if (Math.hypot(o.x2 - o.x, o.z2 - o.z) > 400) E.push(Q + ': Reihe höchstens 400 m lang');
+          if (o.k != null && !['apple', 'vine'].includes(o.k)) E.push(Q + '.k: "apple" oder "vine"');
+          for (const [f, a, b] of [['sp', 0.5, 5], ['pe', 3, 30], ['s', 0.6, 1.4]]) if (o[f] != null && !num(o[f], a, b)) E.push(Q + `.${f}: ${a}–${b}`);
+          if (o.net != null && o.net !== 0 && o.net !== 1) E.push(Q + '.net: 0 oder 1');
+        }
+        if (o.t === 'wallLine') { if (o.s != null && !['stone', 'retaining', 'wood', 'concrete', 'rail'].includes(o.s)) E.push(Q + '.s: stone, retaining, wood, concrete oder rail'); if (o.h != null && !num(o.h, 0.4, 6)) E.push(Q + '.h: 0,4–6 m'); }
+        if (o.t === 'road' && o.mark != null && !['c', 'e', 'ce'].includes(o.mark)) E.push(Q + '.mark: "c" (Mittellinie), "e" (Randlinien) oder "ce"');
+        if (o.t === 'pave') {
+          if (!Array.isArray(o.pts) || o.pts.length < 3 || o.pts.length > 400 || o.pts.some(q => !Array.isArray(q) || q.length !== 2 || !inB(q[0], q[1]))) E.push(Q + `.pts: Vieleck aus 3–400 Punkten [x, z] innerhalb ±${half - 0.5}`);
+          if (o.s != null && !['asphalt', 'gravel', 'concrete', 'cobble', 'dirt'].includes(o.s)) E.push(Q + '.s: asphalt, gravel, concrete, cobble oder dirt');
+        }
+        if (o.t === 'scatter') { // v32
+          if (!Array.isArray(o.pts) || o.pts.length < 2 || o.pts.length > 2000 || o.pts.some(q => !Array.isArray(q) || q.length !== 2 || !inB(q[0], q[1]))) E.push(Q + `.pts: 2–2000 Punkte [x, z] innerhalb ±${half - 0.5}`);
+          if (o.k != null && !['grass', 'flowers', 'reed', 'thuja', 'bush'].includes(o.k)) E.push(Q + '.k: grass, flowers, reed, thuja oder bush');
+          if (o.d != null && !num(o.d, 0.01, 4)) E.push(Q + '.d: 0,01–4 Stück je m (Linie) bzw. je m² (Fläche)');
+          for (const f of ['a', 'b']) if (o[f] != null && !num(o[f], 0, 30)) E.push(Q + `.${f}: 0–30 m`);
+        }
+        if (o.t === 'road' || o.t === 'stream' || o.t === 'wallLine') {
+          if (!Array.isArray(o.pts) || o.pts.length < 2 || o.pts.length > 2000 || o.pts.some(q => !Array.isArray(q) || !(q.length === 2 || (q.length === 3 && o.t === 'road' && num(q[2], -500, 4000))) || !inB(q[0], q[1]))) E.push(Q + `.pts: Liste aus 2–2000 Punkten [x, z] (Straße auch [x, z, Höhe]) innerhalb ±${half - 0.5}`);
+          if (o.t !== 'wallLine' && o.w != null && !num(o.w, o.t === 'road' ? 0.6 : 0.5, o.t === 'road' ? 24 : 20)) E.push(Q + '.w: Breite in Metern');
+          if (o.t === 'road' && o.s != null && !['asphalt', 'gravel', 'dirt', 'cobble', 'concrete', 'grassTrack', 'forest'].includes(o.s)) E.push(Q + '.s: asphalt, gravel, dirt, cobble, concrete, grassTrack oder forest');
+        }
+        if (o.t === 'prop') { if (o.conform != null && typeof o.conform !== 'boolean') E.push(Q + '.conform: true/false'); if (o.dy != null && !num(o.dy, -50, 50)) E.push(Q + '.dy: −50–50 m'); }
+        if (o.t === 'spawnA') spawns.A++; if (o.t === 'spawnB') spawns.B++; if (o.t === 'spawnDM') spawns.DM++; if (o.t === 'zPlayer') spawns.Z++;
+        if (o.t === 'zWall') { if (!(WEAPONS[o.weapon] && (WEAPONS[o.weapon].slot === 1 || WEAPONS[o.weapon].slot === 2)) && !wIds.has(o.weapon)) E.push(Q + `.weapon: Waffe "${o.weapon}" gibt es weder in dieser Mod noch im Spiel (siehe referenz/waffen.json)`); if (o.price != null && !num(o.price, 1, 99999)) E.push(Q + '.price: 1–99999 Punkte'); }
+        if (o.t === 'zSpawn' && o.zone != null && !(Number.isInteger(o.zone) && o.zone >= 0 && o.zone <= 9)) E.push(Q + '.zone: 0–9');
+        if (o.t === 'zDoor') { if (!(Number.isInteger(o.opens) && o.opens >= 1 && o.opens <= 9)) E.push(Q + '.opens: Zone 1–9, die diese Tür öffnet'); if (o.w != null && !num(o.w, 1, 12)) E.push(Q + '.w: Breite 1–12 m'); if (o.price != null && !num(o.price, 1, 99999)) E.push(Q + '.price: 1–99999 Punkte'); if (o.look != null && !['tuer', 'tor', 'truemmer'].includes(o.look)) E.push(Q + '.look: tuer, tor oder truemmer'); zDoors.add(o.opens); }
+        if (o.t === 'zBarricade') { if (o.w != null && !num(o.w, 1.5, 6)) E.push(Q + '.w: Breite 1,5–6 m'); else if (o.w != null && o.w < 2.8) W.push(Q + '.w: unter 2,8 m finden die Zombies oft keinen Weg durch die Lücke (Wegfindung im 1-m-Raster)'); if (o.boards != null && !(Number.isInteger(o.boards) && o.boards >= 1 && o.boards <= 8)) E.push(Q + '.boards: 1–8 Bretter'); }
+        if (o.t === 'zSpawn' && o.zone > 0) zZones.add(o.zone);
+        if (/^z[A-Z]/.test(o.t) && !zMap) W.push(Q + `: ${o.t} wirkt nur im Zombiemodus – Tipp: "modes": ["zombie"] an der Karte`);
       });
-      if (m.keepGenerated === false && (!spawns.A || !spawns.B)) E.push(P + ': ohne erzeugte Objekte braucht die Karte mindestens je einen spawnA und spawnB (für Deathmatch auch spawnDM)');
+      for (const z of zZones) if (!zDoors.has(z)) W.push(P + `: zSpawn in Zone ${z}, aber keine zDoor mit "opens": ${z} – dort kommen nie Zombies heraus`);
+      if (zMap && !spawns.Z) E.push(P + ': Zombie-Karte ("modes": ["zombie"]) braucht mindestens einen zPlayer');
+      else if (zMap) { /* Zombie-Karte: spawnA/spawnB optional (fehlen sie, nimmt das Spiel die zPlayer-Punkte) */ }
+      else if (m.keepGenerated === false && (!spawns.A || !spawns.B)) E.push(P + ': ohne erzeugte Objekte braucht die Karte mindestens je einen spawnA und spawnB (für Deathmatch auch spawnDM)');
       else if (m.keepGenerated === false && !spawns.DM) W.push(P + ': kein spawnDM – Deathmatch nutzt dann die Team-Spawns');
     }
   });

@@ -25,7 +25,7 @@ Eine Mod kann enthalten:
 | `weapons` | neue Waffen auf Basis einer vorhandenen Waffe (eigene Werte, vorhandenes oder eigenes 3D-Modell) | Ausrüstung (Klassen), Bots, Mehrspieler |
 | `props` | eigene 3D-Objekte (OBJ) mit Farbe/Textur und Kollision | in Mod-Karten |
 | `maps` | Karten: erzeugte Welt + eigene Objekte, optional Höhenbild | „Eigene Karte“ in der Weltauswahl |
-| `vehicles` | Fahrzeuge auf Basis eines vorhandenen Bodenfahrzeugs (Werte, Lackierung, Sitze, eigenes OBJ-Modell) | auf Mod-Karten |
+| `vehicles` | Fahrzeuge auf Basis eines vorhandenen Bodenfahrzeugs (Werte, Lackierung, Sitze, eigenes Modell) | an den Basen jeder Karte (`spawn`), auf Mod-Karten, per Admin-Panel/Pausenmenü abstellbar |
 | `skins` | Uniformfarben je Fraktion, Fahrzeug-Tarnfarben | überall, solange die Mod aktiv ist |
 
 Ohne Dateien geht auch eine einzelne `mod.json` (nur Waffenwerte/Karten ohne eigene Modelle).
@@ -42,7 +42,7 @@ Mehrspieler: Es gelten **immer die Mods des Hosts**. Mitspieler laden sie beim B
 
 ```json
 {
-  "format": 1,
+  "format": 2,
   "id": "dominik-panzerpack",
   "name": "Panzerpack",
   "version": "1.0",
@@ -58,7 +58,7 @@ Mehrspieler: Es gelten **immer die Mods des Hosts**. Mitspieler laden sie beim B
 
 | Feld | Pflicht | Regel |
 |---|---|---|
-| `format` | ja | immer `1` |
+| `format` | ja | `2` (ab Spielversion 22: Baukasten-Modelle, Fahrzeug-Spawns). Ältere Mods mit `1` laufen weiter. |
 | `id` | ja | 2–32 Zeichen, nur `a–z 0–9 _ -`, beginnt mit Buchstabe/Ziffer. **Nicht mehr ändern**, sobald die Mod benutzt wird. |
 | `name` | ja | max. 60 Zeichen |
 | `version`, `author`, `description` | nein | Text |
@@ -121,7 +121,52 @@ Zweitwaffen (Basis mit `slot` 2, z. B. Pistolen, Panzerabwehr) erscheinen automa
 
 Gute Ausgangswerte: die Werte der Basiswaffe in `referenz/waffen.json` → `stats`, dann gezielt ändern.
 
-### 4.2 Eigenes Waffenmodell (OBJ)
+### 4.2 Eigenes Waffenmodell – Baukasten (`kit`, empfohlen)
+
+Mit `kit` baust du das Modell aus **denselben Bauteilen und Materialien wie die Waffen im Spiel**. So sieht die Waffe aus wie die anderen (gleiche Oberflächen, Holzmaserung, Brünierung), Hände, Visier und Mündung sitzen genau.
+
+```json
+"model": {
+  "kit": [
+    ["cyl", "olive", -0.8, 0.8, 0.06, 0, 0.047, 0.047, 20, null, true],
+    ["prof", "woodDark", [[-0.01, 0.0], [0.034, 0.0], [0.022, -0.07], [-0.012, -0.07]], 0.028],
+    ["trigGuard", 0.04, -0.004, "olive", 0.02],
+    ["peepX", 0.12, 0.12, -0.056, 0.0065, "black"]
+  ],
+  "info": { "sight": { "type": "frame", "y": 0.12, "x": -0.056, "rear": 0.12, "front": 0.6, "eye": 0.3 },
+            "grip": [0.01, -0.04], "fore": [0.41, -0.04], "muzzle": 0.83, "my": 0.06, "launcher": true },
+  "round": [ ["lathe", "olive", [[0.02, -0.3], [0.044, -0.1], [0.044, 0.15], [0.0005, 0.3]], 0, 0, 16] ]
+}
+```
+
+**Koordinaten (Meter):** `f` = nach vorne (Laufrichtung), `y` = oben, `x` = rechts. Ursprung = **Abzug**. Gewehrlauf etwa bei y 0,02–0,03, Rohr eines Panzerabwehrwerfers bei y 0,06.
+
+Bauschritte (`["Name", Werte…]`, `null` = Standard für optionale Werte):
+
+| Schritt | Werte | Bedeutung |
+|---|---|---|
+| `box` | Material, f, y, x, Länge, Höhe, Breite, [Neigung, Teil, Gier, Rollen] | Quader (Winkel in rad) |
+| `cyl` | Material, f0, f1, y, x, r0, r1, [Segmente, Teil, offen] | Zylinder/Kegel entlang der Laufachse; `offen: true` = Rohr ohne Deckel |
+| `cylX` / `cylY` | Material, f, y, x0, x1, r … / Material, f, y0, y1, x, r … | Zylinder quer / senkrecht |
+| `prof` | Material, [[f, y], …], Dicke, [x, Teil, Fase, rund] | Seitenprofil (Schaft, Griff, Gehäuse), quer extrudiert; Holz wird automatisch gerundet |
+| `rod` | Material, [f, y, x], [f, y, x], r, [Segmente, Teil] | Stange von A nach B |
+| `sph` | Material, f, y, x, r, [Teil, r hoch] | Kugel/Ellipsoid |
+| `torus` | Material, f, y, x, R, Rohr, Bogen, [Achse "x"/"y"/"z", Drehung, Teil] | Ring, Bügel, Lochkimme |
+| `lathe` | Material, [[r, f], …], y, x, [Segmente, Teil] | Drehkörper entlang der Laufachse (Gefechtskopf, Mündungsbremse) |
+| `barrel` | f0, f1, y, r0, r1, [Material] | Lauf mit Mündung |
+| `frontPost` | f, y, [Schutz "hood"/"ears"/"none", Material, Spitze] | Korn |
+| `rearNotch` | f, y, [Breite, Material] | Kimme |
+| `peep` / `peepX` | f, y, [r, Material] / f, y, x, r, Material | Lochkimme (mittig / seitlich) |
+| `trigGuard` | f, y, Material, [r] | Abzugsbügel |
+
+- **Materialien:** Waffenmaterialien aus `referenz/modelle.json` → `waffenMaterialien` (`blued`, `parker`, `black`, `steel`, `walnut`, `beech`, `woodDark`, `bakelite`, `olive`, `sand`, `grey`, `brass`, `glass`, `leather`).
+- **Teile** (bewegen sich wie bei der Basis): `mag`, `bolt`, `slide`, `cyl`, `hammer`, `lever`, `pump`, `cover`, `drum`, `trigger`, `belt` – und `rg` = **geladenes Geschoss** (Panzerfaust-Kopf, Rakete auf der Schiene): wird beim Nachladen von Hand aufgesetzt und fliegt als Geschoss.
+- **`info`:** `sight` (`type` `iron` | `peep` | `frame`, Höhe `y`, seitlich `x`, `rear`/`front` = f von Kimme/Korn, `eye` = Augenabstand hinter der Kimme), `grip` und `fore` = [f, y] der rechten/linken Hand, `muzzle`/`my` = Mündung, `launcher: true` für Panzerabwehr. Ohne `info` gelten die Werte der Basiswaffe.
+- **`from`:** optional ein vorhandenes Modell als Grundlage (`"from": "kar98"`), `kit` baut dann nur dazu (Zielfernrohr, Bajonett …).
+- **`round`:** optional das Geschoss im Flug (Rakete, Granate) – Bauschritte wie oben, Spitze nach +f. Ohne `round` fliegen die `rg`-Teile bzw. die Standard-Rakete.
+- Höchstens 900 Bauschritte. Faustregel: 30–120 Schritte ergeben eine Waffe im Detail der Spielwaffen.
+
+### 4.2a Eigenes Waffenmodell (OBJ)
 
 ```json
 "model": { "obj": "models/karabiner.obj", "fit": "base", "texture": "textures/karabiner.png" }
@@ -155,10 +200,11 @@ Für Waffen mit Geschoss (Basis z. B. `bazooka`, `panzerschreck`, `bazookam9`, `
 | `projectile.dmg` | 1–1000 | Explosionsschaden (Panzer bekommen zusätzlich Panzerabwehr-Schaden) |
 | `projectile.radius` | 0,5–20 | Explosionsradius (m) |
 | `projectile.grav` | 0–40 | Fallbeschleunigung (Flugbahn) |
-| `guided.turn` | 5–240 | **Lenkrakete:** folgt dem Fadenkreuz des Schützen, max. so viele Grad pro Sekunde |
+| `guided.turn` | 5–240 | **Lenkrakete:** dreht sich in die Blickrichtung des Schützen, max. so viele Grad pro Sekunde |
 | `guided.time` | 0,5–20 | so lange (s) wird gelenkt (Standard 6) |
+| `stats.vdmg` | 0–3000 | Schaden gegen Fahrzeuge (Panzerabwehr). Ohne Angabe: Wert der Basis |
 
-Lenkung gibt es nur bei Raketen (nicht bei Granatwerfern/Mörsern). Sie reißt ab, wenn der Schütze stirbt oder die Waffe wechselt. Langsame Raketen (40–70 m/s) lassen sich besser lenken.
+**So fühlt sich eine Lenkrakete an:** Nach dem Schuss fliegt die Kamera hinter der Rakete mit, die **Maus lenkt**, der Schütze bleibt stehen. Ein Treffer beendet den Flug (kurz an der Einschlagstelle, dann zurück zum Schützen). Stirbt der Schütze, wechselt er die Waffe oder steigt ein, reißt der Draht: die Rakete fliegt **gerade** weiter, die Kamera kehrt zurück. Im Mehrspieler meldet der lenkende Spieler den Flug an den Host, alle sehen dieselbe Bahn. Lenkung gibt es nur bei Raketen (nicht bei Granatwerfern/Mörsern); 50–80 m/s lassen sich gut lenken.
 
 ### 4.4 Waffen-Skins (umgefärbt)
 
@@ -185,10 +231,11 @@ Eine Waffe mit vorhandenem Modell, aber anderen Farben – als eigene Waffe:
 | `material` | Treffer-Material für die Kollision: `wood`, `stone`, `metal` |
 | `texture` | Bild für Teile ohne Farb-`usemtl` (UV im OBJ nötig) |
 | `color` | `#rrggbb` für Teile ohne `usemtl` und ohne Textur |
+| `materials` | ab Spielversion 27: eigene Materialien je `usemtl`-Name, z. B. `{ "putz": { "texture": "tex/putz.png", "color": "#f6f3ec", "rough": 0.95 }, "glas": { "color": "#9ab4c4", "opacity": 0.4 } }` (Felder: `texture`, `color`, `rough`, `metal`, `opacity`). Gleiche Materialien aller Objekte einer Mod werden zusammen gezeichnet |
 
 Farben je Teil über `usemtl`: Namen aus `referenz/objekt-materialien.json` (`wood`, `woodDark`, `stone`, `concrete`, `brick`, `metal`, `rust`, `olive`, `roof`, `cloth`, `canvas`, `glass`, `sand`, `white`, `black`, `red`, `green`) oder `#rrggbb`.
 
-Objekte benutzt du in Karten mit `"t": "prop"` (Abschnitt 6.3).
+Objekte benutzt du in Karten mit `"t": "prop"` (Abschnitt 6.3). Ab Spielversion 24 fasst das Spiel alle Mod-Objekte einer Karte je Farbe zusammen – auch Hunderte Objekte (Obstreihen, Zäune) kosten dann kaum Leistung. Für ältere Versionen: Teile gleicher Farbe im OBJ unter einem Namen (`o`) zusammenfassen.
 
 ## 5a. Fahrzeuge (`vehicles`)
 
@@ -210,7 +257,37 @@ Objekte benutzt du in Karten mit `"t": "prop"` (Abschnitt 6.3).
 | `stats` | `hp`, `maxF` (Höchstgeschwindigkeit m/s, 42 ≈ 150 km/h), `maxR` (rückwärts), `acc`, `brake`, `turn`, `roll`, `armor` (`light`, `medium`, `heavy`) |
 | `seats` | welche Sitze der Basis bleiben (Nummern aus `referenz/fahrzeuge.json`); der Fahrersitz muss dabei sein. Standard: alle |
 | `paint` | Lackfarbe `#rrggbb` (für Teile mit Material `paint`, auch beim Basis-Modell) |
-| `model` | optional: eigenes OBJ. **Nicht** für Fahrzeuge mit Turm (Panzer) – dort nur Werte und Lack |
+| `model` | optional: Baukasten (`kit`, empfohlen, auch für Panzer) oder eigenes OBJ (nicht für Panzer) |
+| `spawn` | `{ "perTeam": 1, "factions": ["de"] }` – so viele stehen **zu Rundenbeginn auf jeder Karte** an jeder Basis (0–4); `factions` optional: nur Teams dieser Fraktionen |
+| `seatPos` | je Sitz `[x, y, f]` oder `[x, y, f, Augenhöhe]` (oder `null` = wie Basis) – für eigene Karosserien |
+| `driverCam` | `[x, y, f]` Augenpunkt in der Fahrer-Zielansicht (rechte Maustaste) |
+
+**Abstellen während der Runde:** Admin-Panel → Welt → „Fahrzeug abstellen (vor dir)“ (Mehrspieler, alle sehen es), im Einzelspieler im Pausenmenü. Dort stehen alle Bodenfahrzeuge zur Wahl, Mod-Fahrzeuge zuerst.
+
+### 5a.1 Fahrzeug-Baukasten (`kit`)
+
+```json
+"model": { "kit": [ ["loft", "paint", [[0.5, [[0.9, 2.0], [0.9, -2.0], [-0.9, -2.0], [-0.9, 2.0]]], [0.9, [[0.7, 1.4], [0.7, -1.8], [-0.7, -1.8], [-0.7, 1.4]]]]],
+                    ["wheel", -0.84, 0.35, 1.38, 0.35, 0.28, { "steer": true, "hub": "#c9ccd1" }] ] }
+"model": { "from": "base", "kit": [ ["box", "paint", 0, 2.22, -0.25, 0.12, 0.62, 1.55, "turret"] ] }
+```
+
+Koordinaten wie beim Fahrzeug-OBJ: `x` rechts, `y` oben (Boden = 0), `f` vorwärts. Mit `"from": "base"` wird das Spielmodell der Basis gebaut und um deine Teile ergänzt (Anbauten, Zusatzpanzerung, Lampen); ohne `from` baust du die ganze Karosserie, Treffer-/Kollisionsbox kommt dann aus dem Modell (oder `"boxes": [[x0, y0, f0, x1, y1, f1]]`).
+
+| Schritt | Werte | Bedeutung |
+|---|---|---|
+| `box` | Material, x, y, f, Breite, Höhe, Länge, [Teil, Neigung, Gier, Rollen] | Quader |
+| `cyl` | Material, x, y, f, r, Länge, Achse (`"x"`/`"y"`/`"f"`/[rx, ry, rz]), [Teil, Segmente, r am Ende] | Zylinder |
+| `rod` | Material, [x, y, f], [x, y, f], r, [Teil, Segmente] | Stange |
+| `prof` | Material, [[f, y], …], Breite, [x, Teil, Fase] | Seitenprofil quer extrudiert (auch mit Radausschnitten) |
+| `plan` | Material, [[x, f], …], Höhe, y, [Teil, Fase] | Grundriss nach oben extrudiert |
+| `loft` | Material, [[y, [[x, f], …]], …], [Teil] | **Karosserie aus Querschnitten**: je Höhe ein Umriss, alle mit gleich vielen Punkten – ideal für Keilform, Haube, Heck |
+| `lathe` | Material, [[r, y], …], x, y, f, [Teil, Segmente, sx, sz] | Drehkörper um die Hochachse (Gusstürme, Lampen) |
+| `ell` | Material, x, y, f, Halbachse x, y, f, [Teil, Neigung] | Ellipsoid (Tank, Kotflügel) |
+| `wheel` | x, y, f, r, Breite, [{ `steer`, `spin`, `tire`, `hub`, `hubR` }] | drehendes Rad (`spin: false` = Laufrolle) |
+| `decal` | `star`/`cross`/`redstar`, x, y, f, Größe, Seite (`left`/`right`/`top`/`rear`/`front`), [Teil] | Hoheitszeichen |
+
+Materialien: `paint` (Lackfarbe), `dark`, `tire`, `steel`, `seat`, `canvas`, `planks`, `lamp`, `glass`, `trackL`/`trackR` (Ketten) oder `#rrggbb`. Teile: `hull` (Standard), `turret` (dreht mit dem Turm), `gun` (hebt sich mit dem Rohr). Höchstens 1800 Bauschritte.
 
 Fahrzeug-OBJ:
 - **Vorne = −Z**, oben +Y, Boden bei y = 0, Mitte des Fahrzeugs bei x = 0, z = 0. Meter. `scale` zum Anpassen.
@@ -218,7 +295,7 @@ Fahrzeug-OBJ:
 - `wheels`: `"base"` (Räder der Basis), `"none"` (Räder sind im Modell, drehen dann aber nicht) oder eine Liste drehender Räder `{ x, y, f, r, w, steer }` – `f` = vorwärts in Metern (also −z), `y` = Radmitte, `r` = Radius, `w` = Breite, `steer` = lenkt mit.
 - Treffer-/Kollisionsbox und Fahrzeuglänge werden aus dem Modell berechnet. Sitzpositionen kommen von der Basis – das Modell sollte ungefähr so groß sein wie die Basis.
 
-Auf Karten setzt du Fahrzeuge mit `{ "t": "vehicle", "v": "toro", "team": 0, "x": 10, "z": 5, "r": 1 }` (`v` = ID aus `vehicles` derselben Mod oder ein Fahrzeug aus `referenz/fahrzeuge.json`; `team` 0 = Alliierte, 1 = Achse).
+Auf Karten setzt du Fahrzeuge mit `{ "t": "vehicle", "v": "toro", "team": 0, "x": 10, "z": 5, "r": 1 }` (`v` = ID aus `vehicles` derselben Mod oder ein Fahrzeug aus `referenz/fahrzeuge.json`; `team` 0 = Alliierte, 1 = Achse). Statt `r` (Vierteldrehung) geht auch `yaw` = Richtung im Bogenmaß (0 = Norden, π/2 = Westen, π = Süden), z. B. um Fahrzeuge entlang einer Straße aufzustellen.
 
 ## 5b. Skins (`skins`)
 
@@ -262,6 +339,8 @@ Eine Mod-Karte startet immer mit einer **erzeugten Welt** (wie „Zufallskarte�
 | `density`, `vegetation`, `cover` | 0–1: Häuser, Pflanzen, Deckung |
 | `time`, `weather` | → `referenz/welten.json` (`zeiten`, `wetter`) |
 | `vehicles` | `false` = keine Fahrzeuge erzeugen |
+| `mode` | ab Spielversion 28: Spielmodus, für den die Karte gebaut ist (z. B. `"ctf"`) – wird beim Auswählen der Karte im Menü vorgewählt |
+| `intro` | ab Spielversion 28: Startmeldung je Team, z. B. `[["Erobere Kuens!", "Rück über die Straße vor"], ["Verteidige Kuens!", "Der Feind kommt von Osten"]]` (Team 0 = Alliierte, Team 1 = Achse) |
 | `keepGenerated` | `false` = alle erzeugten Objekte (Häuser, Bäume, **Spawns**, Flaggen) weglassen – dann musst du Spawns selbst setzen |
 | `remove` | Kreise `{x, z, r}`: erzeugte Objekte darin entfernen (Platz für eigene Bauten) |
 | `heightmap` | Graustufenbild für das Gelände: weiß = `max`, schwarz = `min` (Meter). Bildoben = Norden (−Z), links = Westen (−X). `mode` `replace` (Standard) ersetzt das Gelände, `add` addiert. Am Kartenrand bleibt ein Wall. Mit Höhenbild am besten `keepGenerated: false` |
@@ -271,7 +350,8 @@ Eine Mod-Karte startet immer mit einer **erzeugten Welt** (wie „Zufallskarte�
 
 - Meter. Kartenmitte = `x 0, z 0`. **+X = Osten, −X = Westen, −Z = Norden, +Z = Süden.**
 - Erlaubt: `|x|` und `|z|` kleiner als halbe Kartengröße − 1 (bei `medium` also ±99). Halte 10 m Abstand zum Rand (dort ist der Wall).
-- Team A (Alliierte) spawnt standardmäßig im Westen, Team B (Achse) im Osten.
+- Team A (Alliierte) spawnt standardmäßig im Westen, Team B (Achse) im Osten. Du kannst die Basen auch nach Norden/Süden legen (`spawnA` im Norden, `spawnB` im Süden oder umgekehrt) – ab Spielversion 24 stellt das Spiel die Start-Fahrzeuge (`spawn`) dann vor diese Basen.
+- **Fairness:** Beide Basen sollten gleich weit von der Mitte bzw. den Zielen entfernt sein und auf gleicher Höhe liegen (keine Basis auf dem Hügel über der anderen). Bei Hängen die Basen quer zum Hang legen.
 - Die Höhe (y) setzt das Spiel selbst auf den Boden. Gebäude ebnen den Boden darunter automatisch ein (`"flat": false` verhindert das).
 
 ### 6.2 Spiel-Objekte
@@ -300,20 +380,90 @@ Typen und übliche Felder stehen in `referenz/objekte.json` (`editorPalette`, ge
 | `ry` | Drehung in Grad (frei, nicht nur Vierteldrehungen) |
 | `size` | Größe in Metern (längste Seite), Standard = `size` des Props |
 | `collide` | überschreibt `collide` des Props |
+| `conform` | ab Spielversion 27: `true` = jede Ecke folgt dem Gelände (für Wege, Mauern, Zäune auf Hängen) |
 | `dy` | Höhe über dem Boden in Metern (z. B. negativ zum Eingraben) |
 
 Die Karte erscheint nach dem Aktivieren unter **„Eigene Karte“** in der Weltauswahl (auch in der Mehrspieler-Lobby). Eine Mod-Karte enthält Mod-Objekte – Mitspieler brauchen dafür die Mod, das regelt der Abgleich automatisch.
 
+### 6.4 Zombie-Karten (ab Spielversion 25, Türen und Barrikaden ab 26)
+
+Der Modus **Zombies** läuft auf jeder Karte: Ohne eigene Punkte starten die Spieler in der Kartenmitte, rundherum stehen 6 Wandwaffen und eine Zufallskiste, die Zombies kommen vom Rand. Mit diesen Kartenpunkten baust du eine eigene Zombie-Karte:
+
+```json
+{ "id": "bunkerdorf_z", "name": "Bunkerdorf (Zombies)", "theme": "normandy", "size": "small", "time": "night",
+  "keepGenerated": false, "modes": ["zombie"],
+  "objects": [
+    { "t": "zPlayer", "x": 0, "z": 0 },
+    { "t": "zSpawn", "x": -50, "z": 30 },
+    { "t": "zWall", "x": 4, "z": -6, "r": 2, "weapon": "mp40", "price": 1000 },
+    { "t": "zBox", "x": -10, "z": -8 }, { "t": "zBox", "x": 22, "z": 14 }
+  ] }
+```
+
+| Typ (`t`) | Felder | Bedeutung |
+|---|---|---|
+| `zPlayer` | – | Startpunkt der Spieler (mehrere setzen; die Mitte aller zPlayer ist der Spielerbereich) |
+| `zSpawn` | `zone` (0–9) | Hier kommen Zombies heraus. Zurzeit nur Zone 0 (weitere Zonen öffnen später Türen) |
+| `zWall` | `weapon`, `price`, `r` | Wandwaffe: `weapon` = Spiel-Waffen-ID (→ `referenz/waffen.json`) oder `id` einer Waffe dieser Mod. `r` = Vierteldrehung, die Vorderseite zeigt nach +Z bei `r` 0. Ohne `price`: Preis nach Waffenart (Pistole/Repetierer 500, MP 1000, Schrotflinte/Sturmgewehr 1500, MG/Flammenwerfer 2500) |
+| `zBox` | `r` | möglicher Platz der Zufallskiste; die Kiste zieht nach 4–7 Zügen an einen anderen zBox-Platz |
+| `zDoor` | `opens`, `price`, `w`, `r`, `look` | Tür, Tor oder Trümmerhaufen (`look`: `tuer`, `tor`, `truemmer`), sperrt eine Lücke der Breite `w` (Standard 3 m). Für `price` Punkte (Standard 1000) verschwindet sie und öffnet die Zone `opens` (1–9): deren zSpawn-Punkte werden aktiv |
+| `zBarricade` | `w`, `boards`, `r` | Fenster/Loch mit `boards` Brettern (1–8, Standard 6). Zombies reißen ein Brett pro Sekunde ab und kommen erst durch, wenn alle weg sind. Spieler bringen sie mit der Benutzen-Taste wieder an (+10 Punkte, höchstens 500 je Welle). Schüsse gehen durch |
+
+- `"modes": ["zombie"]` kennzeichnet die Karte als Zombie-Karte. Dann reicht **ein zPlayer**, spawnA/spawnB sind nicht nötig (fehlen sie, starten auch andere Modi an den zPlayer-Punkten).
+- Gibt es zWall- bzw. zBox-Punkte, ersetzen sie die Standard-Kaufstellen. Fehlt `zSpawn`, kommen die Zombies vom Rand.
+- Kaufstellen nicht in Häuser oder Wände setzen, mindestens 2 m Platz davor lassen. Zombie-Austritte mindestens 25 m von zPlayer entfernt.
+- Türen und Barrikaden sitzen in einer **Lücke einer Mauer** (`wall`, `h` ≥ 2,4), die Vierteldrehung `r` wie die Mauer. Die Lücke mindestens **3 m** breit lassen – schmaler finden die Zombies im 1-m-Wegraster keinen Weg hindurch.
+- Zone 0 ist immer offen. Jede Zone mit zSpawn braucht eine zDoor, die sie öffnet (sonst warnt das Prüfwerkzeug).
+- Fairness: Wandwaffen in der Nähe des Starts günstig (500–1000), starke Waffen weiter weg und teurer.
+
+### 6.5 Nachbauten echter Orte (ab Spielversion 27)
+
+Für Karten nach echten Höhen- und Kartendaten (z. B. Geländemodell der Provinz und OpenStreetMap):
+
+```json
+{ "id": "kuens", "name": "Kuens (Nachbau)", "theme": "normandy", "size": 512, "keepGenerated": false,
+  "heightmap": { "image": "maps/hoehe.png", "min": 0, "max": 180, "encoding": "rg16" },
+  "ground":    { "image": "maps/boden.png", "layers": ["meadow", "forestFloor", "asphalt"] },
+  "surround":  { "image": "maps/umgebung.png", "size": 1920, "min": -65, "max": 427 },
+  "objects": [
+    { "t": "road", "x": 0, "z": 0, "pts": [[0, 0], [40, 12], [80, 10]], "w": 4.5, "s": "asphalt" },
+    { "t": "stream", "x": -90, "z": 200, "pts": [[-90, 200], [-60, 215]], "w": 3 },
+    { "t": "wallLine", "x": 10, "z": 20, "pts": [[10, 20], [30, 24]], "s": "retaining", "h": 2 },
+    { "t": "orchard", "x": 20, "z": 40, "x2": 80, "z2": 46, "sp": 0.95 },
+    { "t": "orchard", "x": 20, "z": 60, "x2": 60, "z2": 62, "k": "vine" }
+  ] }
+```
+
+| Feld / Typ | Bedeutung |
+|---|---|
+| `heightmap.encoding` | `"rg16"` = 16-Bit-Höhe: Rot = hohes Byte, Grün = tiefes Byte (Wert/65535 zwischen `min` und `max`). Ohne Treppenstufen an Hängen. Standard `"gray"` |
+| `ground` | Bodenarten aus einem Bild über die ganze Karte: **Rot** = 2. Bodenart, **Grün** = 3. Bodenart, sonst die 1. `layers` = drei aus `grass`, `meadow` (Wiese), `forestFloor` (Waldboden mit Nadeln), `asphalt`, `dirt`, `mud`, `gravel`, `cobble`, `concrete`, `sand`, `sandRock`, `snow`, `snowMud`, `rubbleGround`, `jungleFloor`. Auf der 2. Bodenart wächst kein Gras |
+| `surround` | Gelände **außerhalb** des Spielfelds (nur Optik): quadratisches 16-Bit-Höhenbild (`rg16`), `size` Meter um die Kartenmitte, `min`/`max` mit demselben Nullpunkt wie `heightmap`. Wiesen, Wald an steilen Hängen und Fels färbt das Spiel selbst |
+| `road` | Band entlang `pts` ([x, z]-Punkte), folgt dem Gelände. Ab Spielversion 31 auch `[x, z, Höhe]`: festes, glattes Höhenprofil (quer eben); Laufen und Fahren folgen dann der Fahrbahn statt dem Gelände darunter. `w` Breite (Meter), `s`: `asphalt`, `gravel`, `dirt`, `cobble`, `concrete`, `grassTrack` |
+| `stream` | Bach mit Kiesbett entlang `pts`, `w` Breite des Wassers |
+| `wallLine` | Mauer entlang `pts` mit Kollision: `s` `stone` (frei stehend), `retaining` (Stützmauer, füllt die Stufe im Hang), `wood` (Holzzaun), `concrete`; `h` Höhe |
+| `road` + `mark` | ab Spielversion 29: Fahrbahnmarkierung `"e"` (Randlinien), `"c"` (unterbrochene Mittellinie) oder `"ce"`; `s: "forest"` = Feld-/Forstweg (ab v30 mit Grasstreifen in der Mitte) |
+| `pave` | ab Spielversion 29: befestigte Fläche als Vieleck `pts` (Parkplatz, Hof), folgt dem Gelände; `s` `asphalt`/`gravel`/`concrete`/`cobble`/`dirt`, `park: true` zeichnet Parkbuchten entlang der längsten Kante |
+| `wallLine` + `s: "rail"` | ab Spielversion 29: Leitplanke aus Stahl (Kollision 0,8 m hoch, Kugeln gehen durch) |
+| `scatter` | ab Spielversion 32: Pflanzen streuen. `k` `grass` (hohes Gras), `flowers` (Wiesenblumen), `reed` (Schilf), `thuja` (Thujenhecke), `bush` (Strauch). Linie: entlang `pts` im Band `a`–`b` Meter seitlich (`side` 1/−1 = nur links/rechts, sonst beide), `d` = Stück je Meter. Fläche: `"area": true`, `pts` = Umriss, `d` = Stück je m². `s` Größe 0,3–2. Nie auf Fahrbahnen, in Mauern oder Häusern; höchstens 3000 je Objekt |
+| `orchard` | eine Reihe Spindel-Apfelbäume (Südtiroler Anlage) von `x`/`z` bis `x2`/`z2` mit Betonpfählen und Hagelnetz; `k: "vine"` = Reben am Drahtrahmen. `sp` Baumabstand, `pe` Pfahlabstand, `net` 0/1, `s` Größe. Man läuft hindurch, Kugeln auch |
+
+- Punkte (`pts`, `x2`/`z2`) müssen innerhalb der Karte liegen; `x`/`z` = erster Punkt.
+- Viele Reihen sind kein Problem: Bäume werden als Instanzen in 64-m-Kacheln gezeichnet (40 000 Bäume ≈ 550 Zeichenaufrufe).
+- Häuser nach echten Grundrissen: als `props` (je Haus ein OBJ, gedreht mit `ry`), Kollision folgt ab v27 bei schräg stehenden Objekten der gedrehten Grundfläche (2-m-Raster) statt eines großen Quaders.
+- Quellen in `description` nennen, z. B. „Karte: © OpenStreetMap-Mitwirkende (ODbL)“.
+
 ## 7. Grenzen & Sicherheit
 
 - Mods enthalten **nur Daten** (JSON, OBJ, Bilder) – kein Programmcode. Das hält Mitspieler sicher.
-- Max. 64 Waffen und 32 Karten je Mod, 16 aktive Mods, 3000 Objekte je Karte, 64 MB je ZIP.
-- Flugzeuge, Boote, neue Spielmodi, Soundeffekte oder Skripte gehen (noch) nicht. Fahrzeuge nur auf Basis vorhandener Bodenfahrzeuge.
+- Max. 64 Waffen und 32 Karten je Mod, 16 aktive Mods, 6000 Objekte je Karte (bis Spielversion 26: 3000), 64 MB je ZIP.
+- Flugzeuge, Boote, neue Spielmodi, Soundeffekte oder Skripte gehen (noch) nicht. Fahrzeuge nur auf Basis vorhandener Bodenfahrzeuge (Fahrverhalten, Sitze, Bordwaffen kommen von der Basis).
 
 ## 8. Fehlersuche
 
 - **Prüfen** in der Mod-Liste zeigt alle Fehler mit Pfad, z. B. `weapons[1].stats.rpm: Zahl von 10 bis 3000`.
 - „Datei fehlt im Paket“: Pfad in `mod.json` muss genau zum Pfad im ZIP passen (Groß-/Kleinschreibung!).
-- Waffe sitzt schief in der Hand: `"fit": "base"` verwenden und das OBJ mit Lauf nach −Z exportieren (Blender: Export „Forward −Z, Up Y“).
+- Visier nicht in der Bildmitte: `info.sight` muss genau auf Kimme (`rear`, `x`, `y`) und Korn (`front`) zeigen.
+- Waffe sitzt schief in der Hand (OBJ): `"fit": "base"` verwenden und das OBJ mit Lauf nach −Z exportieren (Blender: Export „Forward −Z, Up Y“).
 - Karte ohne Spawns: bei `keepGenerated: false` mindestens je einen `spawnA` und `spawnB` setzen.
 - Änderst du eine installierte Mod, installiere die neue ZIP und hake sie statt der alten an (gleiche `id` darf nur einmal aktiv sein).

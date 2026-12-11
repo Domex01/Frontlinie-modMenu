@@ -105,6 +105,11 @@
       0,
       30,
       "Schrotstreuung (Grad)"
+    ],
+    "vdmg": [
+      0,
+      3000,
+      "Schaden gegen Fahrzeuge (Panzerabwehr; sonst 2 × Explosionsschaden)"
     ]
   },
   "modes": [
@@ -1139,6 +1144,7 @@
         "adsTime": 0.45,
         "move": 0.85,
         "pellets": 1,
+        "vdmg": 480,
         "mode": "semi"
       }
     },
@@ -1179,6 +1185,7 @@
         "adsTime": 0.5,
         "move": 0.84,
         "pellets": 1,
+        "vdmg": 560,
         "mode": "semi"
       }
     },
@@ -1551,6 +1558,7 @@
         "adsTime": 0.45,
         "move": 0.84,
         "pellets": 1,
+        "vdmg": 520,
         "mode": "semi"
       }
     },
@@ -1591,6 +1599,7 @@
         "adsTime": 0.5,
         "move": 0.83,
         "pellets": 1,
+        "vdmg": 600,
         "mode": "semi"
       }
     },
@@ -1631,6 +1640,7 @@
         "adsTime": 0.4,
         "move": 0.9,
         "pellets": 1,
+        "vdmg": 700,
         "mode": "semi"
       }
     },

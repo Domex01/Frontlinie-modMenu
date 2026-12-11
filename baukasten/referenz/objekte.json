@@ -10,7 +10,13 @@
     "bombA",
     "bombB",
     "zone",
-    "defend"
+    "defend",
+    "zPlayer",
+    "zSpawn",
+    "zWall",
+    "zBox",
+    "zDoor",
+    "zBarricade"
   ],
   "editorPalette": [
     {
@@ -1024,6 +1030,53 @@
     },
     {
       "group": "Spiel",
+      "t": "zPlayer",
+      "name": "Zombies: Spielerstart",
+      "fields": {}
+    },
+    {
+      "group": "Spiel",
+      "t": "zSpawn",
+      "name": "Zombies: Austritt",
+      "fields": {
+        "zone": 0
+      }
+    },
+    {
+      "group": "Spiel",
+      "t": "zWall",
+      "name": "Zombies: Wandwaffe",
+      "fields": {
+        "weapon": "mp40"
+      }
+    },
+    {
+      "group": "Spiel",
+      "t": "zBox",
+      "name": "Zombies: Platz der Zufallskiste",
+      "fields": {}
+    },
+    {
+      "group": "Spiel",
+      "t": "zDoor",
+      "name": "Zombies: Tür (öffnet Zone)",
+      "fields": {
+        "opens": 1,
+        "w": 3,
+        "price": 1000
+      }
+    },
+    {
+      "group": "Spiel",
+      "t": "zBarricade",
+      "name": "Zombies: Barrikade",
+      "fields": {
+        "w": 3,
+        "boards": 6
+      }
+    },
+    {
+      "group": "Spiel",
       "t": "emplace",
       "name": "Pak (Alliierte)",
       "fields": {
@@ -1256,23 +1309,28 @@
     "minesign",
     "monument",
     "olive",
+    "orchard",
     "palm",
+    "pave",
     "pier",
     "pine",
     "pineSnow",
     "platform",
     "plowed",
     "quaywall",
+    "road",
     "rock",
     "rubble",
     "rubblehill",
     "sandbags",
+    "scatter",
     "ship",
     "smokeplume",
     "spawnA",
     "spawnB",
     "spawnDM",
     "stall",
+    "stream",
     "surf",
     "tank",
     "tenement",
@@ -1298,9 +1356,16 @@
     "truck",
     "vehicle",
     "wall",
+    "wallLine",
     "watertower",
     "well",
     "wire",
+    "zBarricade",
+    "zBox",
+    "zDoor",
+    "zPlayer",
+    "zSpawn",
+    "zWall",
     "zone"
   ]
 }
