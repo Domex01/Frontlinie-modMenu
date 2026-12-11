@@ -1522,6 +1522,7 @@
                     "pave",
                     "stream",
                     "wallLine",
+                    "scatter",
                     "prop"
                   ]
                 },
@@ -1571,6 +1572,28 @@
                 },
                 "dy": {
                   "type": "number"
+                },
+                "a": {
+                  "type": "number",
+                  "description": "scatter: Band ab (m)"
+                },
+                "b": {
+                  "type": "number",
+                  "description": "scatter: Band bis (m)"
+                },
+                "d": {
+                  "type": "number",
+                  "description": "scatter: Dichte"
+                },
+                "side": {
+                  "enum": [
+                    -1,
+                    0,
+                    1
+                  ]
+                },
+                "area": {
+                  "type": "boolean"
                 },
                 "x2": {
                   "type": "number"
