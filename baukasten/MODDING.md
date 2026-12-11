@@ -295,7 +295,7 @@ Fahrzeug-OBJ:
 - `wheels`: `"base"` (Räder der Basis), `"none"` (Räder sind im Modell, drehen dann aber nicht) oder eine Liste drehender Räder `{ x, y, f, r, w, steer }` – `f` = vorwärts in Metern (also −z), `y` = Radmitte, `r` = Radius, `w` = Breite, `steer` = lenkt mit.
 - Treffer-/Kollisionsbox und Fahrzeuglänge werden aus dem Modell berechnet. Sitzpositionen kommen von der Basis – das Modell sollte ungefähr so groß sein wie die Basis.
 
-Auf Karten setzt du Fahrzeuge mit `{ "t": "vehicle", "v": "toro", "team": 0, "x": 10, "z": 5, "r": 1 }` (`v` = ID aus `vehicles` derselben Mod oder ein Fahrzeug aus `referenz/fahrzeuge.json`; `team` 0 = Alliierte, 1 = Achse).
+Auf Karten setzt du Fahrzeuge mit `{ "t": "vehicle", "v": "toro", "team": 0, "x": 10, "z": 5, "r": 1 }` (`v` = ID aus `vehicles` derselben Mod oder ein Fahrzeug aus `referenz/fahrzeuge.json`; `team` 0 = Alliierte, 1 = Achse). Statt `r` (Vierteldrehung) geht auch `yaw` = Richtung im Bogenmaß (0 = Norden, π/2 = Westen, π = Süden), z. B. um Fahrzeuge entlang einer Straße aufzustellen.
 
 ## 5b. Skins (`skins`)
 
@@ -339,6 +339,8 @@ Eine Mod-Karte startet immer mit einer **erzeugten Welt** (wie „Zufallskarte�
 | `density`, `vegetation`, `cover` | 0–1: Häuser, Pflanzen, Deckung |
 | `time`, `weather` | → `referenz/welten.json` (`zeiten`, `wetter`) |
 | `vehicles` | `false` = keine Fahrzeuge erzeugen |
+| `mode` | ab Spielversion 28: Spielmodus, für den die Karte gebaut ist (z. B. `"ctf"`) – wird beim Auswählen der Karte im Menü vorgewählt |
+| `intro` | ab Spielversion 28: Startmeldung je Team, z. B. `[["Erobere Kuens!", "Rück über die Straße vor"], ["Verteidige Kuens!", "Der Feind kommt von Osten"]]` (Team 0 = Alliierte, Team 1 = Achse) |
 | `keepGenerated` | `false` = alle erzeugten Objekte (Häuser, Bäume, **Spawns**, Flaggen) weglassen – dann musst du Spawns selbst setzen |
 | `remove` | Kreise `{x, z, r}`: erzeugte Objekte darin entfernen (Platz für eigene Bauten) |
 | `heightmap` | Graustufenbild für das Gelände: weiß = `max`, schwarz = `min` (Meter). Bildoben = Norden (−Z), links = Westen (−X). `mode` `replace` (Standard) ersetzt das Gelände, `add` addiert. Am Kartenrand bleibt ein Wall. Mit Höhenbild am besten `keepGenerated: false` |

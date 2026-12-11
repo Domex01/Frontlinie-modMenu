@@ -16,6 +16,7 @@ const VEH_TYPES = {}, VEH_MODELS = {}; for (const v of RF.fahrzeuge) { VEH_TYPES
 const FACTIONS = Object.fromEntries(Object.keys(RFR.fraktionen).map(k => [k, {}])), VEH_PAINT = Object.fromEntries(RFR.fahrzeugLackierungen.map(k => [k, {}]));
 const GunMats = Object.fromEntries(RM.waffenMaterialien.map(k => [k, () => 0]));
 // ---- aus 25_mods.js ----
+const MODES = Object.fromEntries(['dm', 'tdm', 'ctf', 'hq', 'sd', 'mission', 'waves', 'zombie'].map(k => [k, {}])); // Spielmodi (nur Namen, fuer die Pruefung von map.mode)
 const GROUND_TEX_OK = ['grass', 'meadow', 'dirt', 'mud', 'gravel', 'cobble', 'concrete', 'asphalt', 'forestFloor', 'sand', 'sandRock', 'snow', 'snowMud', 'rubbleGround', 'jungleFloor'];
 
 const MOD_FORMAT = 2; // 2: Baukasten-Modelle (kit), Fahrzeug-Spawns; Format-1-Pakete laufen weiter
@@ -354,6 +355,8 @@ function modValidate(man, files) {
       if (H && H.encoding != null && !['gray', 'rg16'].includes(H.encoding)) E.push(P + '.heightmap.encoding: "gray" (Graustufen) oder "rg16" (16 Bit: Rot = hohes, Grün = tiefes Byte)');
       if (m.keepGenerated !== false) W.push(P + ': Höhenbild mit erzeugten Objekten – Häuser können schweben oder einsinken. Tipp: "keepGenerated": false');
     }
+    if (m.intro != null && !(Array.isArray(m.intro) && m.intro.length === 2 && m.intro.every(x => (typeof x === 'string' && x.length <= 80) || (Array.isArray(x) && x.length >= 1 && x.length <= 2 && x.every(t => typeof t === 'string' && t.length <= 80))))) E.push(P + '.intro: zwei Einträge (Team 0, Team 1), je Text oder [Überschrift, Untertitel], max. 80 Zeichen');
+    if (m.mode != null && !(typeof m.mode === 'string' && MODES[m.mode])) E.push(P + '.mode: vorgeschlagener Spielmodus, einer aus ' + Object.keys(MODES).join(', '));
     if (m.surround != null) { // v27
       const U = m.surround;
       if (!U || typeof U !== 'object' || !str(U.image, 200) || !/\.png$/i.test(U.image) || !has(U.image)) E.push(P + '.surround.image: PNG im Paket (16 Bit: Rot = hohes, Grün = tiefes Byte)');
