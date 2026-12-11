@@ -442,6 +442,9 @@ Für Karten nach echten Höhen- und Kartendaten (z. B. Geländemodell der Provin
 | `road` | Band entlang `pts` ([x, z]-Punkte), folgt dem Gelände. `w` Breite (Meter), `s`: `asphalt`, `gravel`, `dirt`, `cobble`, `concrete`, `grassTrack` |
 | `stream` | Bach mit Kiesbett entlang `pts`, `w` Breite des Wassers |
 | `wallLine` | Mauer entlang `pts` mit Kollision: `s` `stone` (frei stehend), `retaining` (Stützmauer, füllt die Stufe im Hang), `wood` (Holzzaun), `concrete`; `h` Höhe |
+| `road` + `mark` | ab Spielversion 29: Fahrbahnmarkierung `"e"` (Randlinien), `"c"` (unterbrochene Mittellinie) oder `"ce"`; `s: "forest"` = Feld-/Forstweg |
+| `pave` | ab Spielversion 29: befestigte Fläche als Vieleck `pts` (Parkplatz, Hof), folgt dem Gelände; `s` `asphalt`/`gravel`/`concrete`/`cobble`/`dirt`, `park: true` zeichnet Parkbuchten entlang der längsten Kante |
+| `wallLine` + `s: "rail"` | ab Spielversion 29: Leitplanke aus Stahl (Kollision 0,8 m hoch, Kugeln gehen durch) |
 | `orchard` | eine Reihe Spindel-Apfelbäume (Südtiroler Anlage) von `x`/`z` bis `x2`/`z2` mit Betonpfählen und Hagelnetz; `k: "vine"` = Reben am Drahtrahmen. `sp` Baumabstand, `pe` Pfahlabstand, `net` 0/1, `s` Größe. Man läuft hindurch, Kugeln auch |
 
 - Punkte (`pts`, `x2`/`z2`) müssen innerhalb der Karte liegen; `x`/`z` = erster Punkt.

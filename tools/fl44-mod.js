@@ -394,11 +394,16 @@ function modValidate(man, files) {
           for (const [f, a, b] of [['sp', 0.5, 5], ['pe', 3, 30], ['s', 0.6, 1.4]]) if (o[f] != null && !num(o[f], a, b)) E.push(Q + `.${f}: ${a}–${b}`);
           if (o.net != null && o.net !== 0 && o.net !== 1) E.push(Q + '.net: 0 oder 1');
         }
-        if (o.t === 'wallLine') { if (o.s != null && !['stone', 'retaining', 'wood', 'concrete'].includes(o.s)) E.push(Q + '.s: stone, retaining, wood oder concrete'); if (o.h != null && !num(o.h, 0.4, 6)) E.push(Q + '.h: 0,4–6 m'); }
+        if (o.t === 'wallLine') { if (o.s != null && !['stone', 'retaining', 'wood', 'concrete', 'rail'].includes(o.s)) E.push(Q + '.s: stone, retaining, wood, concrete oder rail'); if (o.h != null && !num(o.h, 0.4, 6)) E.push(Q + '.h: 0,4–6 m'); }
+        if (o.t === 'road' && o.mark != null && !['c', 'e', 'ce'].includes(o.mark)) E.push(Q + '.mark: "c" (Mittellinie), "e" (Randlinien) oder "ce"');
+        if (o.t === 'pave') {
+          if (!Array.isArray(o.pts) || o.pts.length < 3 || o.pts.length > 400 || o.pts.some(q => !Array.isArray(q) || q.length !== 2 || !inB(q[0], q[1]))) E.push(Q + `.pts: Vieleck aus 3–400 Punkten [x, z] innerhalb ±${half - 0.5}`);
+          if (o.s != null && !['asphalt', 'gravel', 'concrete', 'cobble', 'dirt'].includes(o.s)) E.push(Q + '.s: asphalt, gravel, concrete, cobble oder dirt');
+        }
         if (o.t === 'road' || o.t === 'stream' || o.t === 'wallLine') {
           if (!Array.isArray(o.pts) || o.pts.length < 2 || o.pts.length > 2000 || o.pts.some(q => !Array.isArray(q) || q.length !== 2 || !inB(q[0], q[1]))) E.push(Q + `.pts: Liste aus 2–2000 Punkten [x, z] innerhalb ±${half - 0.5}`);
           if (o.t !== 'wallLine' && o.w != null && !num(o.w, o.t === 'road' ? 0.6 : 0.5, o.t === 'road' ? 24 : 20)) E.push(Q + '.w: Breite in Metern');
-          if (o.t === 'road' && o.s != null && !['asphalt', 'gravel', 'dirt', 'cobble', 'concrete', 'grassTrack'].includes(o.s)) E.push(Q + '.s: asphalt, gravel, dirt, cobble, concrete oder grassTrack');
+          if (o.t === 'road' && o.s != null && !['asphalt', 'gravel', 'dirt', 'cobble', 'concrete', 'grassTrack', 'forest'].includes(o.s)) E.push(Q + '.s: asphalt, gravel, dirt, cobble, concrete, grassTrack oder forest');
         }
         if (o.t === 'prop') { if (o.conform != null && typeof o.conform !== 'boolean') E.push(Q + '.conform: true/false'); if (o.dy != null && !num(o.dy, -50, 50)) E.push(Q + '.dy: −50–50 m'); }
         if (o.t === 'spawnA') spawns.A++; if (o.t === 'spawnB') spawns.B++; if (o.t === 'spawnDM') spawns.DM++; if (o.t === 'zPlayer') spawns.Z++;
