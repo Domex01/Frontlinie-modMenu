@@ -2,6 +2,22 @@
   "format": 1,
   "mods": [
     {
+      "id": "zombie-gutshof",
+      "name": "Zombies: Gutshof im Nebel",
+      "version": "1.0",
+      "author": "Claude für Dominik",
+      "description": "Zombie-Karte (ab Spielversion 26): Ein ummauerter Gutshof in einem Tal, ringsum steile Berge und ein Felsband. Draußen ein Friedhof, eine brennende Ruine und Wracks an der Straße. Fenster mit Brettern vernageln, das Tor zum Stall-Hof mit MG 42 und StG 44 öffnet einen zweiten Bereich.",
+      "file": "mods/zombie-gutshof/zombie-gutshof-1.0.zip",
+      "size": 14547,
+      "sha256": "119c58ba9b9b82a257141df159a648ac59263dc62a74007c290d1842b9dd5179",
+      "weapons": 0,
+      "maps": 1,
+      "props": 6,
+      "suggestion": null,
+      "created": "2026-12-11T14:47:59.041Z",
+      "updated": "2026-12-11T14:47:59.076Z"
+    },
+    {
       "id": "kuens-nachbau",
       "name": "Kuens – Nachbau",
       "version": "1.5",
@@ -242,5 +258,5 @@
       "updated": "2026-12-09T21:30:57.009Z"
     }
   ],
-  "updated": "2026-12-11T13:15:39.416Z"
+  "updated": "2026-12-11T14:47:59.076Z"
 }
