@@ -2,6 +2,22 @@
   "format": 1,
   "mods": [
     {
+      "id": "obstbau-traktor",
+      "name": "Obstbau-Traktor",
+      "version": "1.0",
+      "author": "Claude für Dominik",
+      "description": "Schmalspur-Obsttraktor, wie er in den Südtiroler Apfelwiesen fährt (aus der früheren Kuens-Mod übernommen). Langsam, schmal, ein Sitz; steht zu Rundenbeginn auf jeder Karte.",
+      "file": "mods/obstbau-traktor/obstbau-traktor-1.0.zip",
+      "size": 1192,
+      "sha256": "77aa4dfded2bb8e9a360035f671446910be93772283af6f30ee19e20606778e1",
+      "weapons": 0,
+      "maps": 0,
+      "props": 0,
+      "suggestion": null,
+      "created": "2026-12-11T15:01:48.117Z",
+      "updated": "2026-12-11T15:01:48.124Z"
+    },
+    {
       "id": "zombie-gutshof",
       "name": "Zombies: Gutshof im Nebel",
       "version": "1.0",
@@ -80,22 +96,6 @@
       "suggestion": null,
       "created": "2026-12-09T17:44:48.906Z",
       "updated": "2026-12-09T17:44:48.906Z"
-    },
-    {
-      "id": "kuens",
-      "name": "Kuens (Passeier)",
-      "version": "1.0",
-      "author": "Claude für Dominik",
-      "description": "Das Dorf Kuens am Eingang des Passeiertals: Dorfterrasse mit romanischer Kirche St. Mauritius und Korbinian samt Friedhof, Schule, Gasthöfen und Jaufenstraße, darüber der Hang mit Höfen, Apfelwiesen (teils mit Hagelnetz), Weinpergeln, Waalweg und den Erdpyramiden am Finelebach. Alle Häuser sind begehbar. Dazu ein Schmalspur-Obsttraktor und Hof-Objekte.",
-      "file": "mods/kuens/kuens-1.0.zip",
-      "size": 64534,
-      "sha256": "37ba54fd58037645914e422b23364827490e5efe511c97bf3f0cf90f38a1c57d",
-      "weapons": 0,
-      "maps": 1,
-      "props": 16,
-      "suggestion": null,
-      "created": "2026-12-09T17:44:48.784Z",
-      "updated": "2026-12-09T17:44:48.793Z"
     },
     {
       "id": "feldlager",
@@ -258,5 +258,5 @@
       "updated": "2026-12-09T21:30:57.009Z"
     }
   ],
-  "updated": "2026-12-11T14:47:59.076Z"
+  "updated": "2026-12-11T15:01:48.124Z"
 }
