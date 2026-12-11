@@ -401,7 +401,7 @@ function modValidate(man, files) {
           if (o.s != null && !['asphalt', 'gravel', 'concrete', 'cobble', 'dirt'].includes(o.s)) E.push(Q + '.s: asphalt, gravel, concrete, cobble oder dirt');
         }
         if (o.t === 'road' || o.t === 'stream' || o.t === 'wallLine') {
-          if (!Array.isArray(o.pts) || o.pts.length < 2 || o.pts.length > 2000 || o.pts.some(q => !Array.isArray(q) || q.length !== 2 || !inB(q[0], q[1]))) E.push(Q + `.pts: Liste aus 2–2000 Punkten [x, z] innerhalb ±${half - 0.5}`);
+          if (!Array.isArray(o.pts) || o.pts.length < 2 || o.pts.length > 2000 || o.pts.some(q => !Array.isArray(q) || !(q.length === 2 || (q.length === 3 && o.t === 'road' && num(q[2], -500, 4000))) || !inB(q[0], q[1]))) E.push(Q + `.pts: Liste aus 2–2000 Punkten [x, z] (Straße auch [x, z, Höhe]) innerhalb ±${half - 0.5}`);
           if (o.t !== 'wallLine' && o.w != null && !num(o.w, o.t === 'road' ? 0.6 : 0.5, o.t === 'road' ? 24 : 20)) E.push(Q + '.w: Breite in Metern');
           if (o.t === 'road' && o.s != null && !['asphalt', 'gravel', 'dirt', 'cobble', 'concrete', 'grassTrack', 'forest'].includes(o.s)) E.push(Q + '.s: asphalt, gravel, dirt, cobble, concrete, grassTrack oder forest');
         }

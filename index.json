@@ -4,18 +4,18 @@
     {
       "id": "kuens-nachbau",
       "name": "Kuens – Nachbau",
-      "version": "1.3",
+      "version": "1.4",
       "author": "Dominik & Claude",
-      "description": "Kuens–Caines (Passeier) im Maßstab 1:1 auf 512 × 512 m: echtes Gelände, Straßen, Apfelanlagen, Wald, Spronserbach und die Häuser nach ihren Grundrissen. Gelände: Autonome Provinz Bozen – Südtirol, Digitales Geländemodell 2,5 m. Karte: © OpenStreetMap-Mitwirkende (ODbL). Erobern und Verteidigen als Capture the Flag: Angreifer mit Fahrzeugen auf der Staatsstraße, Verteidiger im Dorf. Ställe und Wohnhäuser unterschieden, Parkplätze, Fahrbahnmarkierung, Leitplanken, Ortstafeln, Wegweiser, Wegkreuze und Obstkisten. Straßen mit glattem Planum. Braucht Spielversion 30.",
-      "file": "mods/kuens-nachbau/kuens-nachbau-1.3.zip",
-      "size": 1317688,
-      "sha256": "c99deaf29d2c84c4accbab55788fe456d6aa21a38412f655a3f835d965e052cb",
+      "description": "Kuens–Caines (Passeier) im Maßstab 1:1 auf 512 × 512 m: echtes Gelände, Straßen, Apfelanlagen, Wald, Spronserbach und die Häuser nach ihren Grundrissen. Gelände: Autonome Provinz Bozen – Südtirol, Digitales Geländemodell 2,5 m. Karte: © OpenStreetMap-Mitwirkende (ODbL). Erobern und Verteidigen als Capture the Flag: Angreifer mit Fahrzeugen auf der Staatsstraße, Verteidiger im Dorf. Ställe und Wohnhäuser unterschieden, Parkplätze, Fahrbahnmarkierung, Leitplanken, Ortstafeln, Wegweiser, Wegkreuze und Obstkisten. Straßen mit glattem Planum und festem Höhenprofil. Braucht Spielversion 31.",
+      "file": "mods/kuens-nachbau/kuens-nachbau-1.4.zip",
+      "size": 1318022,
+      "sha256": "39df168910b1e0a1e3f26d9ead9cc9e9d8f4441d94092e31cc7f34fe038418e3",
       "weapons": 0,
       "maps": 1,
       "props": 102,
       "suggestion": null,
       "created": "2026-12-10T21:25:12.215Z",
-      "updated": "2026-12-11T11:59:13.815Z"
+      "updated": "2026-12-11T12:51:56.288Z"
     },
     {
       "id": "sportwagen",
@@ -242,5 +242,5 @@
       "updated": "2026-12-09T21:30:57.009Z"
     }
   ],
-  "updated": "2026-12-11T11:59:13.815Z"
+  "updated": "2026-12-11T12:51:56.288Z"
 }
