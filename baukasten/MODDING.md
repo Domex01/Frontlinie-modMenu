@@ -380,6 +380,7 @@ Typen und übliche Felder stehen in `referenz/objekte.json` (`editorPalette`, ge
 | `ry` | Drehung in Grad (frei, nicht nur Vierteldrehungen) |
 | `size` | Größe in Metern (längste Seite), Standard = `size` des Props |
 | `collide` | überschreibt `collide` des Props |
+| `foot` | ab Spielversion 34: genaue Grundfläche für die Kollision, 3–64 Punkte `[dx, dz]` in Metern relativ zu `x`/`z` (Welt-Achsen, nicht gedreht). Ohne `foot` ist die Kollision ein Quader bzw. ein 2-m-Raster um das ganze Modell (inkl. Dachüberstand) – bei Häusern mit schmalen Gassen dazwischen besser `foot` angeben, sonst sind Lücken für Spieler, Bots und Zombies zu |
 | `conform` | ab Spielversion 27: `true` = jede Ecke folgt dem Gelände (für Wege, Mauern, Zäune auf Hängen) |
 | `dy` | Höhe über dem Boden in Metern (z. B. negativ zum Eingraben) |
 
@@ -413,6 +414,7 @@ Der Modus **Zombies** läuft auf jeder Karte: Ohne eigene Punkte starten die Spi
 - Gibt es zWall- bzw. zBox-Punkte, ersetzen sie die Standard-Kaufstellen. Fehlt `zSpawn`, kommen die Zombies vom Rand.
 - Kaufstellen nicht in Häuser oder Wände setzen, mindestens 2 m Platz davor lassen. Zombie-Austritte mindestens 25 m von zPlayer entfernt.
 - Türen und Barrikaden sitzen in einer **Lücke einer Mauer** (`wall`, `h` ≥ 2,4), die Vierteldrehung `r` wie die Mauer. Die Lücke mindestens **3 m** breit lassen – schmaler finden die Zombies im 1-m-Wegraster keinen Weg hindurch.
+- **Ab Spielversion 34:** `zWall`, `zBox`, `zDoor` und `zBarricade` nehmen statt `r` auch `ry` = freie Drehung in Grad (wie bei Props). So passen Türen und Barrikaden in schräge Lücken zwischen echten Häusern; am Hang folgen Bretter, Riegel und Pfosten dem Gelände. Für die Abgrenzung eignet sich `wallLine` mit `s: "palisade"` (Bretterwand, 2,6 m, siehe 6.5).
 - Zone 0 ist immer offen. Jede Zone mit zSpawn braucht eine zDoor, die sie öffnet (sonst warnt das Prüfwerkzeug).
 - Fairness: Wandwaffen in der Nähe des Starts günstig (500–1000), starke Waffen weiter weg und teurer.
 
@@ -445,6 +447,7 @@ Für Karten nach echten Höhen- und Kartendaten (z. B. Geländemodell der Provin
 | `road` + `mark` | ab Spielversion 29: Fahrbahnmarkierung `"e"` (Randlinien), `"c"` (unterbrochene Mittellinie) oder `"ce"`; `s: "forest"` = Feld-/Forstweg (ab v30 mit Grasstreifen in der Mitte) |
 | `pave` | ab Spielversion 29: befestigte Fläche als Vieleck `pts` (Parkplatz, Hof), folgt dem Gelände; `s` `asphalt`/`gravel`/`concrete`/`cobble`/`dirt`, `park: true` zeichnet Parkbuchten entlang der längsten Kante |
 | `wallLine` + `s: "rail"` | ab Spielversion 29: Leitplanke aus Stahl (Kollision 0,8 m hoch, Kugeln gehen durch) |
+| `wallLine` + `s: "palisade"` | ab Spielversion 34: Bretterwand (Notbarrikade) aus senkrechten Brettern, Standardhöhe 2,6 m, mit zwei Riegeln und Streben auf der Seite `side` (1 oder −1, links/rechts der Laufrichtung). Kollision wie eine Mauer – ideal, um Zombie-Zonen auf echten Orten abzugrenzen |
 | `scatter` | ab Spielversion 32: Pflanzen streuen. `k` `grass` (hohes Gras), `flowers` (Wiesenblumen), `reed` (Schilf), `thuja` (Thujenhecke), `bush` (Strauch). Linie: entlang `pts` im Band `a`–`b` Meter seitlich (`side` 1/−1 = nur links/rechts, sonst beide), `d` = Stück je Meter. Fläche: `"area": true`, `pts` = Umriss, `d` = Stück je m². `s` Größe 0,3–2. Nie auf Fahrbahnen, in Mauern oder Häusern; höchstens 3000 je Objekt |
 | `orchard` | eine Reihe Spindel-Apfelbäume (Südtiroler Anlage) von `x`/`z` bis `x2`/`z2` mit Betonpfählen und Hagelnetz; `k: "vine"` = Reben am Drahtrahmen. `sp` Baumabstand, `pe` Pfahlabstand, `net` 0/1, `s` Größe. Man läuft hindurch, Kugeln auch |
 
