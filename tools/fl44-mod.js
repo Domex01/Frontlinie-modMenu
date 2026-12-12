@@ -143,7 +143,7 @@ async function modUnzip(u8) {
   if (e < 0) throw new Error('Keine gültige ZIP-Datei');
   const n = dv.getUint16(e + 10, true); let p = dv.getUint32(e + 16, true);
   if (n > 4000) throw new Error('Zu viele Dateien im ZIP (max. 4000)');
-  const files = new Map(); let total = 0;
+  const files = new Map(), jobs = []; let total = 0;
   for (let k = 0; k < n; k++) {
     if (p + 46 > u8.length || dv.getUint32(p, true) !== 0x02014b50) throw new Error('ZIP-Verzeichnis beschädigt');
     const flags = dv.getUint16(p + 8, true), method = dv.getUint16(p + 10, true), csize = dv.getUint32(p + 20, true), usize = dv.getUint32(p + 24, true);
@@ -157,11 +157,11 @@ async function modUnzip(u8) {
     const start = lho + 30 + dv.getUint16(lho + 26, true) + dv.getUint16(lho + 28, true), raw = u8.subarray(start, start + csize);
     if (raw.length !== csize) throw new Error('ZIP abgeschnitten: ' + name);
     total += usize; if (total > MOD_MAX_UNZIP) throw new Error('Entpackt zu groß (max. 256 MB)');
-    let data;
-    if (method === 0) data = raw.slice(); else if (method === 8) data = await modInflate(raw); else throw new Error(`${name}: Packverfahren ${method} nicht unterstützt (normales ZIP mit „Deflate“ verwenden)`);
-    if (data.length !== usize) throw new Error('ZIP-Eintrag hat falsche Größe: ' + name);
-    files.set(name, data);
+    if (method !== 0 && method !== 8) throw new Error(`${name}: Packverfahren ${method} nicht unterstützt (normales ZIP mit „Deflate“ verwenden)`);
+    // v33: alle Einträge gleichzeitig entpacken (vorher nacheinander – bei Karten mit vielen Dateien dauerte das bis zu einer Minute)
+    jobs.push((method === 0 ? Promise.resolve(raw.slice()) : modInflate(raw)).then(data => { if (data.length !== usize) throw new Error('ZIP-Eintrag hat falsche Größe: ' + name); return [name, data]; }));
   }
+  for (const [name, data] of await Promise.all(jobs)) files.set(name, data);
   // ZIP eines Ordners: gemeinsamen Oberordner abschneiden, wenn mod.json darin liegt
   if (!files.has('mod.json')) {
     const mj = [...files.keys()].filter(f => /(^|\/)mod\.json$/.test(f)).sort((a, b) => a.length - b.length)[0];
@@ -394,7 +394,7 @@ function modValidate(man, files) {
           for (const [f, a, b] of [['sp', 0.5, 5], ['pe', 3, 30], ['s', 0.6, 1.4]]) if (o[f] != null && !num(o[f], a, b)) E.push(Q + `.${f}: ${a}–${b}`);
           if (o.net != null && o.net !== 0 && o.net !== 1) E.push(Q + '.net: 0 oder 1');
         }
-        if (o.t === 'wallLine') { if (o.s != null && !['stone', 'retaining', 'wood', 'concrete', 'rail'].includes(o.s)) E.push(Q + '.s: stone, retaining, wood, concrete oder rail'); if (o.h != null && !num(o.h, 0.4, 6)) E.push(Q + '.h: 0,4–6 m'); }
+        if (o.t === 'wallLine') { if (o.s != null && !['stone', 'retaining', 'wood', 'concrete', 'rail', 'palisade'].includes(o.s)) E.push(Q + '.s: stone, retaining, wood, concrete, rail oder palisade'); if (o.side != null && o.side !== 1 && o.side !== -1) E.push(Q + '.side: 1 oder -1'); if (o.h != null && !num(o.h, 0.4, 6)) E.push(Q + '.h: 0,4–6 m'); }
         if (o.t === 'road' && o.mark != null && !['c', 'e', 'ce'].includes(o.mark)) E.push(Q + '.mark: "c" (Mittellinie), "e" (Randlinien) oder "ce"');
         if (o.t === 'pave') {
           if (!Array.isArray(o.pts) || o.pts.length < 3 || o.pts.length > 400 || o.pts.some(q => !Array.isArray(q) || q.length !== 2 || !inB(q[0], q[1]))) E.push(Q + `.pts: Vieleck aus 3–400 Punkten [x, z] innerhalb ±${half - 0.5}`);
@@ -411,10 +411,11 @@ function modValidate(man, files) {
           if (o.t !== 'wallLine' && o.w != null && !num(o.w, o.t === 'road' ? 0.6 : 0.5, o.t === 'road' ? 24 : 20)) E.push(Q + '.w: Breite in Metern');
           if (o.t === 'road' && o.s != null && !['asphalt', 'gravel', 'dirt', 'cobble', 'concrete', 'grassTrack', 'forest'].includes(o.s)) E.push(Q + '.s: asphalt, gravel, dirt, cobble, concrete, grassTrack oder forest');
         }
-        if (o.t === 'prop') { if (o.conform != null && typeof o.conform !== 'boolean') E.push(Q + '.conform: true/false'); if (o.dy != null && !num(o.dy, -50, 50)) E.push(Q + '.dy: −50–50 m'); }
+        if (o.t === 'prop') { if (o.conform != null && typeof o.conform !== 'boolean') E.push(Q + '.conform: true/false'); if (o.dy != null && !num(o.dy, -50, 50)) E.push(Q + '.dy: −50–50 m'); if (o.foot != null && (!Array.isArray(o.foot) || o.foot.length < 3 || o.foot.length > 64 || o.foot.some(q => !Array.isArray(q) || q.length !== 2 || !num(q[0], -100, 100) || !num(q[1], -100, 100)))) E.push(Q + '.foot: 3–64 Punkte [dx, dz] in Metern relativ zu x/z (−100 bis 100)'); }
         if (o.t === 'spawnA') spawns.A++; if (o.t === 'spawnB') spawns.B++; if (o.t === 'spawnDM') spawns.DM++; if (o.t === 'zPlayer') spawns.Z++;
         if (o.t === 'zWall') { if (!(WEAPONS[o.weapon] && (WEAPONS[o.weapon].slot === 1 || WEAPONS[o.weapon].slot === 2)) && !wIds.has(o.weapon)) E.push(Q + `.weapon: Waffe "${o.weapon}" gibt es weder in dieser Mod noch im Spiel (siehe referenz/waffen.json)`); if (o.price != null && !num(o.price, 1, 99999)) E.push(Q + '.price: 1–99999 Punkte'); }
         if (o.t === 'zSpawn' && o.zone != null && !(Number.isInteger(o.zone) && o.zone >= 0 && o.zone <= 9)) E.push(Q + '.zone: 0–9');
+        if (['zWall', 'zBox', 'zDoor', 'zBarricade'].includes(o.t) && o.ry != null && !num(o.ry, -360, 360)) E.push(Q + '.ry: Drehung in Grad (−360 bis 360)');
         if (o.t === 'zDoor') { if (!(Number.isInteger(o.opens) && o.opens >= 1 && o.opens <= 9)) E.push(Q + '.opens: Zone 1–9, die diese Tür öffnet'); if (o.w != null && !num(o.w, 1, 12)) E.push(Q + '.w: Breite 1–12 m'); if (o.price != null && !num(o.price, 1, 99999)) E.push(Q + '.price: 1–99999 Punkte'); if (o.look != null && !['tuer', 'tor', 'truemmer'].includes(o.look)) E.push(Q + '.look: tuer, tor oder truemmer'); zDoors.add(o.opens); }
         if (o.t === 'zBarricade') { if (o.w != null && !num(o.w, 1.5, 6)) E.push(Q + '.w: Breite 1,5–6 m'); else if (o.w != null && o.w < 2.8) W.push(Q + '.w: unter 2,8 m finden die Zombies oft keinen Weg durch die Lücke (Wegfindung im 1-m-Raster)'); if (o.boards != null && !(Number.isInteger(o.boards) && o.boards >= 1 && o.boards <= 8)) E.push(Q + '.boards: 1–8 Bretter'); }
         if (o.t === 'zSpawn' && o.zone > 0) zZones.add(o.zone);

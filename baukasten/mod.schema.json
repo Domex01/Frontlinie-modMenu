@@ -1573,6 +1573,18 @@
                 "dy": {
                   "type": "number"
                 },
+                "foot": {
+                  "type": "array",
+                  "maxItems": 64,
+                  "items": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "type": "number"
+                    }
+                  }
+                },
                 "a": {
                   "type": "number",
                   "description": "scatter: Band ab (m)"
