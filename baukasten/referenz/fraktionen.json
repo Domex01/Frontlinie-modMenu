@@ -70,6 +70,20 @@
       "pants": "#80703f",
       "helmet": "#7d7046",
       "gear": "#5e4a30"
+    },
+    "bauer_r": {
+      "name": "Obstbauern (Rot)",
+      "uniform": "#9a2f2a",
+      "pants": "#394663",
+      "helmet": "#3f4a32",
+      "gear": "#4a3626"
+    },
+    "bauer_g": {
+      "name": "Obstbauern (Grün)",
+      "uniform": "#6f9c33",
+      "pants": "#394663",
+      "helmet": "#6b5a3c",
+      "gear": "#4a3626"
     }
   },
   "fahrzeugLackierungen": [

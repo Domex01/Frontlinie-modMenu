@@ -319,6 +319,8 @@ function modValidate(man, files) {
       } else E.push(P + '.model: Text oder Objekt');
     }
     if (w.info != null && typeof w.info !== 'object') E.push(P + '.info: Objekt');
+    if (w.mapOnly != null && typeof w.mapOnly !== 'boolean') E.push(P + '.mapOnly: true/false'); // v35
+    if (w.splat != null && (typeof w.splat !== 'boolean' || !(base && base.projectile))) E.push(P + '.splat: true/false, nur für Waffen mit Geschoss');
     const rk = base && base.projectile && !base.projectile.lob && !base.projectile.shell;
     if (w.projectile != null) {
       if (!base || !base.projectile) E.push(P + '.projectile: nur für Waffen mit Geschoss (Raketenwerfer, Granatwerfer)');
@@ -354,6 +356,19 @@ function modValidate(man, files) {
       if (H && H.mode != null && !['replace', 'add'].includes(H.mode)) E.push(P + '.heightmap.mode: "replace" oder "add"');
       if (H && H.encoding != null && !['gray', 'rg16'].includes(H.encoding)) E.push(P + '.heightmap.encoding: "gray" (Graustufen) oder "rg16" (16 Bit: Rot = hohes, Grün = tiefes Byte)');
       if (m.keepGenerated !== false) W.push(P + ': Höhenbild mit erzeugten Objekten – Häuser können schweben oder einsinken. Tipp: "keepGenerated": false');
+    }
+    if (m.rules != null) { // v35: Karten-Regeln
+      const R = m.rules, RP = P + '.rules';
+      if (typeof R !== 'object' || Array.isArray(R)) E.push(RP + ': Objekt');
+      else {
+        for (const k of Object.keys(R)) if (!['factions', 'teamNames', 'weapons', 'melee', 'grenade', 'grenadeName'].includes(k)) W.push(RP + `.${k}: unbekannt, wird ignoriert`);
+        if (R.factions != null && !(Array.isArray(R.factions) && R.factions.length === 2 && R.factions.every(f => FACTIONS[f]))) E.push(RP + '.factions: zwei Fraktionen (Team 0, Team 1) aus ' + Object.keys(FACTIONS).join(', '));
+        if (R.teamNames != null && !(Array.isArray(R.teamNames) && R.teamNames.length >= 1 && R.teamNames.length <= 24 && R.teamNames.every(q => Array.isArray(q) && q.length === 2 && q.every(t => typeof t === 'string' && t.length >= 1 && t.length <= 24)))) E.push(RP + '.teamNames: 1–24 Paare ["Name Team 0", "Name Team 1"], je 1–24 Zeichen');
+        if (R.weapons != null) { if (!Array.isArray(R.weapons) || !R.weapons.length || R.weapons.length > 40) E.push(RP + '.weapons: Liste mit 1–40 Waffen-IDs'); else for (const id of R.weapons) if (!(typeof id === 'string' && (wIds.has(id) || (WEAPONS[id] && (WEAPONS[id].slot === 1 || WEAPONS[id].slot === 2))))) E.push(RP + `.weapons: Waffe "${id}" gibt es weder in dieser Mod noch im Spiel`); }
+        if (R.melee != null) { const M = R.melee; if (typeof M !== 'object') E.push(RP + '.melee: Objekt'); else { if (typeof M.name !== 'string' || !M.name || M.name.length > 24) E.push(RP + '.melee.name: 1–24 Zeichen'); if (M.look != null && !['knife', 'shears'].includes(M.look)) E.push(RP + '.melee.look: knife oder shears'); for (const [k, lo, hi] of [['dmg', 10, 200], ['backstab', 10, 300], ['range', 1, 3], ['interval', 0.3, 2]]) if (M[k] != null && !num(M[k], lo, hi)) E.push(RP + `.melee.${k}: ${lo}–${hi}`); } }
+        if (R.grenade != null && !['frag', 'apple'].includes(R.grenade)) E.push(RP + '.grenade: frag oder apple');
+        if (R.grenadeName != null && !(typeof R.grenadeName === 'string' && R.grenadeName.length <= 24)) E.push(RP + '.grenadeName: bis 24 Zeichen');
+      }
     }
     if (m.intro != null && !(Array.isArray(m.intro) && m.intro.length === 2 && m.intro.every(x => (typeof x === 'string' && x.length <= 80) || (Array.isArray(x) && x.length >= 1 && x.length <= 2 && x.every(t => typeof t === 'string' && t.length <= 80))))) E.push(P + '.intro: zwei Einträge (Team 0, Team 1), je Text oder [Überschrift, Untertitel], max. 80 Zeichen');
     if (m.mode != null && !(typeof m.mode === 'string' && MODES[m.mode])) E.push(P + '.mode: vorgeschlagener Spielmodus, einer aus ' + Object.keys(MODES).join(', '));

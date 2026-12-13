@@ -340,6 +340,7 @@ Eine Mod-Karte startet immer mit einer **erzeugten Welt** (wie „Zufallskarte�
 | `time`, `weather` | → `referenz/welten.json` (`zeiten`, `wetter`) |
 | `vehicles` | `false` = keine Fahrzeuge erzeugen |
 | `mode` | ab Spielversion 28: Spielmodus, für den die Karte gebaut ist (z. B. `"ctf"`) – wird beim Auswählen der Karte im Menü vorgewählt |
+| `rules` | ab Spielversion 35: eigene Regeln der Karte (Fraktionen, Teamnamen, Waffenliste, Nahkampf, Wurfäpfel) – siehe 6.6 |
 | `intro` | ab Spielversion 28: Startmeldung je Team, z. B. `[["Erobere Kuens!", "Rück über die Straße vor"], ["Verteidige Kuens!", "Der Feind kommt von Osten"]]` (Team 0 = Alliierte, Team 1 = Achse) |
 | `keepGenerated` | `false` = alle erzeugten Objekte (Häuser, Bäume, **Spawns**, Flaggen) weglassen – dann musst du Spawns selbst setzen |
 | `remove` | Kreise `{x, z, r}`: erzeugte Objekte darin entfernen (Platz für eigene Bauten) |
@@ -455,6 +456,30 @@ Für Karten nach echten Höhen- und Kartendaten (z. B. Geländemodell der Provin
 - Viele Reihen sind kein Problem: Bäume werden als Instanzen in 64-m-Kacheln gezeichnet (40 000 Bäume ≈ 550 Zeichenaufrufe).
 - Häuser nach echten Grundrissen: als `props` (je Haus ein OBJ, gedreht mit `ry`), Kollision folgt ab v27 bei schräg stehenden Objekten der gedrehten Grundfläche (2-m-Raster) statt eines großen Quaders.
 - Quellen in `description` nennen, z. B. „Karte: © OpenStreetMap-Mitwirkende (ODbL)“.
+
+### 6.6 Karten-Regeln (ab Spielversion 35)
+
+Eine Karte kann mit `rules` einen eigenen Spielstil festlegen – z. B. den **Apfelkrieg**: Obstbauern statt Soldaten, zwei Apfelsorten als Teams, nur Ernte-Werkzeug als Waffen.
+
+```json
+"rules": {
+  "factions": ["bauer_r", "bauer_g"],
+  "teamNames": [["Gala", "Granny Smith"], ["Braeburn", "Golden Delicious"]],
+  "weapons": ["schleuder", "werfer"],
+  "melee": { "name": "Astschere", "look": "shears", "dmg": 60, "backstab": 150, "range": 1.9 },
+  "grenade": "apple", "grenadeName": "Wurfapfel"
+}
+```
+
+| Feld | Bedeutung |
+|---|---|
+| `factions` | zwei Fraktionen (Team 0, Team 1) → `referenz/fraktionen.json`. `bauer_r` / `bauer_g` = Obstbauern mit rotem bzw. grünem Hemd, blauem Schurz, Kappe und Arbeitshandschuhen |
+| `teamNames` | Paare von Teamnamen; jede Runde wird eines ausgelost und als „Team …“ angezeigt. In `intro` stehen `{A}` (eigenes Team) und `{B}` (Gegner) für die ausgelosten Namen |
+| `weapons` | nur diese Waffen dürfen gewählt werden (Spieler und Bots). IDs der eigenen Mod ohne Vorsilbe oder Spielwaffen → `referenz/waffen.json` |
+| `melee` | ersetzt das Kampfmesser: `name`, `look` (`knife` oder `shears` = Astschere), `dmg` 10–200, `backstab` 10–300, `range` 1–3 m, `interval` 0,3–2 s |
+| `grenade` | `apple` = Wurfäpfel statt Splittergranaten (platzen beim Aufprall, kleiner Radius, kein Feuer), `grenadeName` = Name in der Abschussliste |
+
+Zusätzliche Waffenfelder (Abschnitt 4): `"mapOnly": true` = Waffe nur auf Karten wählbar, deren `rules.weapons` sie nennen; `"splat": true` (nur Waffen mit Geschoss) = Apfelmus-Spritzer statt Explosion – kein Feuer, kein Krater, keine Glas- und Wandschäden. Neue Baukasten-Materialien für Waffen: `apfelRot`, `apfelGruen`, `apfelGelb`, `pvc` (orangefarbenes Kunststoffrohr), `griffRot`, `gummi`.
 
 ## 7. Grenzen & Sicherheit
 

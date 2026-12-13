@@ -368,6 +368,14 @@
               }
             }
           },
+          "mapOnly": {
+            "type": "boolean",
+            "description": "v35: nur auf Karten, deren rules.weapons die Waffe nennen"
+          },
+          "splat": {
+            "type": "boolean",
+            "description": "v35: Apfelmus statt Explosion"
+          },
           "guided": {
             "type": "object",
             "required": [
@@ -882,7 +890,9 @@
                     "de_afk",
                     "uk_d",
                     "us_m",
-                    "jp"
+                    "jp",
+                    "bauer_r",
+                    "bauer_g"
                   ]
                 }
               }
@@ -1025,7 +1035,9 @@
               "de_afk",
               "uk_d",
               "us_m",
-              "jp"
+              "jp",
+              "bauer_r",
+              "bauer_g"
             ]
           },
           "additionalProperties": {
@@ -1304,6 +1316,77 @@
                     "jungleFloor"
                   ]
                 }
+              }
+            }
+          },
+          "rules": {
+            "type": "object",
+            "description": "v35: Karten-Regeln (factions, teamNames, weapons, melee, grenade, grenadeName)",
+            "properties": {
+              "factions": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "string"
+                }
+              },
+              "teamNames": {
+                "type": "array",
+                "maxItems": 24,
+                "items": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "string",
+                    "maxLength": 24
+                  }
+                }
+              },
+              "weapons": {
+                "type": "array",
+                "maxItems": 40,
+                "items": {
+                  "type": "string"
+                }
+              },
+              "melee": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "maxLength": 24
+                  },
+                  "look": {
+                    "enum": [
+                      "knife",
+                      "shears"
+                    ]
+                  },
+                  "dmg": {
+                    "type": "number"
+                  },
+                  "backstab": {
+                    "type": "number"
+                  },
+                  "range": {
+                    "type": "number"
+                  },
+                  "interval": {
+                    "type": "number"
+                  }
+                }
+              },
+              "grenade": {
+                "enum": [
+                  "frag",
+                  "apple"
+                ]
+              },
+              "grenadeName": {
+                "type": "string",
+                "maxLength": 24
               }
             }
           },
