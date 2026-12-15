@@ -2,9 +2,9 @@
  "format": 2,
  "id": "bergrennen",
  "name": "Bergrennen",
- "version": "1.0",
+ "version": "1.1",
  "author": "Domex01 (Vorschlag #13)",
- "description": "Karte „Bergrennen“ (512 m): eine erfundene Südtiroler Passstraße oberhalb des Dorfs Oberau / Prato di Sopra. Sechs Haarnadelkehren, 2,7 km und 131 m hinauf – vom Fahrerlager im Tal zwischen Apfelanlagen mit Hagelnetz bis zum Ziel am Gipfel mit Berggasthof. Reben an den unteren Hängen, Stützmauern bergseitig, Leitplanken talseitig, Strohballen in den Kehren, Marterl, Waal, Heustadel, Bergwald. Dazu vier Fahrzeuge (nachempfunden, ohne Markennamen, für beide Teams gleich): Dreirad-Pritsche mit Apfelkiste (ca. 54 km/h), Motorroller (ca. 86 km/h), Kompakt-Sportler im Stil der frühen Kompakt-Sportwagen (ca. 158 km/h) und Großtraktor mit stufenlosem Getriebe (ca. 50 km/h). Rennmodus, Fahrzeugwahl und Tuning kommen mit einer späteren Spielversion. Ab Spielversion 32.",
+ "description": "Karte „Bergrennen“ (512 m): eine erfundene Südtiroler Passstraße oberhalb des Dorfs Oberau / Prato di Sopra. Sechs Haarnadelkehren, 2,7 km und 131 m hinauf – vom Fahrerlager im Tal zwischen Apfelanlagen mit Hagelnetz bis zum Ziel am Gipfel mit Berggasthof. Reben an den unteren Hängen, Stützmauern bergseitig, Leitplanken talseitig, Strohballen in den Kehren, Marterl, Waal, Heustadel, Bergwald. Dazu vier Fahrzeuge (nachempfunden, ohne Markennamen, für beide Teams gleich): Dreirad-Pritsche mit Apfelkiste (ca. 54 km/h), Motorroller (ca. 86 km/h), Kompakt-Sportler im Stil der frühen Kompakt-Sportwagen (ca. 158 km/h) und Großtraktor mit stufenlosem Getriebe (ca. 50 km/h). Ab Spielversion 36 ein echtes Rennen: Fahrzeugwahl mit Tuning, Startampel, Checkpoints in jeder Kehre, Zeitmessung, Ergebnisliste mit Klassenwertung, 8 Bonus-Äpfel an der Strecke. Nur Spieler, Aussteigen während des Rennens gesperrt. Ältere Spielversionen ab 32 zeigen die Karte ohne Rennmodus.",
  "vehicles": [
   {
    "id": "dreirad",
@@ -3157,6 +3157,55 @@
    "weather": "clear",
    "keepGenerated": false,
    "vegetation": 0.7,
+   "rules": {
+    "race": {
+     "start": {
+      "x": 0,
+      "z": 206,
+      "w": 10,
+      "yaw": 0
+     },
+     "finish": {
+      "x": -59.5,
+      "z": -198.5,
+      "w": 10
+     },
+     "checkpoints": "auto",
+     "vehicles": [
+      "dreirad",
+      "roller",
+      "kompakt",
+      "grosstraktor"
+     ],
+     "noExit": true,
+     "bots": false,
+     "laps": 1,
+     "tuning": {
+      "engine": [
+       0,
+       3
+      ],
+      "brakes": [
+       0,
+       3
+      ],
+      "tires": [
+       0,
+       3
+      ],
+      "weight": [
+       0,
+       2
+      ]
+     },
+     "bonus": {
+      "n": 8,
+      "look": "apple"
+     },
+     "limit": 10,
+     "resetPenalty": 3
+    }
+   },
    "intro": [
     [
      "Bergrennen!",
