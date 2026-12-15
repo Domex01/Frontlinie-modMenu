@@ -2,6 +2,22 @@
   "format": 1,
   "mods": [
     {
+      "id": "bergrennen",
+      "name": "Bergrennen",
+      "version": "1.0",
+      "author": "Domex01 (Vorschlag #13)",
+      "description": "Karte „Bergrennen“ (512 m): Eine Passstraße mit sechs Haarnadelkehren führt 2,7 km und 131 m hinauf – vom Fahrerlager im Tal mit Startaufstellung, Tribünen und Zeitnehmerhaus bis zum Ziel am Gipfel mit Berggasthof. Asphalt mit Markierung, Leitplanken an den Abhängen, Strohballen in den Kehren, Kurventafeln, Leitpfosten, Bergwald. Dazu drei Rennfahrzeuge (erfundene Modelle, für beide Teams gleich): Bergspyder (Einsitzer im Stil der Bergrennwagen der 1930er, ca. 144 km/h), Bergroadster (Zweisitzer im Stil der 1950er, ca. 133 km/h) und Bergrenn-Krad (Solomaschine mit Startnummern, ca. 112 km/h). Ab Spielversion 32.",
+      "file": "mods/bergrennen/bergrennen-1.0.zip",
+      "size": 370715,
+      "sha256": "20254eb4b8b45bbb59da5c5ed2debf33460140b64408f6a12b1c2ac3f2fc00e1",
+      "weapons": 0,
+      "maps": 1,
+      "props": 8,
+      "suggestion": 13,
+      "created": "2026-12-15T06:41:07.909Z",
+      "updated": "2026-12-15T06:41:07.913Z"
+    },
+    {
       "id": "obstbau-traktor",
       "name": "Obstbau-Traktor",
       "version": "1.0",
@@ -258,5 +274,5 @@
       "updated": "2026-12-09T21:30:57.009Z"
     }
   ],
-  "updated": "2026-12-11T15:01:48.124Z"
+  "updated": "2026-12-15T06:41:07.913Z"
 }
