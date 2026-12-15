@@ -50,6 +50,22 @@
       "updated": "2026-12-12T10:09:15.405Z"
     },
     {
+      "id": "bergrennen",
+      "name": "Bergrennen",
+      "version": "1.0",
+      "author": "Domex01 (Vorschlag #13)",
+      "description": "Karte „Bergrennen“ (512 m): eine erfundene Südtiroler Passstraße oberhalb des Dorfs Oberau / Prato di Sopra. Sechs Haarnadelkehren, 2,7 km und 131 m hinauf – vom Fahrerlager im Tal zwischen Apfelanlagen mit Hagelnetz bis zum Ziel am Gipfel mit Berggasthof. Reben an den unteren Hängen, Stützmauern bergseitig, Leitplanken talseitig, Strohballen in den Kehren, Marterl, Waal, Heustadel, Bergwald. Dazu vier Fahrzeuge (nachempfunden, ohne Markennamen, für beide Teams gleich): Dreirad-Pritsche mit Apfelkiste (ca. 54 km/h), Motorroller (ca. 86 km/h), Kompakt-Sportler im Stil der frühen Kompakt-Sportwagen (ca. 158 km/h) und Großtraktor mit stufenlosem Getriebe (ca. 50 km/h). Rennmodus, Fahrzeugwahl und Tuning kommen mit einer späteren Spielversion. Ab Spielversion 32.",
+      "file": "mods/bergrennen/bergrennen-1.0.zip",
+      "size": 400323,
+      "sha256": "5f741d163d586354d6901ec23376357cb2be938546c694d1c17ee8b06260284d",
+      "weapons": 0,
+      "maps": 1,
+      "props": 11,
+      "suggestion": 13,
+      "created": "2026-12-15T06:41:07.909Z",
+      "updated": "2026-12-15T06:54:50.207Z"
+    },
+    {
       "id": "obstbau-traktor",
       "name": "Obstbau-Traktor",
       "version": "1.0",
@@ -290,5 +306,5 @@
       "updated": "2026-12-09T21:30:57.009Z"
     }
   ],
-  "updated": "2026-12-13T16:17:39.408Z"
+  "updated": "2026-12-15T06:54:50.207Z"
 }
