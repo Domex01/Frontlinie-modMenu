@@ -38,6 +38,8 @@ Ohne Dateien geht auch eine einzelne `mod.json` (nur Waffenwerte/Karten ohne eig
 
 Mehrspieler: Es gelten **immer die Mods des Hosts**. Mitspieler laden sie beim Beitritt automatisch herunter und steigen erst in die Runde ein, wenn die Mods bei ihnen aktiv sind. Mods lassen sich nur in der Lobby ändern, nicht während einer Runde. Die **Reihenfolge** der aktiven Mods zählt (sie bestimmt die Waffen-Nummern) – der Host gibt sie vor.
 
+**Updates (ab Spielversion 36):** Mods aus der Galerie aktualisieren sich bei jedem Spieler automatisch – beim Start, bei jeder Rückkehr ins Hauptmenü und alle 5 Minuten (nie während einer Runde; ein Host gibt das Update in der Lobby sofort an alle Mitspieler weiter). Dafür in `mod.json` die **`version` erhöhen** (z. B. `"1.0"` → `"1.1"`) und neu packen: Das Spiel lädt die neue ZIP, prüft die Prüfsumme aus `index.json`, hakt sie statt der alten an und löscht die alte. Auf eine ältere Version wird nie zurückgestellt. Die Galerie liest `index.json` aus dem Zweig `main` – ein Update kommt also erst nach dem Merge bei den Spielern an.
+
 ## 3. mod.json – Kopf
 
 ```json
