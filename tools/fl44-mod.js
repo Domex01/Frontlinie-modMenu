@@ -2,7 +2,7 @@
 // Frontlinie 1944 – Mods ausserhalb des Spiels pruefen und packen (gleiche Regeln wie im Spiel, Referenz aus baukasten/referenz)
 //   node tools/fl44-mod.js validate mods/<id>/src
 //   node tools/fl44-mod.js pack mods/<id>/src [--suggestion 12]   -> mods/<id>/<id>-<version>.zip + Eintrag in index.json
-// Erzeugt aus 25_mods.js (Spiel v21). Nach einem Spiel-Update den Baukasten neu herunterladen und dieses Werkzeug neu erzeugen lassen.
+// Erzeugt aus 25_mods.js (Spiel v21), ergaenzt bis Spielversion 36 (rules.race, Kartenobjekt building). Nach einem Spiel-Update den Baukasten neu herunterladen und dieses Werkzeug neu erzeugen lassen.
 'use strict';
 const fs = require('fs'), path = require('path'), zlib = require('zlib'), crypto = require('crypto');
 const ROOT = path.resolve(__dirname, '..'), REF = p => JSON.parse(fs.readFileSync(path.join(ROOT, 'baukasten/referenz', p), 'utf8'));
@@ -10,13 +10,13 @@ const ROOT = path.resolve(__dirname, '..'), REF = p => JSON.parse(fs.readFileSyn
 const RW = REF('waffen.json'), RM = REF('modelle.json'), RO = REF('objekte.json'), RT = REF('welten.json'), RK = REF('klassen.json'), RF = REF('fahrzeuge.json'), RFR = REF('fraktionen.json');
 const WEAPONS = {}; for (const w of RW.waffen) WEAPONS[w.id] = Object.assign({ id: w.id, slot: w.slot, faction: w.faction, sound: w.sound, model: w.model, cls: w.cls, projectile: w.projectile }, w.stats);
 const CLASSES = {}; for (const [k, c] of Object.entries(RK)) CLASSES[k] = { primaries: c.primaries };
-const OBJ_BUILD = Object.fromEntries(RO.alleTypen.map(t => [t, 1])), POINT_TYPES = Object.fromEntries(RO.punkte.map(t => [t, 1])), ED_PALETTE = {};
+const OBJ_BUILD = Object.fromEntries(RO.alleTypen.concat(['building']).map(t => [t, 1])), POINT_TYPES = Object.fromEntries(RO.punkte.map(t => [t, 1])), ED_PALETTE = {};
 const THEMES = Object.fromEntries(RT.welten.map(w => [w.id, { size: w.festeGroesse || 0 }])), MAP_SIZES = RT.groessen, TIMES = RT.zeiten, WEATHERS = RT.wetter;
 const VEH_TYPES = {}, VEH_MODELS = {}; for (const v of RF.fahrzeuge) { VEH_TYPES[v.id] = Object.assign({ name: v.name, turret: v.turm ? {} : null, seats: v.sitze.map(s => ({ type: s.typ })) }, v.stats); VEH_MODELS[v.id] = 1; }
 const FACTIONS = Object.fromEntries(Object.keys(RFR.fraktionen).map(k => [k, {}])), VEH_PAINT = Object.fromEntries(RFR.fahrzeugLackierungen.map(k => [k, {}]));
 const GunMats = Object.fromEntries(RM.waffenMaterialien.map(k => [k, () => 0]));
 // ---- aus 25_mods.js ----
-const MODES = Object.fromEntries(['dm', 'tdm', 'ctf', 'hq', 'sd', 'mission', 'waves', 'zombie'].map(k => [k, {}])); // Spielmodi (nur Namen, fuer die Pruefung von map.mode)
+const MODES = Object.fromEntries(['dm', 'tdm', 'ctf', 'hq', 'sd', 'mission', 'waves', 'zombie', 'race'].map(k => [k, {}])); // Spielmodi (nur Namen, fuer die Pruefung von map.mode)
 const GROUND_TEX_OK = ['grass', 'meadow', 'dirt', 'mud', 'gravel', 'cobble', 'concrete', 'asphalt', 'forestFloor', 'sand', 'sandRock', 'snow', 'snowMud', 'rubbleGround', 'jungleFloor'];
 
 const MOD_FORMAT = 2; // 2: Baukasten-Modelle (kit), Fahrzeug-Spawns; Format-1-Pakete laufen weiter
@@ -176,6 +176,104 @@ function modKnown() {
   const objTypes = new Set([...Object.keys(OBJ_BUILD), ...Object.keys(POINT_TYPES)]); for (const g of Object.values(ED_PALETTE)) for (const it of g) objTypes.add(it.t);
   objTypes.delete('modprop');
   return { factions, sounds, models, objTypes, themes: Object.keys(THEMES).filter(k => k !== 'training' && !THEMES[k].hidden) };
+}
+
+// ---- v36: Rennen (rules.race) und Gebaeude (building) – gleicher Text wie im Spiel (31_rennen.js, 32_gebaeude.js) ----
+const RACE_KEYS = ['start', 'finish', 'checkpoints', 'road', 'vehicles', 'noExit', 'bots', 'laps', 'tuning', 'handicap', 'bonus', 'limit', 'resetPenalty', 'collide'];
+
+// ---- Pruefung (gleicher Text in tools/fl44-mod.js) ----
+function raceValidate(R, RP, E, W, half, vehOk, roads) {
+  const isN = (v, a, b) => typeof v === 'number' && isFinite(v) && v >= a && v <= b;
+  if (!R || typeof R !== 'object' || Array.isArray(R)) { E.push(RP + ': Objekt'); return; }
+  for (const k of Object.keys(R)) if (!RACE_KEYS.includes(k)) W.push(RP + `.${k}: unbekannt, wird ignoriert`);
+  const pt = (p, q, need) => {
+    if (p == null) { if (need) E.push(q + ': Pflicht – { "x", "z", "w" }'); return; }
+    if (typeof p !== 'object' || !isN(p.x, -half + 1, half - 1) || !isN(p.z, -half + 1, half - 1)) E.push(q + `: x und z innerhalb ±${half - 1}`);
+    if (p && p.w != null && !isN(p.w, 2, 60)) E.push(q + '.w: Breite 2–60 m');
+  };
+  pt(R.start, RP + '.start', true); pt(R.finish, RP + '.finish', true);
+  if (R.start && R.start.yaw != null && !isN(R.start.yaw, -360, 360)) E.push(RP + '.start.yaw: Fahrtrichtung in Grad (0 = Norden/−Z, 90 = Westen/−X, wie ry bei Props)');
+  const C = R.checkpoints;
+  if (C != null && C !== 'auto' && C !== false) { if (!Array.isArray(C) || C.length > 40) E.push(RP + '.checkpoints: "auto", false oder Liste mit bis zu 40 { "x", "z", "w" }'); else C.forEach((p, i) => pt(p, RP + `.checkpoints[${i}]`, true)); }
+  if ((C == null || C === 'auto') && !roads) W.push(RP + '.checkpoints: "auto" braucht eine Straße (road) als Strecke – ohne Straße gibt es nur das Ziel');
+  if (R.road != null && !(Number.isInteger(R.road) && R.road >= 0 && R.road < (roads || 0))) E.push(RP + `.road: Nummer der Straße (0 = erstes road-Objekt, es gibt ${roads || 0})`);
+  if (!Array.isArray(R.vehicles) || !R.vehicles.length || R.vehicles.length > 8) E.push(RP + '.vehicles: Liste mit 1–8 Fahrzeug-IDs (eigene Mod ohne Vorsilbe oder Spielfahrzeuge)');
+  else for (const id of R.vehicles) if (!(typeof id === 'string' && vehOk(id))) E.push(RP + `.vehicles: Fahrzeug "${id}" gibt es weder in dieser Mod noch im Spiel (nur Bodenfahrzeuge)`);
+  if (R.noExit != null && typeof R.noExit !== 'boolean') E.push(RP + '.noExit: true/false');
+  if (R.bots != null && R.bots !== false) E.push(RP + '.bots: nur false – Bots fahren (noch) keine Rennen');
+  if (R.laps != null && !(Number.isInteger(R.laps) && R.laps >= 1 && R.laps <= 10)) E.push(RP + '.laps: 1–10');
+  if (R.laps > 1 && R.start && R.finish && Math.hypot(R.start.x - R.finish.x, R.start.z - R.finish.z) > 30) W.push(RP + '.laps: bei mehreren Runden sollten Start und Ziel an derselben Stelle liegen');
+  if (R.tuning != null && R.tuning !== false) {
+    if (typeof R.tuning !== 'object' || Array.isArray(R.tuning)) E.push(RP + '.tuning: Objekt oder false');
+    else for (const [k, v] of Object.entries(R.tuning)) {
+      if (!['engine', 'brakes', 'tires', 'weight'].includes(k)) { W.push(RP + `.tuning.${k}: unbekannt (engine, brakes, tires, weight)`); continue; }
+      const mx = Array.isArray(v) ? v[1] : v;
+      if (!(Array.isArray(v) ? v.length === 2 && v[0] === 0 : true) || !(Number.isInteger(mx) && mx >= 0 && mx <= 5)) E.push(RP + `.tuning.${k}: [0, höchste Stufe 0–5]`);
+    }
+  }
+  for (const k of ['handicap', 'collide']) if (R[k] != null && typeof R[k] !== 'boolean') E.push(RP + `.${k}: true/false`);
+  if (R.bonus != null) { const B = R.bonus; if (!B || typeof B !== 'object' || !isN(B.n, 0, 30) || (B.look != null && !['apple', 'edelweiss'].includes(B.look))) E.push(RP + '.bonus: { "n": 0–30, "look": "apple" oder "edelweiss" }'); }
+  if (R.limit != null && !isN(R.limit, 2, 30)) E.push(RP + '.limit: Zeitlimit 2–30 Minuten');
+  if (R.resetPenalty != null && !isN(R.resetPenalty, 0, 15)) E.push(RP + '.resetPenalty: 0–15 Sekunden');
+}
+const BLD_WALL = ['plasterWhite', 'plaster', 'plasterGrey', 'plasterSand', 'brick', 'concrete', 'stone', 'planks'];
+const BLD_FLOOR = ['concrete', 'planks', 'stone'];
+const BLD_SIDES = { n: [0, -1], s: [0, 1], e: [1, 0], w: [-1, 0] };
+
+// ---- Pruefung (gleicher Text in tools/fl44-mod.js) ----
+function buildingValidate(o, Q, E, W, half) {
+  const isN = (v, a, b) => typeof v === 'number' && isFinite(v) && v >= a && v <= b, p2 = (p, lim) => Array.isArray(p) && p.length === 2 && isN(p[0], -lim, lim) && isN(p[1], -lim, lim);
+  const KEYS = ['t', 'x', 'z', 'r', 'w', 'd', 'y', 'floors', 'outer', 'walls', 'stairs', 'landings', 'holes', 'roof', 'floor', 'name', 'flat'];
+  for (const k of Object.keys(o)) if (!KEYS.includes(k)) W.push(Q + `.${k}: unbekannt, wird ignoriert`);
+  if (!isN(o.w, 2, 200) || !isN(o.d, 2, 200)) { E.push(Q + ': w und d (Außenmaße) 2–200 m'); return; }
+  const hw = o.w / 2, hd = o.d / 2, lim = Math.max(hw, hd) + 0.01;
+  if (o.r != null && !(Number.isInteger(o.r) && o.r >= 0 && o.r <= 3)) E.push(Q + '.r: Vierteldrehung 0–3');
+  if (isN(o.x, -half, half) && isN(o.z, -half, half) && (Math.abs(o.x) + Math.max(hw, hd) > half - 1 || Math.abs(o.z) + Math.max(hw, hd) > half - 1)) E.push(Q + ': Gebäude ragt über den Kartenrand');
+  if (!Array.isArray(o.floors) || !o.floors.length || o.floors.length > 12 || o.floors.some(f => !isN(f, 2.2, 8))) { E.push(Q + '.floors: Liste der Geschosshöhen von unten, 1–12 Einträge, je 2,2–8 m'); return; }
+  const nf = o.floors.length, fOk = f => Number.isInteger(f) && f >= 0 && f < nf, inL = (x, z) => Math.abs(x) <= hw + 0.01 && Math.abs(z) <= hd + 0.01;
+  const tot = o.floors.reduce((a, b) => a + b, 0);
+  if (o.y != null && !isN(o.y, -500, 4000)) E.push(Q + '.y: Höhe des Erdgeschoss-Fußbodens (Meter, wie das Gelände)');
+  if (o.roof != null && !['flat', 'none'].includes(o.roof)) E.push(Q + '.roof: "flat" oder "none"');
+  if (o.floor != null && !BLD_FLOOR.includes(o.floor)) E.push(Q + '.floor: ' + BLD_FLOOR.join(', '));
+  const ops = (L, q, len, win) => { if (L == null) return; if (!Array.isArray(L) || L.length > 60 || L.some(a => !Array.isArray(a) || a.length < 2 || !isN(a[0], 0, len) || !isN(a[1], 0.5, win ? 6 : 8) || a[0] - a[1] / 2 < -0.01 || a[0] + a[1] / 2 > len + 0.01)) E.push(q + `: Liste [Mitte ab Wandanfang, Breite] innerhalb der Wand (0–${Math.round(len * 100) / 100} m)`); };
+  if (o.outer != null && o.outer !== false) {
+    const U = o.outer;
+    if (typeof U !== 'object') E.push(Q + '.outer: Objekt oder false');
+    else {
+      if (U.th != null && !isN(U.th, 0.1, 1.5)) E.push(Q + '.outer.th: Wandstärke 0,1–1,5 m');
+      if (U.s != null && !BLD_WALL.includes(U.s)) E.push(Q + '.outer.s: ' + BLD_WALL.join(', '));
+      if (U.win != null && !(U.win === 0 || isN(U.win, 1.5, 20))) E.push(Q + '.outer.win: Fensterabstand 1,5–20 m oder 0 (keine Fenster)');
+      if (U.entrances != null && (!Array.isArray(U.entrances) || U.entrances.some(e => !Array.isArray(e) || e.length < 3 || !BLD_SIDES[e[0]] || !isN(e[1], 0, ['n', 's'].includes(e[0]) ? o.w : o.d) || !isN(e[2], 0.8, 8)))) E.push(Q + '.outer.entrances: Liste ["n"|"e"|"s"|"w", Mitte ab der Ecke bei −x bzw. −z, Breite 0,8–8]');
+    }
+  }
+  if (o.walls != null) {
+    if (!Array.isArray(o.walls) || o.walls.length > 400) E.push(Q + '.walls: Liste mit bis zu 400 Wänden');
+    else o.walls.forEach((w, i) => {
+      const q = Q + `.walls[${i}]`;
+      if (!w || typeof w !== 'object' || !p2(w.a, lim) || !p2(w.b, lim) || !inL(w.a[0], w.a[1]) || !inL(w.b[0], w.b[1])) { E.push(q + ': a und b = [x, z] im Gebäude (Mitte = 0, 0)'); return; }
+      if (Math.abs(w.a[0] - w.b[0]) > 0.01 && Math.abs(w.a[1] - w.b[1]) > 0.01) { E.push(q + ': Wände nur parallel zu den Gebäudeseiten (a und b gleiches x oder gleiches z)'); return; }
+      const len = Math.hypot(w.b[0] - w.a[0], w.b[1] - w.a[1]); if (len < 0.2) E.push(q + ': zu kurz');
+      if (w.f != null && w.f !== 'all' && !fOk(w.f) && !(Array.isArray(w.f) && w.f.length === 2 && fOk(w.f[0]) && fOk(w.f[1]) && w.f[0] <= w.f[1])) E.push(q + `.f: Geschoss 0–${nf - 1}, [von, bis] oder "all"`);
+      if (w.th != null && !isN(w.th, 0.05, 1.5)) E.push(q + '.th: 0,05–1,5 m');
+      if (w.s != null && !BLD_WALL.includes(w.s)) E.push(q + '.s: ' + BLD_WALL.join(', '));
+      ops(w.doors, q + '.doors', len); ops(w.win, q + '.win', len, true);
+    });
+  }
+  const yR = v => isN(v, -0.01, tot + 0.01);
+  if (o.stairs != null) {
+    if (!Array.isArray(o.stairs) || o.stairs.length > 40) E.push(Q + '.stairs: Liste mit bis zu 40 Treppenläufen');
+    else o.stairs.forEach((s, i) => {
+      const q = Q + `.stairs[${i}]`;
+      if (!s || typeof s !== 'object' || !isN(s.x, -hw, hw) || !isN(s.z, -hd, hd)) { E.push(q + ': x und z im Gebäude'); return; }
+      if (!isN(s.w, 0.6, 6) || !isN(s.l, 0.8, 30)) E.push(q + ': w (Breite 0,6–6 m) und l (Lauflänge 0,8–30 m)');
+      if (!BLD_SIDES[s.dir]) E.push(q + '.dir: Richtung nach oben "n" (−z), "s" (+z), "e" (+x) oder "w" (−x)');
+      const byF = s.from != null || s.to != null;
+      if (byF ? !(fOk(s.from) && Number.isInteger(s.to) && s.to > s.from && s.to <= nf) : !(yR(s.y0) && yR(s.y1) && s.y1 > s.y0)) E.push(q + `: from/to (Geschosse, to ≤ ${nf} = Dach) oder y0/y1 (Höhe über dem Erdgeschoss-Fußboden, 0–${Math.round(tot * 100) / 100})`);
+      else { const rise = byF ? o.floors.slice(s.from, s.to).reduce((a, b) => a + b, 0) : s.y1 - s.y0; if (isN(s.l, 0.8, 30) && rise / s.l > 1.0) W.push(q + `: sehr steil (${Math.round(rise / s.l * 100)} % – üblich sind 50–65 %)`); }
+    });
+  }
+  if (o.landings != null && (!Array.isArray(o.landings) || o.landings.length > 40 || o.landings.some(p => !p || !isN(p.x, -hw, hw) || !isN(p.z, -hd, hd) || !isN(p.w, 0.5, 20) || !isN(p.d, 0.5, 20) || !yR(p.y)))) E.push(Q + '.landings: Liste { x, z, w, d, y } (Podest, y = Höhe über dem Erdgeschoss-Fußboden)');
+  if (o.holes != null && (!Array.isArray(o.holes) || o.holes.length > 60 || o.holes.some(p => !p || !Number.isInteger(p.f) || p.f < 1 || p.f > nf || !isN(p.x, -hw, hw) || !isN(p.z, -hd, hd) || !isN(p.w, 0.3, 100) || !isN(p.d, 0.3, 100)))) E.push(Q + `.holes: Liste { f (1–${nf}), x, z, w, d } – Deckenöffnung`);
 }
 
 function modValidate(man, files) {
@@ -361,13 +459,14 @@ function modValidate(man, files) {
       const R = m.rules, RP = P + '.rules';
       if (typeof R !== 'object' || Array.isArray(R)) E.push(RP + ': Objekt');
       else {
-        for (const k of Object.keys(R)) if (!['factions', 'teamNames', 'weapons', 'melee', 'grenade', 'grenadeName'].includes(k)) W.push(RP + `.${k}: unbekannt, wird ignoriert`);
+        for (const k of Object.keys(R)) if (!['factions', 'teamNames', 'weapons', 'melee', 'grenade', 'grenadeName', 'race'].includes(k)) W.push(RP + `.${k}: unbekannt, wird ignoriert`);
         if (R.factions != null && !(Array.isArray(R.factions) && R.factions.length === 2 && R.factions.every(f => FACTIONS[f]))) E.push(RP + '.factions: zwei Fraktionen (Team 0, Team 1) aus ' + Object.keys(FACTIONS).join(', '));
         if (R.teamNames != null && !(Array.isArray(R.teamNames) && R.teamNames.length >= 1 && R.teamNames.length <= 24 && R.teamNames.every(q => Array.isArray(q) && q.length === 2 && q.every(t => typeof t === 'string' && t.length >= 1 && t.length <= 24)))) E.push(RP + '.teamNames: 1–24 Paare ["Name Team 0", "Name Team 1"], je 1–24 Zeichen');
         if (R.weapons != null) { if (!Array.isArray(R.weapons) || !R.weapons.length || R.weapons.length > 40) E.push(RP + '.weapons: Liste mit 1–40 Waffen-IDs'); else for (const id of R.weapons) if (!(typeof id === 'string' && (wIds.has(id) || (WEAPONS[id] && (WEAPONS[id].slot === 1 || WEAPONS[id].slot === 2))))) E.push(RP + `.weapons: Waffe "${id}" gibt es weder in dieser Mod noch im Spiel`); }
         if (R.melee != null) { const M = R.melee; if (typeof M !== 'object') E.push(RP + '.melee: Objekt'); else { if (typeof M.name !== 'string' || !M.name || M.name.length > 24) E.push(RP + '.melee.name: 1–24 Zeichen'); if (M.look != null && !['knife', 'shears'].includes(M.look)) E.push(RP + '.melee.look: knife oder shears'); for (const [k, lo, hi] of [['dmg', 10, 200], ['backstab', 10, 300], ['range', 1, 3], ['interval', 0.3, 2]]) if (M[k] != null && !num(M[k], lo, hi)) E.push(RP + `.melee.${k}: ${lo}–${hi}`); } }
         if (R.grenade != null && !['frag', 'apple'].includes(R.grenade)) E.push(RP + '.grenade: frag oder apple');
         if (R.grenadeName != null && !(typeof R.grenadeName === 'string' && R.grenadeName.length <= 24)) E.push(RP + '.grenadeName: bis 24 Zeichen');
+        if (R.race != null) raceValidate(R.race, RP + '.race', E, W, half, id => vIds.has(id) || ground.includes(id), Array.isArray(m.objects) ? m.objects.filter(o => o && o.t === 'road').length : 0); // v36
       }
     }
     if (m.intro != null && !(Array.isArray(m.intro) && m.intro.length === 2 && m.intro.every(x => (typeof x === 'string' && x.length <= 80) || (Array.isArray(x) && x.length >= 1 && x.length <= 2 && x.every(t => typeof t === 'string' && t.length <= 80))))) E.push(P + '.intro: zwei Einträge (Team 0, Team 1), je Text oder [Überschrift, Untertitel], max. 80 Zeichen');
@@ -411,6 +510,7 @@ function modValidate(man, files) {
         }
         if (o.t === 'wallLine') { if (o.s != null && !['stone', 'retaining', 'wood', 'concrete', 'rail', 'palisade'].includes(o.s)) E.push(Q + '.s: stone, retaining, wood, concrete, rail oder palisade'); if (o.side != null && o.side !== 1 && o.side !== -1) E.push(Q + '.side: 1 oder -1'); if (o.h != null && !num(o.h, 0.4, 6)) E.push(Q + '.h: 0,4–6 m'); }
         if (o.t === 'road' && o.mark != null && !['c', 'e', 'ce'].includes(o.mark)) E.push(Q + '.mark: "c" (Mittellinie), "e" (Randlinien) oder "ce"');
+        if (o.t === 'building') buildingValidate(o, Q, E, W, half); // v36
         if (o.t === 'pave') {
           if (!Array.isArray(o.pts) || o.pts.length < 3 || o.pts.length > 400 || o.pts.some(q => !Array.isArray(q) || q.length !== 2 || !inB(q[0], q[1]))) E.push(Q + `.pts: Vieleck aus 3–400 Punkten [x, z] innerhalb ±${half - 0.5}`);
           if (o.s != null && !['asphalt', 'gravel', 'concrete', 'cobble', 'dirt'].includes(o.s)) E.push(Q + '.s: asphalt, gravel, concrete, cobble oder dirt');

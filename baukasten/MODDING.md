@@ -38,6 +38,8 @@ Ohne Dateien geht auch eine einzelne `mod.json` (nur Waffenwerte/Karten ohne eig
 
 Mehrspieler: Es gelten **immer die Mods des Hosts**. Mitspieler laden sie beim Beitritt automatisch herunter und steigen erst in die Runde ein, wenn die Mods bei ihnen aktiv sind. Mods lassen sich nur in der Lobby ändern, nicht während einer Runde. Die **Reihenfolge** der aktiven Mods zählt (sie bestimmt die Waffen-Nummern) – der Host gibt sie vor.
 
+**Updates (ab Spielversion 36):** Mods aus der Galerie aktualisieren sich bei jedem Spieler automatisch – beim Start, bei jeder Rückkehr ins Hauptmenü und alle 5 Minuten (nie während einer Runde; ein Host gibt das Update in der Lobby sofort an alle Mitspieler weiter). Dafür in `mod.json` die **`version` erhöhen** (z. B. `"1.0"` → `"1.1"`) und neu packen: Das Spiel lädt die neue ZIP, prüft die Prüfsumme aus `index.json`, hakt sie statt der alten an und löscht die alte. Auf eine ältere Version wird nie zurückgestellt. Die Galerie liest `index.json` aus dem Zweig `main` – ein Update kommt also erst nach dem Merge bei den Spielern an.
+
 ## 3. mod.json – Kopf
 
 ```json
@@ -340,12 +342,12 @@ Eine Mod-Karte startet immer mit einer **erzeugten Welt** (wie „Zufallskarte�
 | `time`, `weather` | → `referenz/welten.json` (`zeiten`, `wetter`) |
 | `vehicles` | `false` = keine Fahrzeuge erzeugen |
 | `mode` | ab Spielversion 28: Spielmodus, für den die Karte gebaut ist (z. B. `"ctf"`) – wird beim Auswählen der Karte im Menü vorgewählt |
-| `rules` | ab Spielversion 35: eigene Regeln der Karte (Fraktionen, Teamnamen, Waffenliste, Nahkampf, Wurfäpfel) – siehe 6.6 |
+| `rules` | ab Spielversion 35: eigene Regeln der Karte (Fraktionen, Teamnamen, Waffenliste, Nahkampf, Wurfäpfel) – siehe 6.6; ab Spielversion 36 auch ein Rennen (`rules.race`, 6.7) |
 | `intro` | ab Spielversion 28: Startmeldung je Team, z. B. `[["Erobere Kuens!", "Rück über die Straße vor"], ["Verteidige Kuens!", "Der Feind kommt von Osten"]]` (Team 0 = Alliierte, Team 1 = Achse) |
 | `keepGenerated` | `false` = alle erzeugten Objekte (Häuser, Bäume, **Spawns**, Flaggen) weglassen – dann musst du Spawns selbst setzen |
 | `remove` | Kreise `{x, z, r}`: erzeugte Objekte darin entfernen (Platz für eigene Bauten) |
 | `heightmap` | Graustufenbild für das Gelände: weiß = `max`, schwarz = `min` (Meter). Bildoben = Norden (−Z), links = Westen (−X). `mode` `replace` (Standard) ersetzt das Gelände, `add` addiert. Am Kartenrand bleibt ein Wall. Mit Höhenbild am besten `keepGenerated: false` |
-| `objects` | eigene Objekte (6.2 und 6.3) |
+| `objects` | eigene Objekte (6.2 und 6.3), ab Spielversion 36 auch begehbare Gebäude mit Stockwerken (`building`, 6.8) |
 
 ### 6.1 Koordinaten
 
@@ -353,7 +355,7 @@ Eine Mod-Karte startet immer mit einer **erzeugten Welt** (wie „Zufallskarte�
 - Erlaubt: `|x|` und `|z|` kleiner als halbe Kartengröße − 1 (bei `medium` also ±99). Halte 10 m Abstand zum Rand (dort ist der Wall).
 - Team A (Alliierte) spawnt standardmäßig im Westen, Team B (Achse) im Osten. Du kannst die Basen auch nach Norden/Süden legen (`spawnA` im Norden, `spawnB` im Süden oder umgekehrt) – ab Spielversion 24 stellt das Spiel die Start-Fahrzeuge (`spawn`) dann vor diese Basen.
 - **Fairness:** Beide Basen sollten gleich weit von der Mitte bzw. den Zielen entfernt sein und auf gleicher Höhe liegen (keine Basis auf dem Hügel über der anderen). Bei Hängen die Basen quer zum Hang legen.
-- Die Höhe (y) setzt das Spiel selbst auf den Boden. Gebäude ebnen den Boden darunter automatisch ein (`"flat": false` verhindert das).
+- Die Höhe (y) setzt das Spiel selbst auf den Boden. Gebäude (auch `building`, 6.8) ebnen den Boden darunter automatisch ein (`"flat": false` verhindert das).
 
 ### 6.2 Spiel-Objekte
 
@@ -479,13 +481,95 @@ Eine Karte kann mit `rules` einen eigenen Spielstil festlegen – z. B. den **Ap
 | `melee` | ersetzt das Kampfmesser: `name`, `look` (`knife` oder `shears` = Astschere), `dmg` 10–200, `backstab` 10–300, `range` 1–3 m, `interval` 0,3–2 s |
 | `grenade` | `apple` = Wurfäpfel statt Splittergranaten (platzen beim Aufprall, kleiner Radius, kein Feuer), `grenadeName` = Name in der Abschussliste |
 
+Ab Spielversion 36 zeigt das Spiel auf Karten mit `"grenade": "apple"` am Rundenende eine **Ernte-Statistik**: Ernte je Team (Summe der Treffer) und Spaßtitel – 🍎 Erntekönig (meiste Treffer), 🥧 Apfelmus-Magnet (am öftesten getroffen, ab 3), 🛡 Unverwüstlich (bestes Verhältnis, ab 3 Treffern). Bei Gleichstand gibt es den Titel nicht. Die Titel sind nur Anzeige und bringen keine Vorteile; alle Mitspieler sehen dieselben.
+
 Zusätzliche Waffenfelder (Abschnitt 4): `"mapOnly": true` = Waffe nur auf Karten wählbar, deren `rules.weapons` sie nennen; `"splat": true` (nur Waffen mit Geschoss) = Apfelmus-Spritzer statt Explosion – kein Feuer, kein Krater, keine Glas- und Wandschäden. Neue Baukasten-Materialien für Waffen: `apfelRot`, `apfelGruen`, `apfelGelb`, `pvc` (orangefarbenes Kunststoffrohr), `griffRot`, `gummi`.
+
+### 6.7 Rennen (ab Spielversion 36)
+
+Eine Karte mit `rules.race` ist immer ein **Rennen** – egal, welcher Modus im Menü gewählt ist. Ablauf: Fahrzeug wählen und tunen (25 s), Startaufstellung, Startampel (3 rote Lichter, dann grün), Checkpoints, Zeit am Bildschirm, Ergebnisliste im Ziel. Nur Spieler fahren (keine Bots), Fahrzeuge der Karte (`vehicle`) bleiben im Rennen weg.
+
+```json
+"rules": {
+  "race": {
+    "start":  { "x": 0, "z": 206, "w": 10, "yaw": 0 },
+    "finish": { "x": -59.5, "z": -198.5, "w": 10 },
+    "checkpoints": "auto",
+    "vehicles": ["dreirad", "roller", "kompakt", "grosstraktor"],
+    "noExit": true, "bots": false, "laps": 1,
+    "tuning": { "engine": [0, 3], "brakes": [0, 3], "tires": [0, 3], "weight": [0, 2] },
+    "bonus": { "n": 8, "look": "apple" },
+    "limit": 10, "resetPenalty": 3
+  }
+}
+```
+
+| Feld | Bedeutung |
+|---|---|
+| `start` | **Pflicht.** Startlinie: Mitte `x`/`z`, Breite `w` (2–60 m, Standard 10), `yaw` = Fahrtrichtung in Grad wie `ry` bei Props (0 = Norden/−Z, 90 = Westen/−X, 180 = Süden/+Z, −90 = Osten/+X). Die Startaufstellung steht dahinter: je Reihe 2 Fahrzeuge, 7 m Abstand |
+| `finish` | **Pflicht.** Ziel: `x`, `z`, `w` (Ziel zählt im Umkreis `w`/2 + 1,5 m) |
+| `checkpoints` | `"auto"` (Standard) = das Spiel setzt Checkpoints in jede Kehre der Strecke und füllt lange Geraden auf (höchstens 300 m Abstand); `false` = keine; oder eine Liste mit bis zu 40 `{ "x", "z", "w" }` in Fahrreihenfolge |
+| `road` | welche Straße die Strecke ist: Nummer des `road`-Objekts (0 = erstes). Ohne Angabe nimmt das Spiel die Straße, die am nächsten am Start liegt (höchstens 40 m entfernt); ihre Richtung dreht es selbst passend |
+| `vehicles` | 1–8 Fahrzeuge zur Wahl: `id` aus `vehicles` dieser Mod (ohne Vorsilbe) oder Bodenfahrzeuge des Spiels (→ `referenz/fahrzeuge.json`). Jeder Fahrer bekommt sein eigenes Fahrzeug |
+| `noExit` | `true` (Standard) = Aussteigen ist gesperrt, solange das Rennen läuft |
+| `bots` | nur `false` – Bots fahren (noch) keine Rennen |
+| `laps` | Runden 1–10 (Standard 1). Bei mehreren Runden Start und Ziel an dieselbe Stelle legen |
+| `tuning` | höchste Stufe je Teil, `[0, n]` mit n 0–5: `engine` (+5 % Spitze und Beschleunigung je Stufe), `brakes` (+8 % Bremskraft), `tires` (+5 % Lenkung, weniger Rutschen bei Nässe), `weight` (+4 % Beschleunigung). `false` oder fehlend = kein Tuning |
+| `handicap` | `true` = Vorgabe-Start: schnellere Fahrzeuge starten später (geschätzt aus Länge der Strecke, Spitze und Beschleunigung), gewertet wird die Ankunft |
+| `bonus` | `{ "n": 0–30, "look": "apple" oder "edelweiss" }`: Bonus-Äpfel bzw. Edelweiß am Straßenrand, je +1 Tuning-Punkt |
+| `limit` | Zeitlimit 2–30 Minuten (Standard 10); danach endet das Rennen mit allen, die im Ziel sind |
+| `resetPenalty` | Strafsekunden für das Zurücksetzen mit der Nachladen-Taste (0–15, Standard 3) |
+| `collide` | `true` = Fahrzeuge stoßen zusammen. Standard `false`: sie fahren durcheinander hindurch (kein Abdrängen, kein Stau am Start) |
+
+**So läuft ein Rennen**
+- **Checkpoints:** Fahnen-Tore, das nächste leuchtet. Wer einen auslässt, wird an den ersten ausgelassenen zurückgesetzt. Mit der **Nachladen-Taste** (R, am Handy Tippen auf die Zeit) setzt man sich zurück auf die Straße zwischen dem letzten und dem nächsten Checkpoint (+`resetPenalty` Sekunden, höchstens alle 2,5 s).
+- **Keine Schäden** an Fahrzeugen im Rennen, Unfälle beenden kein Rennen.
+- **Tuning-Punkte** liegen im Browser jedes Spielers (Start mit 2). Eine Stufe *n* kostet *n* Punkte. Punkte gibt es fürs Ankommen (+2), Platz 1–3 ab zwei Fahrern im Ziel (+3/+2/+1), Klassensieg (+1, ab zwei Fahrern desselben Fahrzeugs), neue Bestzeit (+1), sauber gefahren ohne Zurücksetzen (+1) und je Bonus (+1).
+- **Gedeckelt:** Tuning macht ein Fahrzeug nie schneller als das schnellste Fahrzeug der Liste ohne Tuning (der Traktor bleibt hinter dem Kompaktwagen). Bei Regen und Schnee greifen Bremsen und Lenkung schlechter.
+- **Bestzeiten und Geist:** Das Spiel merkt sich die Bestzeit je Karte und Fahrzeug und zeigt sie in der Fahrzeugwahl; dort lässt sich auch ein durchsichtiger **Geist** der eigenen Bestfahrt einschalten.
+- **Ergebnis:** Platz, Fahrzeug (mit Tuning), Zeit inkl. Strafe, Titel 👑 Kehrenkönig (Sieger), Klassensieg, Sauber gefahren, Nachzügler; bei mehreren Fahrzeugklassen eine Klassenwertung.
+- **Mehrspieler:** Es gelten die Regeln der Karte des Gastgebers; er rechnet Checkpoints, Zeiten und Strafen. Wer später kommt, steigt in der Startaufstellung ein (Start 3 s nach der Wahl). Beim Verlassen der Karte gelten wieder die normalen Regeln.
+- Fürs Rennen braucht die Karte eine Straße (`road`, am besten mit Höhenprofil `[x, z, Höhe]`, 6.5) vom Start zum Ziel. Start nicht in eine Kurve legen, 15 m hinter dem Start frei lassen (Startaufstellung).
+
+### 6.8 Gebäude mit Stockwerken (ab Spielversion 36)
+
+`building` baut ein begehbares Gebäude aus Daten: Böden und Decken mit Kollision, Außen- und Innenwände mit Türen und Fenstern, Treppen (tragen Spieler und Bots), Podeste und Deckenöffnungen. Gedacht für Schulen, Ämter, Hallen und Ähnliches, wenn ein OBJ-Prop (6.3) nicht reicht, weil man hinein und nach oben soll.
+
+```json
+{ "t": "building", "x": 0, "z": 0, "r": 0, "w": 30, "d": 14, "floors": [3.6, 3.4, 3.4],
+  "outer": { "th": 0.35, "s": "plasterWhite", "win": 3.2, "entrances": [["s", 8, 2.4]] },
+  "walls": [ { "f": "all", "a": [0, -7], "b": [0, 7], "th": 0.15, "doors": [[7, 1.2]] } ],
+  "stairs": [ { "x": 12, "z": 2, "w": 1.6, "l": 6, "dir": "n", "from": 0, "to": 1 },
+              { "x": 10, "z": 2, "w": 1.6, "l": 6, "dir": "s", "from": 1, "to": 2 } ] }
+```
+
+| Feld | Bedeutung |
+|---|---|
+| `x`, `z`, `r` | Mitte des Gebäudes und Vierteldrehung 0–3. **Alle Maße darunter sind lokal**: Mitte = 0/0, bei `r` 0 ist lokal −z = Norden. Das Gelände darunter wird eingeebnet (`"flat": false` verhindert das) |
+| `w`, `d` | Außenmaße in x bzw. z (2–200 m) |
+| `floors` | Geschosshöhen von unten (Fußboden bis Fußboden), 1–12 Einträge, je 2,2–8 m. Geschoss 0 = Erdgeschoss |
+| `y` | Höhe des Erdgeschoss-Fußbodens (Meter, wie das Gelände). Ohne Angabe: höchster Geländepunkt unter dem Gebäude + 0,15 m |
+| `outer` | Außenwände: `th` Stärke (0,1–1,5, Standard 0,35), `s` Material (Standard `plasterWhite`), `win` Fensterabstand 1,5–20 m (0 = keine Fenster, Standard 3), `entrances` = Eingänge im Erdgeschoss `["n"/"s"/"e"/"w", Lage, Breite]` – Lage = Mitte in Metern von der Ecke bei −x (Seiten n/s) bzw. −z (Seiten e/w), Breite 0,8–8 m. `false` = keine Außenwände |
+| `walls` | Innenwände (bis 400): `a`, `b` = Endpunkte `[x, z]`, **nur parallel zu den Gebäudeseiten**; `f` = Geschoss, `[von, bis]` oder `"all"` (Standard: alle); `th` Stärke (Standard 0,15); `s` Material (Standard `plaster`); `doors` und `win` = Liste `[Mitte ab a in Metern, Breite]` (Tür 2,15 m hoch, Fenster ab 0,9 m Brüstung, 1,45 m hoch) |
+| `stairs` | Treppenläufe (bis 40): `x`, `z` = Mitte des Laufs, `w` Breite 0,6–6 m, `l` Lauflänge 0,8–30 m, `dir` = Richtung **nach oben** (`n` −z, `s` +z, `e` +x, `w` −x), `from`/`to` = von Geschoss bis Geschoss (`to` = Anzahl Geschosse = aufs Dach) oder `y0`/`y1` = Höhe über dem Erdgeschoss-Fußboden (für halbe Läufe mit Podest). Über jedem Lauf ist die Decke automatisch offen |
+| `landings` | Podeste `{ "x", "z", "w", "d", "y" }` (y wie bei `y0`) – Decke darüber ebenfalls automatisch offen |
+| `holes` | zusätzliche Deckenöffnungen `{ "f", "x", "z", "w", "d" }` (Lufträume, Galerien): `f` = Decke unter Geschoss f (1 … Anzahl Geschosse) |
+| `roof` | `"flat"` (Standard, begehbares Flachdach mit Brüstung) oder `"none"` |
+| `floor` | Bodenbelag `concrete` (Standard), `planks`, `stone` |
+| `name` | frei, nur für dich (wird nicht angezeigt) |
+
+Materialien (`s`): `plasterWhite`, `plaster`, `plasterGrey`, `plasterSand`, `brick`, `concrete`, `stone`, `planks`. Fenster sind verglast: man läuft nicht hindurch, Kugeln und Blicke gehen durch.
+
+- **Treppen bequem halten:** Steigung (Höhe ÷ Lauflänge) 50–65 %, z. B. 3,4 m Geschoss → 6 m Lauf. Über 100 % warnt das Prüfwerkzeug. Breite mindestens 1,2 m, damit Bots aneinander vorbeikommen.
+- **Bots** finden im Erdgeschoss ihren Weg und werden von Treppen getragen, planen ihre Wege aber (noch) nur auf Bodenhöhe: obere Geschosse erreichen sie nur zufällig. Für Spielziele (Fahnen, Bomben) daher das Erdgeschoss nehmen.
+- Wände nicht schräg, keine Rundungen; für ein schräg stehendes Haus das ganze Gebäude mit `r` drehen. Mehrere Gebäude nebeneinander sind kein Problem.
+- Echte Gebäude (z. B. eine Schule) nur mit Grundrissen und Höhen, die der Vorschlag mitbringt – fehlen sie: `rueckfrage`. **Keine Namen von echten Personen** (Lehrer, Schüler, Angestellte) an Türen, Schildern oder in Texten.
 
 ## 7. Grenzen & Sicherheit
 
 - Mods enthalten **nur Daten** (JSON, OBJ, Bilder) – kein Programmcode. Das hält Mitspieler sicher.
 - Max. 64 Waffen und 32 Karten je Mod, 16 aktive Mods, 6000 Objekte je Karte (bis Spielversion 26: 3000), 64 MB je ZIP.
-- Flugzeuge, Boote, neue Spielmodi, Soundeffekte oder Skripte gehen (noch) nicht. Fahrzeuge nur auf Basis vorhandener Bodenfahrzeuge (Fahrverhalten, Sitze, Bordwaffen kommen von der Basis).
+- Flugzeuge, Boote, eigene Spielmodi, Soundeffekte oder Skripte gehen (noch) nicht. Ab Spielversion 36 gibt es Rennen über `rules.race` (6.7) – das ist kein eigener Modus, sondern eine Karten-Regel. Fahrzeuge nur auf Basis vorhandener Bodenfahrzeuge (Fahrverhalten, Sitze, Bordwaffen kommen von der Basis).
 
 ## 8. Fehlersuche
 

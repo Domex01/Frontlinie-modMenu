@@ -1321,8 +1321,239 @@
           },
           "rules": {
             "type": "object",
-            "description": "v35: Karten-Regeln (factions, teamNames, weapons, melee, grenade, grenadeName)",
+            "description": "v35/v36: Karten-Regeln (factions, teamNames, weapons, melee, grenade, grenadeName, race)",
             "properties": {
+              "race": {
+                "type": "object",
+                "description": "v36: Rennen – Start, Ziel, Checkpoints, Fahrzeugwahl, Tuning (MODDING.md 6.7)",
+                "required": [
+                  "start",
+                  "finish",
+                  "vehicles"
+                ],
+                "properties": {
+                  "start": {
+                    "type": "object",
+                    "required": [
+                      "x",
+                      "z"
+                    ],
+                    "properties": {
+                      "x": {
+                        "type": "number"
+                      },
+                      "z": {
+                        "type": "number"
+                      },
+                      "w": {
+                        "type": "number",
+                        "minimum": 2,
+                        "maximum": 60
+                      },
+                      "yaw": {
+                        "type": "number",
+                        "minimum": -360,
+                        "maximum": 360,
+                        "description": "Fahrtrichtung in Grad wie ry (0 = −Z/Norden); ohne: Richtung der Straße"
+                      }
+                    }
+                  },
+                  "finish": {
+                    "type": "object",
+                    "required": [
+                      "x",
+                      "z"
+                    ],
+                    "properties": {
+                      "x": {
+                        "type": "number"
+                      },
+                      "z": {
+                        "type": "number"
+                      },
+                      "w": {
+                        "type": "number",
+                        "minimum": 2,
+                        "maximum": 60
+                      }
+                    }
+                  },
+                  "checkpoints": {
+                    "oneOf": [
+                      {
+                        "enum": [
+                          "auto",
+                          false
+                        ]
+                      },
+                      {
+                        "type": "array",
+                        "maxItems": 40,
+                        "items": {
+                          "type": "object",
+                          "required": [
+                            "x",
+                            "z"
+                          ],
+                          "properties": {
+                            "x": {
+                              "type": "number"
+                            },
+                            "z": {
+                              "type": "number"
+                            },
+                            "w": {
+                              "type": "number",
+                              "minimum": 2,
+                              "maximum": 60
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "road": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Nummer des road-Objekts, das die Strecke ist (sonst die Straße am Start)"
+                  },
+                  "vehicles": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 8,
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "noExit": {
+                    "type": "boolean"
+                  },
+                  "bots": {
+                    "enum": [
+                      false
+                    ]
+                  },
+                  "laps": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 10
+                  },
+                  "tuning": {
+                    "oneOf": [
+                      {
+                        "enum": [
+                          false
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "engine": {
+                            "type": "array",
+                            "minItems": 2,
+                            "maxItems": 2,
+                            "items": [
+                              {
+                                "enum": [
+                                  0
+                                ]
+                              },
+                              {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 5
+                              }
+                            ]
+                          },
+                          "brakes": {
+                            "type": "array",
+                            "minItems": 2,
+                            "maxItems": 2,
+                            "items": [
+                              {
+                                "enum": [
+                                  0
+                                ]
+                              },
+                              {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 5
+                              }
+                            ]
+                          },
+                          "tires": {
+                            "type": "array",
+                            "minItems": 2,
+                            "maxItems": 2,
+                            "items": [
+                              {
+                                "enum": [
+                                  0
+                                ]
+                              },
+                              {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 5
+                              }
+                            ]
+                          },
+                          "weight": {
+                            "type": "array",
+                            "minItems": 2,
+                            "maxItems": 2,
+                            "items": [
+                              {
+                                "enum": [
+                                  0
+                                ]
+                              },
+                              {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 5
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "handicap": {
+                    "type": "boolean"
+                  },
+                  "collide": {
+                    "type": "boolean"
+                  },
+                  "bonus": {
+                    "type": "object",
+                    "properties": {
+                      "n": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 30
+                      },
+                      "look": {
+                        "enum": [
+                          "apple",
+                          "edelweiss"
+                        ]
+                      }
+                    }
+                  },
+                  "limit": {
+                    "type": "number",
+                    "minimum": 2,
+                    "maximum": 30
+                  },
+                  "resetPenalty": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 15
+                  }
+                }
+              },
               "factions": {
                 "type": "array",
                 "minItems": 2,
@@ -1606,6 +1837,7 @@
                     "stream",
                     "wallLine",
                     "scatter",
+                    "building",
                     "prop"
                   ]
                 },
@@ -1722,6 +1954,217 @@
                 },
                 "park": {
                   "type": "boolean"
+                },
+                "floors": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 12,
+                  "items": {
+                    "type": "number",
+                    "minimum": 2.2,
+                    "maximum": 8
+                  },
+                  "description": "building: Geschosshöhen von unten (m)"
+                },
+                "y": {
+                  "type": "number",
+                  "description": "building: Höhe des Erdgeschoss-Fußbodens"
+                },
+                "outer": {
+                  "oneOf": [
+                    {
+                      "enum": [
+                        false
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "th": {
+                          "type": "number"
+                        },
+                        "s": {
+                          "enum": [
+                            "plasterWhite",
+                            "plaster",
+                            "plasterGrey",
+                            "plasterSand",
+                            "brick",
+                            "concrete",
+                            "stone",
+                            "planks"
+                          ]
+                        },
+                        "win": {
+                          "type": "number"
+                        },
+                        "entrances": {
+                          "type": "array",
+                          "items": {
+                            "type": "array",
+                            "minItems": 3,
+                            "maxItems": 3
+                          }
+                        }
+                      }
+                    }
+                  ]
+                },
+                "walls": {
+                  "type": "array",
+                  "maxItems": 400,
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "a",
+                      "b"
+                    ],
+                    "properties": {
+                      "a": {
+                        "type": "array",
+                        "minItems": 2,
+                        "maxItems": 2,
+                        "items": {
+                          "type": "number"
+                        }
+                      },
+                      "b": {
+                        "type": "array",
+                        "minItems": 2,
+                        "maxItems": 2,
+                        "items": {
+                          "type": "number"
+                        }
+                      },
+                      "f": {},
+                      "th": {
+                        "type": "number"
+                      },
+                      "s": {
+                        "enum": [
+                          "plasterWhite",
+                          "plaster",
+                          "plasterGrey",
+                          "plasterSand",
+                          "brick",
+                          "concrete",
+                          "stone",
+                          "planks"
+                        ]
+                      },
+                      "doors": {
+                        "type": "array",
+                        "items": {
+                          "type": "array",
+                          "minItems": 2,
+                          "maxItems": 2,
+                          "items": {
+                            "type": "number"
+                          }
+                        }
+                      },
+                      "win": {
+                        "type": "array",
+                        "items": {
+                          "type": "array",
+                          "minItems": 2,
+                          "maxItems": 2,
+                          "items": {
+                            "type": "number"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "stairs": {
+                  "type": "array",
+                  "maxItems": 40,
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "x",
+                      "z",
+                      "w",
+                      "l",
+                      "dir"
+                    ],
+                    "properties": {
+                      "x": {
+                        "type": "number"
+                      },
+                      "z": {
+                        "type": "number"
+                      },
+                      "w": {
+                        "type": "number"
+                      },
+                      "l": {
+                        "type": "number"
+                      },
+                      "dir": {
+                        "enum": [
+                          "n",
+                          "e",
+                          "s",
+                          "w"
+                        ]
+                      },
+                      "from": {
+                        "type": "integer"
+                      },
+                      "to": {
+                        "type": "integer"
+                      },
+                      "y0": {
+                        "type": "number"
+                      },
+                      "y1": {
+                        "type": "number"
+                      }
+                    }
+                  }
+                },
+                "landings": {
+                  "type": "array",
+                  "maxItems": 40,
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "x",
+                      "z",
+                      "w",
+                      "d",
+                      "y"
+                    ]
+                  }
+                },
+                "holes": {
+                  "type": "array",
+                  "maxItems": 60,
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "f",
+                      "x",
+                      "z",
+                      "w",
+                      "d"
+                    ]
+                  }
+                },
+                "roof": {
+                  "enum": [
+                    "flat",
+                    "none"
+                  ]
+                },
+                "floor": {
+                  "enum": [
+                    "concrete",
+                    "planks",
+                    "stone"
+                  ]
                 }
               }
             }
