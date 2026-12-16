@@ -2,6 +2,22 @@
   "format": 1,
   "mods": [
     {
+      "id": "apfelkrieg",
+      "name": "Apfelkrieg",
+      "version": "1.0",
+      "author": "Dominik & Claude",
+      "description": "Obstbauern gegen Obstbauern: Jede Runde kämpfen zwei Apfelsorten gegeneinander (z. B. Team Gala gegen Team Granny Smith). Beide Teams haben eine Burg aus grünen Großkisten unter dem Hagelnetz, dazwischen Spindel-Apfelanlagen, Feldweg und Waal. Waffen: Apfelschleuder, Apfelwerfer (Apfelmus statt Explosion), Astschere statt Messer, Wurfäpfel statt Granaten; Obstbauern mit Schurz, Kappe und Arbeitshandschuhen. Team Deathmatch oder Capture the Flag. Braucht Spielversion 35.",
+      "file": "mods/apfelkrieg/apfelkrieg-1.0.zip",
+      "size": 647054,
+      "sha256": "d2062198c866f0e2df4d920590e75ff611ef79625660fcdb510241ffc8e8ea3a",
+      "weapons": 2,
+      "maps": 1,
+      "props": 9,
+      "suggestion": null,
+      "created": "2026-12-13T16:17:39.401Z",
+      "updated": "2026-12-13T16:17:39.408Z"
+    },
+    {
       "id": "kuens-nachbau",
       "name": "Kuens – Nachbau",
       "version": "1.6",
@@ -274,5 +290,5 @@
       "updated": "2026-12-09T21:30:57.009Z"
     }
   ],
-  "updated": "2026-12-12T10:09:15.551Z"
+  "updated": "2026-12-13T16:17:39.408Z"
 }

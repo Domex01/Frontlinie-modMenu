@@ -116,6 +116,12 @@
     "leather",
     "metal",
     "dark",
-    "wood"
+    "wood",
+    "apfelRot",
+    "apfelGruen",
+    "apfelGelb",
+    "pvc",
+    "griffRot",
+    "gummi"
   ]
 }
