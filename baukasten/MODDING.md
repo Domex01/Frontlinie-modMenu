@@ -340,6 +340,7 @@ Eine Mod-Karte startet immer mit einer **erzeugten Welt** (wie „Zufallskarte�
 | `time`, `weather` | → `referenz/welten.json` (`zeiten`, `wetter`) |
 | `vehicles` | `false` = keine Fahrzeuge erzeugen |
 | `mode` | ab Spielversion 28: Spielmodus, für den die Karte gebaut ist (z. B. `"ctf"`) – wird beim Auswählen der Karte im Menü vorgewählt |
+| `rules` | ab Spielversion 35: eigene Regeln der Karte (Fraktionen, Teamnamen, Waffenliste, Nahkampf, Wurfäpfel) – siehe 6.6 |
 | `intro` | ab Spielversion 28: Startmeldung je Team, z. B. `[["Erobere Kuens!", "Rück über die Straße vor"], ["Verteidige Kuens!", "Der Feind kommt von Osten"]]` (Team 0 = Alliierte, Team 1 = Achse) |
 | `keepGenerated` | `false` = alle erzeugten Objekte (Häuser, Bäume, **Spawns**, Flaggen) weglassen – dann musst du Spawns selbst setzen |
 | `remove` | Kreise `{x, z, r}`: erzeugte Objekte darin entfernen (Platz für eigene Bauten) |
@@ -380,6 +381,7 @@ Typen und übliche Felder stehen in `referenz/objekte.json` (`editorPalette`, ge
 | `ry` | Drehung in Grad (frei, nicht nur Vierteldrehungen) |
 | `size` | Größe in Metern (längste Seite), Standard = `size` des Props |
 | `collide` | überschreibt `collide` des Props |
+| `foot` | ab Spielversion 34: genaue Grundfläche für die Kollision, 3–64 Punkte `[dx, dz]` in Metern relativ zu `x`/`z` (Welt-Achsen, nicht gedreht). Ohne `foot` ist die Kollision ein Quader bzw. ein 2-m-Raster um das ganze Modell (inkl. Dachüberstand) – bei Häusern mit schmalen Gassen dazwischen besser `foot` angeben, sonst sind Lücken für Spieler, Bots und Zombies zu |
 | `conform` | ab Spielversion 27: `true` = jede Ecke folgt dem Gelände (für Wege, Mauern, Zäune auf Hängen) |
 | `dy` | Höhe über dem Boden in Metern (z. B. negativ zum Eingraben) |
 
@@ -413,6 +415,7 @@ Der Modus **Zombies** läuft auf jeder Karte: Ohne eigene Punkte starten die Spi
 - Gibt es zWall- bzw. zBox-Punkte, ersetzen sie die Standard-Kaufstellen. Fehlt `zSpawn`, kommen die Zombies vom Rand.
 - Kaufstellen nicht in Häuser oder Wände setzen, mindestens 2 m Platz davor lassen. Zombie-Austritte mindestens 25 m von zPlayer entfernt.
 - Türen und Barrikaden sitzen in einer **Lücke einer Mauer** (`wall`, `h` ≥ 2,4), die Vierteldrehung `r` wie die Mauer. Die Lücke mindestens **3 m** breit lassen – schmaler finden die Zombies im 1-m-Wegraster keinen Weg hindurch.
+- **Ab Spielversion 34:** `zWall`, `zBox`, `zDoor` und `zBarricade` nehmen statt `r` auch `ry` = freie Drehung in Grad (wie bei Props). So passen Türen und Barrikaden in schräge Lücken zwischen echten Häusern; am Hang folgen Bretter, Riegel und Pfosten dem Gelände. Für die Abgrenzung eignet sich `wallLine` mit `s: "palisade"` (Bretterwand, 2,6 m, siehe 6.5).
 - Zone 0 ist immer offen. Jede Zone mit zSpawn braucht eine zDoor, die sie öffnet (sonst warnt das Prüfwerkzeug).
 - Fairness: Wandwaffen in der Nähe des Starts günstig (500–1000), starke Waffen weiter weg und teurer.
 
@@ -445,6 +448,7 @@ Für Karten nach echten Höhen- und Kartendaten (z. B. Geländemodell der Provin
 | `road` + `mark` | ab Spielversion 29: Fahrbahnmarkierung `"e"` (Randlinien), `"c"` (unterbrochene Mittellinie) oder `"ce"`; `s: "forest"` = Feld-/Forstweg (ab v30 mit Grasstreifen in der Mitte) |
 | `pave` | ab Spielversion 29: befestigte Fläche als Vieleck `pts` (Parkplatz, Hof), folgt dem Gelände; `s` `asphalt`/`gravel`/`concrete`/`cobble`/`dirt`, `park: true` zeichnet Parkbuchten entlang der längsten Kante |
 | `wallLine` + `s: "rail"` | ab Spielversion 29: Leitplanke aus Stahl (Kollision 0,8 m hoch, Kugeln gehen durch) |
+| `wallLine` + `s: "palisade"` | ab Spielversion 34: Bretterwand (Notbarrikade) aus senkrechten Brettern, Standardhöhe 2,6 m, mit zwei Riegeln und Streben auf der Seite `side` (1 oder −1, links/rechts der Laufrichtung). Kollision wie eine Mauer – ideal, um Zombie-Zonen auf echten Orten abzugrenzen |
 | `scatter` | ab Spielversion 32: Pflanzen streuen. `k` `grass` (hohes Gras), `flowers` (Wiesenblumen), `reed` (Schilf), `thuja` (Thujenhecke), `bush` (Strauch). Linie: entlang `pts` im Band `a`–`b` Meter seitlich (`side` 1/−1 = nur links/rechts, sonst beide), `d` = Stück je Meter. Fläche: `"area": true`, `pts` = Umriss, `d` = Stück je m². `s` Größe 0,3–2. Nie auf Fahrbahnen, in Mauern oder Häusern; höchstens 3000 je Objekt |
 | `orchard` | eine Reihe Spindel-Apfelbäume (Südtiroler Anlage) von `x`/`z` bis `x2`/`z2` mit Betonpfählen und Hagelnetz; `k: "vine"` = Reben am Drahtrahmen. `sp` Baumabstand, `pe` Pfahlabstand, `net` 0/1, `s` Größe. Man läuft hindurch, Kugeln auch |
 
@@ -452,6 +456,30 @@ Für Karten nach echten Höhen- und Kartendaten (z. B. Geländemodell der Provin
 - Viele Reihen sind kein Problem: Bäume werden als Instanzen in 64-m-Kacheln gezeichnet (40 000 Bäume ≈ 550 Zeichenaufrufe).
 - Häuser nach echten Grundrissen: als `props` (je Haus ein OBJ, gedreht mit `ry`), Kollision folgt ab v27 bei schräg stehenden Objekten der gedrehten Grundfläche (2-m-Raster) statt eines großen Quaders.
 - Quellen in `description` nennen, z. B. „Karte: © OpenStreetMap-Mitwirkende (ODbL)“.
+
+### 6.6 Karten-Regeln (ab Spielversion 35)
+
+Eine Karte kann mit `rules` einen eigenen Spielstil festlegen – z. B. den **Apfelkrieg**: Obstbauern statt Soldaten, zwei Apfelsorten als Teams, nur Ernte-Werkzeug als Waffen.
+
+```json
+"rules": {
+  "factions": ["bauer_r", "bauer_g"],
+  "teamNames": [["Gala", "Granny Smith"], ["Braeburn", "Golden Delicious"]],
+  "weapons": ["schleuder", "werfer"],
+  "melee": { "name": "Astschere", "look": "shears", "dmg": 60, "backstab": 150, "range": 1.9 },
+  "grenade": "apple", "grenadeName": "Wurfapfel"
+}
+```
+
+| Feld | Bedeutung |
+|---|---|
+| `factions` | zwei Fraktionen (Team 0, Team 1) → `referenz/fraktionen.json`. `bauer_r` / `bauer_g` = Obstbauern mit rotem bzw. grünem Hemd, blauem Schurz, Kappe und Arbeitshandschuhen |
+| `teamNames` | Paare von Teamnamen; jede Runde wird eines ausgelost und als „Team …“ angezeigt. In `intro` stehen `{A}` (eigenes Team) und `{B}` (Gegner) für die ausgelosten Namen |
+| `weapons` | nur diese Waffen dürfen gewählt werden (Spieler und Bots). IDs der eigenen Mod ohne Vorsilbe oder Spielwaffen → `referenz/waffen.json` |
+| `melee` | ersetzt das Kampfmesser: `name`, `look` (`knife` oder `shears` = Astschere), `dmg` 10–200, `backstab` 10–300, `range` 1–3 m, `interval` 0,3–2 s |
+| `grenade` | `apple` = Wurfäpfel statt Splittergranaten (platzen beim Aufprall, kleiner Radius, kein Feuer), `grenadeName` = Name in der Abschussliste |
+
+Zusätzliche Waffenfelder (Abschnitt 4): `"mapOnly": true` = Waffe nur auf Karten wählbar, deren `rules.weapons` sie nennen; `"splat": true` (nur Waffen mit Geschoss) = Apfelmus-Spritzer statt Explosion – kein Feuer, kein Krater, keine Glas- und Wandschäden. Neue Baukasten-Materialien für Waffen: `apfelRot`, `apfelGruen`, `apfelGelb`, `pvc` (orangefarbenes Kunststoffrohr), `griffRot`, `gummi`.
 
 ## 7. Grenzen & Sicherheit
 

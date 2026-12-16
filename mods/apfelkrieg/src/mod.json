@@ -1,0 +1,3142 @@
+{
+ "format": 2,
+ "id": "apfelkrieg",
+ "name": "Apfelkrieg",
+ "version": "1.0",
+ "author": "Dominik & Claude",
+ "description": "Obstbauern gegen Obstbauern: Jede Runde kämpfen zwei Apfelsorten gegeneinander (z. B. Team Gala gegen Team Granny Smith). Beide Teams haben eine Burg aus grünen Großkisten unter dem Hagelnetz, dazwischen Spindel-Apfelanlagen, Feldweg und Waal. Waffen: Apfelschleuder, Apfelwerfer (Apfelmus statt Explosion), Astschere statt Messer, Wurfäpfel statt Granaten; Obstbauern mit Schurz, Kappe und Arbeitshandschuhen. Team Deathmatch oder Capture the Flag. Braucht Spielversion 35.",
+ "props": [
+  {
+   "id": "kistenwand",
+   "name": "Kistenwand (4 × 2 Großkisten)",
+   "obj": "props/kistenwand.obj",
+   "size": 4.81,
+   "collide": true,
+   "material": "wood",
+   "materials": {
+    "kiste": {
+     "color": "#2f6e3b",
+     "rough": 0.62
+    },
+    "kiste_h": {
+     "color": "#3b8148",
+     "rough": 0.55
+    },
+    "kiste_d": {
+     "color": "#163a20",
+     "rough": 0.8
+    },
+    "apfel_r": {
+     "color": "#b3261c",
+     "rough": 0.45
+    },
+    "apfel_r2": {
+     "color": "#c9452a",
+     "rough": 0.45
+    },
+    "apfel_g": {
+     "color": "#8ab83a",
+     "rough": 0.45
+    },
+    "apfel_y": {
+     "color": "#d8c246",
+     "rough": 0.45
+    },
+    "beton": {
+     "color": "#a4a29a",
+     "rough": 0.95
+    },
+    "netzkappe": {
+     "color": "#2b2b2b",
+     "rough": 0.7
+    },
+    "netz": {
+     "color": "#2c2f33",
+     "rough": 1,
+     "opacity": 0.42
+    },
+    "draht": {
+     "color": "#6a6c6e",
+     "rough": 0.5,
+     "metal": 0.6
+    },
+    "steige": {
+     "texture": "tex/holz.png",
+     "color": "#e0c8a0",
+     "rough": 0.95
+    },
+    "steige_k": {
+     "texture": "tex/holz.png",
+     "color": "#c8a878",
+     "rough": 0.95
+    },
+    "holz": {
+     "texture": "tex/holz.png",
+     "color": "#ffffff",
+     "rough": 0.95
+    },
+    "holz_d": {
+     "texture": "tex/holz.png",
+     "color": "#a08878",
+     "rough": 0.95
+    },
+    "dunkel": {
+     "color": "#1c1a18",
+     "rough": 1
+    },
+    "blech": {
+     "color": "#6e7378",
+     "rough": 0.55,
+     "metal": 0.5
+    },
+    "metall_r": {
+     "color": "#b63b22",
+     "rough": 0.6,
+     "metal": 0.3
+    },
+    "metall_d": {
+     "color": "#2a2a2a",
+     "rough": 0.6,
+     "metal": 0.4
+    },
+    "reifen": {
+     "color": "#1a1a1a",
+     "rough": 0.95
+    }
+   }
+  },
+  {
+   "id": "kistenturm",
+   "name": "Kistenturm (2 × 2 × 3)",
+   "obj": "props/kistenturm.obj",
+   "size": 2.41,
+   "collide": true,
+   "material": "wood",
+   "materials": {
+    "kiste": {
+     "color": "#2f6e3b",
+     "rough": 0.62
+    },
+    "kiste_h": {
+     "color": "#3b8148",
+     "rough": 0.55
+    },
+    "kiste_d": {
+     "color": "#163a20",
+     "rough": 0.8
+    },
+    "apfel_r": {
+     "color": "#b3261c",
+     "rough": 0.45
+    },
+    "apfel_r2": {
+     "color": "#c9452a",
+     "rough": 0.45
+    },
+    "apfel_g": {
+     "color": "#8ab83a",
+     "rough": 0.45
+    },
+    "apfel_y": {
+     "color": "#d8c246",
+     "rough": 0.45
+    },
+    "beton": {
+     "color": "#a4a29a",
+     "rough": 0.95
+    },
+    "netzkappe": {
+     "color": "#2b2b2b",
+     "rough": 0.7
+    },
+    "netz": {
+     "color": "#2c2f33",
+     "rough": 1,
+     "opacity": 0.42
+    },
+    "draht": {
+     "color": "#6a6c6e",
+     "rough": 0.5,
+     "metal": 0.6
+    },
+    "steige": {
+     "texture": "tex/holz.png",
+     "color": "#e0c8a0",
+     "rough": 0.95
+    },
+    "steige_k": {
+     "texture": "tex/holz.png",
+     "color": "#c8a878",
+     "rough": 0.95
+    },
+    "holz": {
+     "texture": "tex/holz.png",
+     "color": "#ffffff",
+     "rough": 0.95
+    },
+    "holz_d": {
+     "texture": "tex/holz.png",
+     "color": "#a08878",
+     "rough": 0.95
+    },
+    "dunkel": {
+     "color": "#1c1a18",
+     "rough": 1
+    },
+    "blech": {
+     "color": "#6e7378",
+     "rough": 0.55,
+     "metal": 0.5
+    },
+    "metall_r": {
+     "color": "#b63b22",
+     "rough": 0.6,
+     "metal": 0.3
+    },
+    "metall_d": {
+     "color": "#2a2a2a",
+     "rough": 0.6,
+     "metal": 0.4
+    },
+    "reifen": {
+     "color": "#1a1a1a",
+     "rough": 0.95
+    }
+   }
+  },
+  {
+   "id": "kistensaeule",
+   "name": "Kistensäule (Tor)",
+   "obj": "props/kistensaeule.obj",
+   "size": 2.285,
+   "collide": true,
+   "material": "wood",
+   "materials": {
+    "kiste": {
+     "color": "#2f6e3b",
+     "rough": 0.62
+    },
+    "kiste_h": {
+     "color": "#3b8148",
+     "rough": 0.55
+    },
+    "kiste_d": {
+     "color": "#163a20",
+     "rough": 0.8
+    },
+    "apfel_r": {
+     "color": "#b3261c",
+     "rough": 0.45
+    },
+    "apfel_r2": {
+     "color": "#c9452a",
+     "rough": 0.45
+    },
+    "apfel_g": {
+     "color": "#8ab83a",
+     "rough": 0.45
+    },
+    "apfel_y": {
+     "color": "#d8c246",
+     "rough": 0.45
+    },
+    "beton": {
+     "color": "#a4a29a",
+     "rough": 0.95
+    },
+    "netzkappe": {
+     "color": "#2b2b2b",
+     "rough": 0.7
+    },
+    "netz": {
+     "color": "#2c2f33",
+     "rough": 1,
+     "opacity": 0.42
+    },
+    "draht": {
+     "color": "#6a6c6e",
+     "rough": 0.5,
+     "metal": 0.6
+    },
+    "steige": {
+     "texture": "tex/holz.png",
+     "color": "#e0c8a0",
+     "rough": 0.95
+    },
+    "steige_k": {
+     "texture": "tex/holz.png",
+     "color": "#c8a878",
+     "rough": 0.95
+    },
+    "holz": {
+     "texture": "tex/holz.png",
+     "color": "#ffffff",
+     "rough": 0.95
+    },
+    "holz_d": {
+     "texture": "tex/holz.png",
+     "color": "#a08878",
+     "rough": 0.95
+    },
+    "dunkel": {
+     "color": "#1c1a18",
+     "rough": 1
+    },
+    "blech": {
+     "color": "#6e7378",
+     "rough": 0.55,
+     "metal": 0.5
+    },
+    "metall_r": {
+     "color": "#b63b22",
+     "rough": 0.6,
+     "metal": 0.3
+    },
+    "metall_d": {
+     "color": "#2a2a2a",
+     "rough": 0.6,
+     "metal": 0.4
+    },
+    "reifen": {
+     "color": "#1a1a1a",
+     "rough": 0.95
+    }
+   }
+  },
+  {
+   "id": "kistenstapel",
+   "name": "Großkisten-Stapel",
+   "obj": "props/kistenstapel.obj",
+   "size": 2.41,
+   "collide": true,
+   "material": "wood",
+   "materials": {
+    "kiste": {
+     "color": "#2f6e3b",
+     "rough": 0.62
+    },
+    "kiste_h": {
+     "color": "#3b8148",
+     "rough": 0.55
+    },
+    "kiste_d": {
+     "color": "#163a20",
+     "rough": 0.8
+    },
+    "apfel_r": {
+     "color": "#b3261c",
+     "rough": 0.45
+    },
+    "apfel_r2": {
+     "color": "#c9452a",
+     "rough": 0.45
+    },
+    "apfel_g": {
+     "color": "#8ab83a",
+     "rough": 0.45
+    },
+    "apfel_y": {
+     "color": "#d8c246",
+     "rough": 0.45
+    },
+    "beton": {
+     "color": "#a4a29a",
+     "rough": 0.95
+    },
+    "netzkappe": {
+     "color": "#2b2b2b",
+     "rough": 0.7
+    },
+    "netz": {
+     "color": "#2c2f33",
+     "rough": 1,
+     "opacity": 0.42
+    },
+    "draht": {
+     "color": "#6a6c6e",
+     "rough": 0.5,
+     "metal": 0.6
+    },
+    "steige": {
+     "texture": "tex/holz.png",
+     "color": "#e0c8a0",
+     "rough": 0.95
+    },
+    "steige_k": {
+     "texture": "tex/holz.png",
+     "color": "#c8a878",
+     "rough": 0.95
+    },
+    "holz": {
+     "texture": "tex/holz.png",
+     "color": "#ffffff",
+     "rough": 0.95
+    },
+    "holz_d": {
+     "texture": "tex/holz.png",
+     "color": "#a08878",
+     "rough": 0.95
+    },
+    "dunkel": {
+     "color": "#1c1a18",
+     "rough": 1
+    },
+    "blech": {
+     "color": "#6e7378",
+     "rough": 0.55,
+     "metal": 0.5
+    },
+    "metall_r": {
+     "color": "#b63b22",
+     "rough": 0.6,
+     "metal": 0.3
+    },
+    "metall_d": {
+     "color": "#2a2a2a",
+     "rough": 0.6,
+     "metal": 0.4
+    },
+    "reifen": {
+     "color": "#1a1a1a",
+     "rough": 0.95
+    }
+   }
+  },
+  {
+   "id": "grosskiste",
+   "name": "Großkiste voll Äpfel",
+   "obj": "props/grosskiste.obj",
+   "size": 1.21,
+   "collide": true,
+   "material": "wood",
+   "materials": {
+    "kiste": {
+     "color": "#2f6e3b",
+     "rough": 0.62
+    },
+    "kiste_h": {
+     "color": "#3b8148",
+     "rough": 0.55
+    },
+    "kiste_d": {
+     "color": "#163a20",
+     "rough": 0.8
+    },
+    "apfel_r": {
+     "color": "#b3261c",
+     "rough": 0.45
+    },
+    "apfel_r2": {
+     "color": "#c9452a",
+     "rough": 0.45
+    },
+    "apfel_g": {
+     "color": "#8ab83a",
+     "rough": 0.45
+    },
+    "apfel_y": {
+     "color": "#d8c246",
+     "rough": 0.45
+    },
+    "beton": {
+     "color": "#a4a29a",
+     "rough": 0.95
+    },
+    "netzkappe": {
+     "color": "#2b2b2b",
+     "rough": 0.7
+    },
+    "netz": {
+     "color": "#2c2f33",
+     "rough": 1,
+     "opacity": 0.42
+    },
+    "draht": {
+     "color": "#6a6c6e",
+     "rough": 0.5,
+     "metal": 0.6
+    },
+    "steige": {
+     "texture": "tex/holz.png",
+     "color": "#e0c8a0",
+     "rough": 0.95
+    },
+    "steige_k": {
+     "texture": "tex/holz.png",
+     "color": "#c8a878",
+     "rough": 0.95
+    },
+    "holz": {
+     "texture": "tex/holz.png",
+     "color": "#ffffff",
+     "rough": 0.95
+    },
+    "holz_d": {
+     "texture": "tex/holz.png",
+     "color": "#a08878",
+     "rough": 0.95
+    },
+    "dunkel": {
+     "color": "#1c1a18",
+     "rough": 1
+    },
+    "blech": {
+     "color": "#6e7378",
+     "rough": 0.55,
+     "metal": 0.5
+    },
+    "metall_r": {
+     "color": "#b63b22",
+     "rough": 0.6,
+     "metal": 0.3
+    },
+    "metall_d": {
+     "color": "#2a2a2a",
+     "rough": 0.6,
+     "metal": 0.4
+    },
+    "reifen": {
+     "color": "#1a1a1a",
+     "rough": 0.95
+    }
+   }
+  },
+  {
+   "id": "netzdach",
+   "name": "Hagelnetz über der Burg",
+   "obj": "props/netzdach.obj",
+   "size": 24.619,
+   "collide": false,
+   "material": "stone",
+   "materials": {
+    "kiste": {
+     "color": "#2f6e3b",
+     "rough": 0.62
+    },
+    "kiste_h": {
+     "color": "#3b8148",
+     "rough": 0.55
+    },
+    "kiste_d": {
+     "color": "#163a20",
+     "rough": 0.8
+    },
+    "apfel_r": {
+     "color": "#b3261c",
+     "rough": 0.45
+    },
+    "apfel_r2": {
+     "color": "#c9452a",
+     "rough": 0.45
+    },
+    "apfel_g": {
+     "color": "#8ab83a",
+     "rough": 0.45
+    },
+    "apfel_y": {
+     "color": "#d8c246",
+     "rough": 0.45
+    },
+    "beton": {
+     "color": "#a4a29a",
+     "rough": 0.95
+    },
+    "netzkappe": {
+     "color": "#2b2b2b",
+     "rough": 0.7
+    },
+    "netz": {
+     "color": "#2c2f33",
+     "rough": 1,
+     "opacity": 0.42
+    },
+    "draht": {
+     "color": "#6a6c6e",
+     "rough": 0.5,
+     "metal": 0.6
+    },
+    "steige": {
+     "texture": "tex/holz.png",
+     "color": "#e0c8a0",
+     "rough": 0.95
+    },
+    "steige_k": {
+     "texture": "tex/holz.png",
+     "color": "#c8a878",
+     "rough": 0.95
+    },
+    "holz": {
+     "texture": "tex/holz.png",
+     "color": "#ffffff",
+     "rough": 0.95
+    },
+    "holz_d": {
+     "texture": "tex/holz.png",
+     "color": "#a08878",
+     "rough": 0.95
+    },
+    "dunkel": {
+     "color": "#1c1a18",
+     "rough": 1
+    },
+    "blech": {
+     "color": "#6e7378",
+     "rough": 0.55,
+     "metal": 0.5
+    },
+    "metall_r": {
+     "color": "#b63b22",
+     "rough": 0.6,
+     "metal": 0.3
+    },
+    "metall_d": {
+     "color": "#2a2a2a",
+     "rough": 0.6,
+     "metal": 0.4
+    },
+    "reifen": {
+     "color": "#1a1a1a",
+     "rough": 0.95
+    }
+   }
+  },
+  {
+   "id": "steigen",
+   "name": "Holzsteigen",
+   "obj": "props/steigen.obj",
+   "size": 1.24,
+   "collide": true,
+   "material": "wood",
+   "materials": {
+    "kiste": {
+     "color": "#2f6e3b",
+     "rough": 0.62
+    },
+    "kiste_h": {
+     "color": "#3b8148",
+     "rough": 0.55
+    },
+    "kiste_d": {
+     "color": "#163a20",
+     "rough": 0.8
+    },
+    "apfel_r": {
+     "color": "#b3261c",
+     "rough": 0.45
+    },
+    "apfel_r2": {
+     "color": "#c9452a",
+     "rough": 0.45
+    },
+    "apfel_g": {
+     "color": "#8ab83a",
+     "rough": 0.45
+    },
+    "apfel_y": {
+     "color": "#d8c246",
+     "rough": 0.45
+    },
+    "beton": {
+     "color": "#a4a29a",
+     "rough": 0.95
+    },
+    "netzkappe": {
+     "color": "#2b2b2b",
+     "rough": 0.7
+    },
+    "netz": {
+     "color": "#2c2f33",
+     "rough": 1,
+     "opacity": 0.42
+    },
+    "draht": {
+     "color": "#6a6c6e",
+     "rough": 0.5,
+     "metal": 0.6
+    },
+    "steige": {
+     "texture": "tex/holz.png",
+     "color": "#e0c8a0",
+     "rough": 0.95
+    },
+    "steige_k": {
+     "texture": "tex/holz.png",
+     "color": "#c8a878",
+     "rough": 0.95
+    },
+    "holz": {
+     "texture": "tex/holz.png",
+     "color": "#ffffff",
+     "rough": 0.95
+    },
+    "holz_d": {
+     "texture": "tex/holz.png",
+     "color": "#a08878",
+     "rough": 0.95
+    },
+    "dunkel": {
+     "color": "#1c1a18",
+     "rough": 1
+    },
+    "blech": {
+     "color": "#6e7378",
+     "rough": 0.55,
+     "metal": 0.5
+    },
+    "metall_r": {
+     "color": "#b63b22",
+     "rough": 0.6,
+     "metal": 0.3
+    },
+    "metall_d": {
+     "color": "#2a2a2a",
+     "rough": 0.6,
+     "metal": 0.4
+    },
+    "reifen": {
+     "color": "#1a1a1a",
+     "rough": 0.95
+    }
+   }
+  },
+  {
+   "id": "anhaenger",
+   "name": "Obstanhänger mit Kisten",
+   "obj": "props/anhaenger.obj",
+   "size": 5.66,
+   "collide": true,
+   "material": "metal",
+   "materials": {
+    "kiste": {
+     "color": "#2f6e3b",
+     "rough": 0.62
+    },
+    "kiste_h": {
+     "color": "#3b8148",
+     "rough": 0.55
+    },
+    "kiste_d": {
+     "color": "#163a20",
+     "rough": 0.8
+    },
+    "apfel_r": {
+     "color": "#b3261c",
+     "rough": 0.45
+    },
+    "apfel_r2": {
+     "color": "#c9452a",
+     "rough": 0.45
+    },
+    "apfel_g": {
+     "color": "#8ab83a",
+     "rough": 0.45
+    },
+    "apfel_y": {
+     "color": "#d8c246",
+     "rough": 0.45
+    },
+    "beton": {
+     "color": "#a4a29a",
+     "rough": 0.95
+    },
+    "netzkappe": {
+     "color": "#2b2b2b",
+     "rough": 0.7
+    },
+    "netz": {
+     "color": "#2c2f33",
+     "rough": 1,
+     "opacity": 0.42
+    },
+    "draht": {
+     "color": "#6a6c6e",
+     "rough": 0.5,
+     "metal": 0.6
+    },
+    "steige": {
+     "texture": "tex/holz.png",
+     "color": "#e0c8a0",
+     "rough": 0.95
+    },
+    "steige_k": {
+     "texture": "tex/holz.png",
+     "color": "#c8a878",
+     "rough": 0.95
+    },
+    "holz": {
+     "texture": "tex/holz.png",
+     "color": "#ffffff",
+     "rough": 0.95
+    },
+    "holz_d": {
+     "texture": "tex/holz.png",
+     "color": "#a08878",
+     "rough": 0.95
+    },
+    "dunkel": {
+     "color": "#1c1a18",
+     "rough": 1
+    },
+    "blech": {
+     "color": "#6e7378",
+     "rough": 0.55,
+     "metal": 0.5
+    },
+    "metall_r": {
+     "color": "#b63b22",
+     "rough": 0.6,
+     "metal": 0.3
+    },
+    "metall_d": {
+     "color": "#2a2a2a",
+     "rough": 0.6,
+     "metal": 0.4
+    },
+    "reifen": {
+     "color": "#1a1a1a",
+     "rough": 0.95
+    }
+   }
+  },
+  {
+   "id": "schuppen",
+   "name": "Geräteschuppen",
+   "obj": "props/schuppen.obj",
+   "size": 6.1,
+   "collide": true,
+   "material": "wood",
+   "materials": {
+    "kiste": {
+     "color": "#2f6e3b",
+     "rough": 0.62
+    },
+    "kiste_h": {
+     "color": "#3b8148",
+     "rough": 0.55
+    },
+    "kiste_d": {
+     "color": "#163a20",
+     "rough": 0.8
+    },
+    "apfel_r": {
+     "color": "#b3261c",
+     "rough": 0.45
+    },
+    "apfel_r2": {
+     "color": "#c9452a",
+     "rough": 0.45
+    },
+    "apfel_g": {
+     "color": "#8ab83a",
+     "rough": 0.45
+    },
+    "apfel_y": {
+     "color": "#d8c246",
+     "rough": 0.45
+    },
+    "beton": {
+     "color": "#a4a29a",
+     "rough": 0.95
+    },
+    "netzkappe": {
+     "color": "#2b2b2b",
+     "rough": 0.7
+    },
+    "netz": {
+     "color": "#2c2f33",
+     "rough": 1,
+     "opacity": 0.42
+    },
+    "draht": {
+     "color": "#6a6c6e",
+     "rough": 0.5,
+     "metal": 0.6
+    },
+    "steige": {
+     "texture": "tex/holz.png",
+     "color": "#e0c8a0",
+     "rough": 0.95
+    },
+    "steige_k": {
+     "texture": "tex/holz.png",
+     "color": "#c8a878",
+     "rough": 0.95
+    },
+    "holz": {
+     "texture": "tex/holz.png",
+     "color": "#ffffff",
+     "rough": 0.95
+    },
+    "holz_d": {
+     "texture": "tex/holz.png",
+     "color": "#a08878",
+     "rough": 0.95
+    },
+    "dunkel": {
+     "color": "#1c1a18",
+     "rough": 1
+    },
+    "blech": {
+     "color": "#6e7378",
+     "rough": 0.55,
+     "metal": 0.5
+    },
+    "metall_r": {
+     "color": "#b63b22",
+     "rough": 0.6,
+     "metal": 0.3
+    },
+    "metall_d": {
+     "color": "#2a2a2a",
+     "rough": 0.6,
+     "metal": 0.4
+    },
+    "reifen": {
+     "color": "#1a1a1a",
+     "rough": 0.95
+    }
+   }
+  }
+ ],
+ "weapons": [
+  {
+   "id": "schleuder",
+   "base": "garandm7",
+   "name": "Apfelschleuder",
+   "group": "Ernte",
+   "faction": "us",
+   "classes": [
+    "rifleman",
+    "assault",
+    "support",
+    "sniper",
+    "engineer"
+   ],
+   "sound": "piat",
+   "mapOnly": true,
+   "splat": true,
+   "stats": {
+    "mag": 1,
+    "reserve": 30,
+    "reload": 0.85,
+    "rpm": 70,
+    "spreadHip": 2.2,
+    "spreadAds": 0.5,
+    "recoilV": 1.5,
+    "recoilH": 0.6,
+    "adsZoom": 1.2,
+    "move": 1.0
+   },
+   "projectile": {
+    "speed": 46,
+    "dmg": 75,
+    "radius": 1.6,
+    "grav": 9.81
+   },
+   "info": {
+    "caliber": "Apfel, 65–75 mm",
+    "country": "Vinschgau",
+    "year": 2026,
+    "desc": "Erfunden: Armbrust-Schleuder aus Buchenholz mit Astgabel und Gummizug. Schießt einen Apfel im Bogen; zwei Treffer, und der Gegner ist Mus."
+   },
+   "model": {
+    "kit": [
+     [
+      "prof",
+      "beech",
+      [
+       [
+        -0.56,
+        -0.03
+       ],
+       [
+        -0.56,
+        -0.15
+       ],
+       [
+        -0.3,
+        -0.1
+       ],
+       [
+        -0.06,
+        -0.06
+       ],
+       [
+        0.1,
+        -0.035
+       ],
+       [
+        0.1,
+        0.0
+       ],
+       [
+        -0.2,
+        0.0
+       ],
+       [
+        -0.42,
+        -0.02
+       ]
+      ],
+      0.042
+     ],
+     [
+      "box",
+      "leather",
+      -0.57,
+      -0.09,
+      0,
+      0.025,
+      0.12,
+      0.044
+     ],
+     [
+      "prof",
+      "walnut",
+      [
+       [
+        -0.025,
+        -0.03
+       ],
+       [
+        0.03,
+        -0.03
+       ],
+       [
+        0.012,
+        -0.13
+       ],
+       [
+        -0.04,
+        -0.125
+       ]
+      ],
+      0.032
+     ],
+     [
+      "trigGuard",
+      0.04,
+      -0.004,
+      "steel",
+      0.02
+     ],
+     [
+      "box",
+      "beech",
+      0.32,
+      0.005,
+      0,
+      0.46,
+      0.036,
+      0.04
+     ],
+     [
+      "box",
+      "steel",
+      0.32,
+      0.026,
+      0,
+      0.42,
+      0.006,
+      0.012
+     ],
+     [
+      "box",
+      "beech",
+      0.53,
+      0.03,
+      0,
+      0.06,
+      0.07,
+      0.05
+     ],
+     [
+      "rod",
+      "beech",
+      [
+       0.53,
+       0.05,
+       0.0
+      ],
+      [
+       0.56,
+       0.15,
+       0.075
+      ],
+      0.013,
+      8
+     ],
+     [
+      "rod",
+      "beech",
+      [
+       0.53,
+       0.05,
+       0.0
+      ],
+      [
+       0.56,
+       0.15,
+       -0.075
+      ],
+      0.013,
+      8
+     ],
+     [
+      "sph",
+      "beech",
+      0.56,
+      0.15,
+      0.075,
+      0.014
+     ],
+     [
+      "sph",
+      "beech",
+      0.56,
+      0.15,
+      -0.075,
+      0.014
+     ],
+     [
+      "rod",
+      "gummi",
+      [
+       0.56,
+       0.145,
+       0.075
+      ],
+      [
+       0.1,
+       0.05,
+       0.02
+      ],
+      0.0045,
+      6
+     ],
+     [
+      "rod",
+      "gummi",
+      [
+       0.56,
+       0.145,
+       -0.075
+      ],
+      [
+       0.1,
+       0.05,
+       -0.02
+      ],
+      0.0045,
+      6
+     ],
+     [
+      "box",
+      "leather",
+      0.08,
+      0.045,
+      0,
+      0.05,
+      0.03,
+      0.065
+     ],
+     [
+      "sph",
+      "apfelRot",
+      0.3,
+      0.054,
+      0,
+      0.032,
+      "rg"
+     ],
+     [
+      "rod",
+      "woodDark",
+      [
+       0.3,
+       0.082,
+       0
+      ],
+      [
+       0.304,
+       0.096,
+       0.003
+      ],
+      0.002,
+      4,
+      "rg"
+     ],
+     [
+      "box",
+      "beech",
+      -0.01,
+      0.07,
+      0,
+      0.03,
+      0.11,
+      0.03
+     ],
+     [
+      "rearNotch",
+      -0.01,
+      0.13,
+      0.024,
+      "brass"
+     ],
+     [
+      "rod",
+      "beech",
+      [
+       0.56,
+       0.13,
+       0.07
+      ],
+      [
+       0.56,
+       0.13,
+       -0.07
+      ],
+      0.006,
+      6
+     ],
+     [
+      "frontPost",
+      0.56,
+      0.136,
+      "none",
+      "brass"
+     ]
+    ],
+    "info": {
+     "sight": {
+      "type": "iron",
+      "y": 0.13,
+      "rear": -0.01,
+      "front": 0.56,
+      "eye": 0.3
+     },
+     "grip": [
+      0.005,
+      -0.05
+     ],
+     "fore": [
+      0.3,
+      -0.015
+     ],
+     "muzzle": 0.56,
+     "my": 0.07
+    },
+    "round": [
+     [
+      "sph",
+      "apfelRot",
+      0.0,
+      0.0,
+      0.0,
+      0.04,
+      null,
+      0.036
+     ],
+     [
+      "rod",
+      "woodDark",
+      [
+       0.0,
+       0.03,
+       0.0
+      ],
+      [
+       0.004,
+       0.05,
+       0.004
+      ],
+      0.0025,
+      4
+     ],
+     [
+      "box",
+      "olive",
+      0.008,
+      0.05,
+      0.012,
+      0.02,
+      0.003,
+      0.012
+     ]
+    ]
+   }
+  },
+  {
+   "id": "werfer",
+   "base": "bazooka",
+   "name": "Apfelwerfer",
+   "group": "Ernte",
+   "faction": "us",
+   "sound": "piat",
+   "mapOnly": true,
+   "splat": true,
+   "stats": {
+    "mag": 1,
+    "reserve": 3,
+    "reload": 2.6,
+    "adsZoom": 1.3,
+    "move": 0.9,
+    "vdmg": 60
+   },
+   "projectile": {
+    "speed": 42,
+    "dmg": 115,
+    "radius": 3.0,
+    "grav": 4.5
+   },
+   "info": {
+    "caliber": "Apfel, bis 90 mm",
+    "country": "Vinschgau",
+    "year": 2026,
+    "desc": "Erfunden: Druckluft-Apfelkanone aus KG-Rohr, Einfülltrichter und Druckluftflasche. Kein Feuer, kein Krater – nur ein lauter Plopp und viel Apfelmus."
+   },
+   "model": {
+    "kit": [
+     [
+      "cyl",
+      "pvc",
+      -0.62,
+      0.52,
+      0.06,
+      0,
+      0.056,
+      0.056,
+      20,
+      null,
+      true
+     ],
+     [
+      "cyl",
+      "black",
+      -0.62,
+      0.52,
+      0.06,
+      0,
+      0.051,
+      0.051,
+      18,
+      null,
+      true
+     ],
+     [
+      "cyl",
+      "pvc",
+      0.48,
+      0.56,
+      0.06,
+      0,
+      0.064,
+      0.064,
+      20,
+      null,
+      true
+     ],
+     [
+      "cyl",
+      "pvc",
+      -0.7,
+      -0.62,
+      0.06,
+      0,
+      0.064,
+      0.064,
+      20,
+      null,
+      true
+     ],
+     [
+      "cyl",
+      "grey",
+      -0.74,
+      -0.7,
+      0.06,
+      0,
+      0.066,
+      0.066,
+      20
+     ],
+     [
+      "cylY",
+      "pvc",
+      -0.42,
+      0.1,
+      0.2,
+      0,
+      0.04
+     ],
+     [
+      "cylY",
+      "pvc",
+      -0.42,
+      0.2,
+      0.24,
+      0,
+      0.065
+     ],
+     [
+      "cylY",
+      "pvc",
+      -0.42,
+      0.24,
+      0.27,
+      0,
+      0.085
+     ],
+     [
+      "cylY",
+      "black",
+      -0.42,
+      0.265,
+      0.272,
+      0,
+      0.078
+     ],
+     [
+      "cyl",
+      "olive",
+      -0.25,
+      0.25,
+      -0.03,
+      0,
+      0.038,
+      0.038,
+      16
+     ],
+     [
+      "lathe",
+      "olive",
+      [
+       [
+        0.038,
+        0.25
+       ],
+       [
+        0.02,
+        0.29
+       ],
+       [
+        0.012,
+        0.31
+       ]
+      ],
+      -0.03,
+      0,
+      12
+     ],
+     [
+      "box",
+      "brass",
+      0.33,
+      -0.03,
+      0,
+      0.03,
+      0.03,
+      0.03
+     ],
+     [
+      "torus",
+      "griffRot",
+      0.33,
+      0.0,
+      0,
+      0.022,
+      0.004,
+      6.2832,
+      "y",
+      0
+     ],
+     [
+      "rod",
+      "black",
+      [
+       0.31,
+       -0.02,
+       0.0
+      ],
+      [
+       -0.5,
+       0.03,
+       0.0
+      ],
+      0.005,
+      6
+     ],
+     [
+      "prof",
+      "walnut",
+      [
+       [
+        -0.03,
+        0.0
+       ],
+       [
+        0.035,
+        0.0
+       ],
+       [
+        0.015,
+        -0.12
+       ],
+       [
+        -0.045,
+        -0.115
+       ]
+      ],
+      0.032
+     ],
+     [
+      "trigGuard",
+      0.035,
+      -0.004,
+      "steel",
+      0.02
+     ],
+     [
+      "prof",
+      "griffRot",
+      [
+       [
+        0.26,
+        -0.03
+       ],
+       [
+        0.32,
+        -0.03
+       ],
+       [
+        0.31,
+        -0.13
+       ],
+       [
+        0.26,
+        -0.13
+       ]
+      ],
+      0.03
+     ],
+     [
+      "box",
+      "gummi",
+      -0.5,
+      -0.02,
+      0,
+      0.18,
+      0.05,
+      0.06
+     ],
+     [
+      "box",
+      "black",
+      -0.1,
+      0.128,
+      -0.064,
+      0.012,
+      0.03,
+      0.012
+     ],
+     [
+      "box",
+      "black",
+      0.36,
+      0.128,
+      -0.064,
+      0.012,
+      0.03,
+      0.012
+     ],
+     [
+      "peepX",
+      -0.1,
+      0.128,
+      -0.064,
+      0.007,
+      "black"
+     ],
+     [
+      "frontPost",
+      0.36,
+      0.128,
+      "none",
+      "brass"
+     ],
+     [
+      "sph",
+      "apfelGruen",
+      0.44,
+      0.06,
+      0,
+      0.045,
+      "rg"
+     ]
+    ],
+    "info": {
+     "sight": {
+      "type": "frame",
+      "y": 0.128,
+      "x": -0.064,
+      "rear": -0.1,
+      "front": 0.36,
+      "eye": 0.2
+     },
+     "grip": [
+      0.005,
+      -0.045
+     ],
+     "fore": [
+      0.29,
+      -0.06
+     ],
+     "muzzle": 0.56,
+     "my": 0.06,
+     "launcher": true
+    },
+    "round": [
+     [
+      "sph",
+      "apfelGruen",
+      0.0,
+      0.0,
+      0.0,
+      0.05,
+      null,
+      0.046
+     ],
+     [
+      "rod",
+      "woodDark",
+      [
+       0.0,
+       0.04,
+       0.0
+      ],
+      [
+       0.004,
+       0.064,
+       0.004
+      ],
+      0.003,
+      4
+     ],
+     [
+      "box",
+      "olive",
+      0.01,
+      0.062,
+      0.014,
+      0.026,
+      0.003,
+      0.014
+     ]
+    ]
+   }
+  }
+ ],
+ "maps": [
+  {
+   "id": "obstwiese",
+   "name": "Apfelkrieg – Obstwiese",
+   "theme": "normandy",
+   "size": 240,
+   "seed": 1944,
+   "time": "day",
+   "weather": "clear",
+   "keepGenerated": false,
+   "vehicles": false,
+   "mode": "tdm",
+   "vegetation": 0.9,
+   "intro": [
+    [
+     "Apfelkrieg: {A} gegen {B}",
+     "Halte die {A}-Kistenburg – die Ernte gehört dem Sieger"
+    ],
+    [
+     "Apfelkrieg: {A} gegen {B}",
+     "Halte die {A}-Kistenburg – die Ernte gehört dem Sieger"
+    ]
+   ],
+   "rules": {
+    "factions": [
+     "bauer_r",
+     "bauer_g"
+    ],
+    "teamNames": [
+     [
+      "Gala",
+      "Granny Smith"
+     ],
+     [
+      "Braeburn",
+      "Golden Delicious"
+     ],
+     [
+      "Red Delicious",
+      "Granny Smith"
+     ],
+     [
+      "Fuji",
+      "Golden Delicious"
+     ],
+     [
+      "Pinova",
+      "Granny Smith"
+     ],
+     [
+      "Morgenduft",
+      "Golden Delicious"
+     ],
+     [
+      "Jonagold",
+      "Topaz"
+     ],
+     [
+      "Gala",
+      "Golden Delicious"
+     ]
+    ],
+    "weapons": [
+     "schleuder",
+     "werfer"
+    ],
+    "melee": {
+     "name": "Astschere",
+     "look": "shears",
+     "dmg": 60,
+     "backstab": 150,
+     "range": 1.9,
+     "interval": 0.55
+    },
+    "grenade": "apple",
+    "grenadeName": "Wurfapfel"
+   },
+   "heightmap": {
+    "image": "maps/apfel_hoehe.png",
+    "min": -0.247,
+    "max": 4.575,
+    "encoding": "rg16",
+    "mode": "replace"
+   },
+   "ground": {
+    "image": "maps/apfel_boden.png",
+    "layers": [
+     "meadow",
+     "dirt",
+     "gravel"
+    ]
+   },
+   "surround": {
+    "image": "maps/apfel_umgebung.png",
+    "size": 3000,
+    "min": 0.0,
+    "max": 1774.22
+   },
+   "objects": [
+    {
+     "t": "prop",
+     "model": "kistenturm",
+     "x": -98.4,
+     "z": -8.6,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "kistenturm",
+     "x": -98.4,
+     "z": 8.6,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "kistenturm",
+     "x": -81.6,
+     "z": -8.6,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "kistenturm",
+     "x": -81.6,
+     "z": 8.6,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "kistenwand",
+     "x": -94.8,
+     "z": -9.1,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "kistenwand",
+     "x": -90.0,
+     "z": -9.1,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "kistenwand",
+     "x": -85.2,
+     "z": -9.1,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "kistenwand",
+     "x": -94.8,
+     "z": 9.1,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "kistenwand",
+     "x": -90.0,
+     "z": 9.1,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "kistenwand",
+     "x": -85.2,
+     "z": 9.1,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "kistenwand",
+     "x": -80.9,
+     "z": -4.8,
+     "ry": 90
+    },
+    {
+     "t": "prop",
+     "model": "kistensaeule",
+     "x": -80.9,
+     "z": -1.7,
+     "ry": 90
+    },
+    {
+     "t": "prop",
+     "model": "kistenwand",
+     "x": -80.9,
+     "z": 4.8,
+     "ry": 90
+    },
+    {
+     "t": "prop",
+     "model": "kistensaeule",
+     "x": -80.9,
+     "z": 1.7,
+     "ry": 90
+    },
+    {
+     "t": "prop",
+     "model": "kistenwand",
+     "x": -99.1,
+     "z": -4.8,
+     "ry": 90
+    },
+    {
+     "t": "prop",
+     "model": "kistensaeule",
+     "x": -99.1,
+     "z": -1.7,
+     "ry": 90
+    },
+    {
+     "t": "prop",
+     "model": "kistenwand",
+     "x": -99.1,
+     "z": 4.8,
+     "ry": 90
+    },
+    {
+     "t": "prop",
+     "model": "kistensaeule",
+     "x": -99.1,
+     "z": 1.7,
+     "ry": 90
+    },
+    {
+     "t": "prop",
+     "model": "steigen",
+     "x": -93.5,
+     "z": -4.5,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "steigen",
+     "x": -93.5,
+     "z": 4.5,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "grosskiste",
+     "x": -87.0,
+     "z": -3.2,
+     "ry": 15
+    },
+    {
+     "t": "prop",
+     "model": "grosskiste",
+     "x": -87.0,
+     "z": 3.2,
+     "ry": -15
+    },
+    {
+     "t": "prop",
+     "model": "netzdach",
+     "x": -90.0,
+     "z": 0.0,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "kistenturm",
+     "x": 81.6,
+     "z": -8.6,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "kistenturm",
+     "x": 81.6,
+     "z": 8.6,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "kistenturm",
+     "x": 98.4,
+     "z": -8.6,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "kistenturm",
+     "x": 98.4,
+     "z": 8.6,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "kistenwand",
+     "x": 85.2,
+     "z": -9.1,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "kistenwand",
+     "x": 90.0,
+     "z": -9.1,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "kistenwand",
+     "x": 94.8,
+     "z": -9.1,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "kistenwand",
+     "x": 85.2,
+     "z": 9.1,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "kistenwand",
+     "x": 90.0,
+     "z": 9.1,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "kistenwand",
+     "x": 94.8,
+     "z": 9.1,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "kistenwand",
+     "x": 80.9,
+     "z": -4.8,
+     "ry": 90
+    },
+    {
+     "t": "prop",
+     "model": "kistensaeule",
+     "x": 80.9,
+     "z": -1.7,
+     "ry": 90
+    },
+    {
+     "t": "prop",
+     "model": "kistenwand",
+     "x": 80.9,
+     "z": 4.8,
+     "ry": 90
+    },
+    {
+     "t": "prop",
+     "model": "kistensaeule",
+     "x": 80.9,
+     "z": 1.7,
+     "ry": 90
+    },
+    {
+     "t": "prop",
+     "model": "kistenwand",
+     "x": 99.1,
+     "z": -4.8,
+     "ry": 90
+    },
+    {
+     "t": "prop",
+     "model": "kistensaeule",
+     "x": 99.1,
+     "z": -1.7,
+     "ry": 90
+    },
+    {
+     "t": "prop",
+     "model": "kistenwand",
+     "x": 99.1,
+     "z": 4.8,
+     "ry": 90
+    },
+    {
+     "t": "prop",
+     "model": "kistensaeule",
+     "x": 99.1,
+     "z": 1.7,
+     "ry": 90
+    },
+    {
+     "t": "prop",
+     "model": "steigen",
+     "x": 93.5,
+     "z": -4.5,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "steigen",
+     "x": 93.5,
+     "z": 4.5,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "grosskiste",
+     "x": 87.0,
+     "z": -3.2,
+     "ry": 15
+    },
+    {
+     "t": "prop",
+     "model": "grosskiste",
+     "x": 87.0,
+     "z": 3.2,
+     "ry": -15
+    },
+    {
+     "t": "prop",
+     "model": "netzdach",
+     "x": 90.0,
+     "z": 0.0,
+     "ry": 0
+    },
+    {
+     "t": "road",
+     "x": 0,
+     "z": -114.0,
+     "pts": [
+      [
+       0,
+       -114.0
+      ],
+      [
+       0,
+       114.0
+      ]
+     ],
+     "w": 3.4,
+     "s": "forest"
+    },
+    {
+     "t": "road",
+     "x": -74,
+     "z": 0,
+     "pts": [
+      [
+       -74,
+       0
+      ],
+      [
+       74,
+       0
+      ]
+     ],
+     "w": 3.0,
+     "s": "grassTrack"
+    },
+    {
+     "t": "stream",
+     "x": -114.0,
+     "z": -104,
+     "pts": [
+      [
+       -114.0,
+       -104
+      ],
+      [
+       -60,
+       -103
+      ],
+      [
+       0,
+       -104.5
+      ],
+      [
+       60,
+       -103
+      ],
+      [
+       114.0,
+       -104
+      ]
+     ],
+     "w": 0.9
+    },
+    {
+     "t": "orchard",
+     "x": -10.5,
+     "z": -96,
+     "x2": -10.5,
+     "z2": -6,
+     "sp": 0.95,
+     "net": 1
+    },
+    {
+     "t": "orchard",
+     "x": -10.5,
+     "z": 6,
+     "x2": -10.5,
+     "z2": 96,
+     "sp": 0.95,
+     "net": 1
+    },
+    {
+     "t": "orchard",
+     "x": -13.8,
+     "z": -96,
+     "x2": -13.8,
+     "z2": -6,
+     "sp": 0.95,
+     "net": 1
+    },
+    {
+     "t": "orchard",
+     "x": -13.8,
+     "z": 6,
+     "x2": -13.8,
+     "z2": 96,
+     "sp": 0.95,
+     "net": 1
+    },
+    {
+     "t": "orchard",
+     "x": -17.1,
+     "z": -96,
+     "x2": -17.1,
+     "z2": -6,
+     "sp": 0.95,
+     "net": 1
+    },
+    {
+     "t": "orchard",
+     "x": -17.1,
+     "z": 6,
+     "x2": -17.1,
+     "z2": 96,
+     "sp": 0.95,
+     "net": 1
+    },
+    {
+     "t": "orchard",
+     "x": -20.4,
+     "z": -96,
+     "x2": -20.4,
+     "z2": -6,
+     "sp": 0.95,
+     "net": 1
+    },
+    {
+     "t": "orchard",
+     "x": -20.4,
+     "z": 6,
+     "x2": -20.4,
+     "z2": 96,
+     "sp": 0.95,
+     "net": 1
+    },
+    {
+     "t": "orchard",
+     "x": -23.7,
+     "z": -96,
+     "x2": -23.7,
+     "z2": -6,
+     "sp": 0.95,
+     "net": 1
+    },
+    {
+     "t": "orchard",
+     "x": -23.7,
+     "z": 6,
+     "x2": -23.7,
+     "z2": 96,
+     "sp": 0.95,
+     "net": 1
+    },
+    {
+     "t": "orchard",
+     "x": -27.0,
+     "z": -96,
+     "x2": -27.0,
+     "z2": -6,
+     "sp": 0.95,
+     "net": 1
+    },
+    {
+     "t": "orchard",
+     "x": -27.0,
+     "z": 6,
+     "x2": -27.0,
+     "z2": 96,
+     "sp": 0.95,
+     "net": 1
+    },
+    {
+     "t": "orchard",
+     "x": -30.3,
+     "z": -96,
+     "x2": -30.3,
+     "z2": -6,
+     "sp": 0.95,
+     "net": 1
+    },
+    {
+     "t": "orchard",
+     "x": -30.3,
+     "z": 6,
+     "x2": -30.3,
+     "z2": 96,
+     "sp": 0.95,
+     "net": 1
+    },
+    {
+     "t": "orchard",
+     "x": -33.6,
+     "z": -96,
+     "x2": -33.6,
+     "z2": -6,
+     "sp": 0.95,
+     "net": 1
+    },
+    {
+     "t": "orchard",
+     "x": -33.6,
+     "z": 6,
+     "x2": -33.6,
+     "z2": 96,
+     "sp": 0.95,
+     "net": 1
+    },
+    {
+     "t": "orchard",
+     "x": -36.9,
+     "z": -96,
+     "x2": -36.9,
+     "z2": -6,
+     "sp": 0.95,
+     "net": 1
+    },
+    {
+     "t": "orchard",
+     "x": -36.9,
+     "z": 6,
+     "x2": -36.9,
+     "z2": 96,
+     "sp": 0.95,
+     "net": 1
+    },
+    {
+     "t": "orchard",
+     "x": -40.2,
+     "z": -96,
+     "x2": -40.2,
+     "z2": -6,
+     "sp": 0.95,
+     "net": 1
+    },
+    {
+     "t": "orchard",
+     "x": -40.2,
+     "z": 6,
+     "x2": -40.2,
+     "z2": 96,
+     "sp": 0.95,
+     "net": 1
+    },
+    {
+     "t": "orchard",
+     "x": -43.5,
+     "z": -96,
+     "x2": -43.5,
+     "z2": -6,
+     "sp": 0.95,
+     "net": 1
+    },
+    {
+     "t": "orchard",
+     "x": -43.5,
+     "z": 6,
+     "x2": -43.5,
+     "z2": 96,
+     "sp": 0.95,
+     "net": 1
+    },
+    {
+     "t": "orchard",
+     "x": -46.8,
+     "z": -96,
+     "x2": -46.8,
+     "z2": -6,
+     "sp": 0.95,
+     "net": 1
+    },
+    {
+     "t": "orchard",
+     "x": -46.8,
+     "z": 6,
+     "x2": -46.8,
+     "z2": 96,
+     "sp": 0.95,
+     "net": 1
+    },
+    {
+     "t": "orchard",
+     "x": -50.1,
+     "z": -96,
+     "x2": -50.1,
+     "z2": -6,
+     "sp": 0.95,
+     "net": 1
+    },
+    {
+     "t": "orchard",
+     "x": -50.1,
+     "z": 6,
+     "x2": -50.1,
+     "z2": 96,
+     "sp": 0.95,
+     "net": 1
+    },
+    {
+     "t": "orchard",
+     "x": -53.4,
+     "z": -96,
+     "x2": -53.4,
+     "z2": -6,
+     "sp": 0.95,
+     "net": 1
+    },
+    {
+     "t": "orchard",
+     "x": -53.4,
+     "z": 6,
+     "x2": -53.4,
+     "z2": 96,
+     "sp": 0.95,
+     "net": 1
+    },
+    {
+     "t": "orchard",
+     "x": -56.7,
+     "z": -96,
+     "x2": -56.7,
+     "z2": -6,
+     "sp": 0.95,
+     "net": 1
+    },
+    {
+     "t": "orchard",
+     "x": -56.7,
+     "z": 6,
+     "x2": -56.7,
+     "z2": 96,
+     "sp": 0.95,
+     "net": 1
+    },
+    {
+     "t": "orchard",
+     "x": 10.5,
+     "z": -96,
+     "x2": 10.5,
+     "z2": -6,
+     "sp": 0.95,
+     "net": 1
+    },
+    {
+     "t": "orchard",
+     "x": 10.5,
+     "z": 6,
+     "x2": 10.5,
+     "z2": 96,
+     "sp": 0.95,
+     "net": 1
+    },
+    {
+     "t": "orchard",
+     "x": 13.8,
+     "z": -96,
+     "x2": 13.8,
+     "z2": -6,
+     "sp": 0.95,
+     "net": 1
+    },
+    {
+     "t": "orchard",
+     "x": 13.8,
+     "z": 6,
+     "x2": 13.8,
+     "z2": 96,
+     "sp": 0.95,
+     "net": 1
+    },
+    {
+     "t": "orchard",
+     "x": 17.1,
+     "z": -96,
+     "x2": 17.1,
+     "z2": -6,
+     "sp": 0.95,
+     "net": 1
+    },
+    {
+     "t": "orchard",
+     "x": 17.1,
+     "z": 6,
+     "x2": 17.1,
+     "z2": 96,
+     "sp": 0.95,
+     "net": 1
+    },
+    {
+     "t": "orchard",
+     "x": 20.4,
+     "z": -96,
+     "x2": 20.4,
+     "z2": -6,
+     "sp": 0.95,
+     "net": 1
+    },
+    {
+     "t": "orchard",
+     "x": 20.4,
+     "z": 6,
+     "x2": 20.4,
+     "z2": 96,
+     "sp": 0.95,
+     "net": 1
+    },
+    {
+     "t": "orchard",
+     "x": 23.7,
+     "z": -96,
+     "x2": 23.7,
+     "z2": -6,
+     "sp": 0.95,
+     "net": 1
+    },
+    {
+     "t": "orchard",
+     "x": 23.7,
+     "z": 6,
+     "x2": 23.7,
+     "z2": 96,
+     "sp": 0.95,
+     "net": 1
+    },
+    {
+     "t": "orchard",
+     "x": 27.0,
+     "z": -96,
+     "x2": 27.0,
+     "z2": -6,
+     "sp": 0.95,
+     "net": 1
+    },
+    {
+     "t": "orchard",
+     "x": 27.0,
+     "z": 6,
+     "x2": 27.0,
+     "z2": 96,
+     "sp": 0.95,
+     "net": 1
+    },
+    {
+     "t": "orchard",
+     "x": 30.3,
+     "z": -96,
+     "x2": 30.3,
+     "z2": -6,
+     "sp": 0.95,
+     "net": 1
+    },
+    {
+     "t": "orchard",
+     "x": 30.3,
+     "z": 6,
+     "x2": 30.3,
+     "z2": 96,
+     "sp": 0.95,
+     "net": 1
+    },
+    {
+     "t": "orchard",
+     "x": 33.6,
+     "z": -96,
+     "x2": 33.6,
+     "z2": -6,
+     "sp": 0.95,
+     "net": 1
+    },
+    {
+     "t": "orchard",
+     "x": 33.6,
+     "z": 6,
+     "x2": 33.6,
+     "z2": 96,
+     "sp": 0.95,
+     "net": 1
+    },
+    {
+     "t": "orchard",
+     "x": 36.9,
+     "z": -96,
+     "x2": 36.9,
+     "z2": -6,
+     "sp": 0.95,
+     "net": 1
+    },
+    {
+     "t": "orchard",
+     "x": 36.9,
+     "z": 6,
+     "x2": 36.9,
+     "z2": 96,
+     "sp": 0.95,
+     "net": 1
+    },
+    {
+     "t": "orchard",
+     "x": 40.2,
+     "z": -96,
+     "x2": 40.2,
+     "z2": -6,
+     "sp": 0.95,
+     "net": 1
+    },
+    {
+     "t": "orchard",
+     "x": 40.2,
+     "z": 6,
+     "x2": 40.2,
+     "z2": 96,
+     "sp": 0.95,
+     "net": 1
+    },
+    {
+     "t": "orchard",
+     "x": 43.5,
+     "z": -96,
+     "x2": 43.5,
+     "z2": -6,
+     "sp": 0.95,
+     "net": 1
+    },
+    {
+     "t": "orchard",
+     "x": 43.5,
+     "z": 6,
+     "x2": 43.5,
+     "z2": 96,
+     "sp": 0.95,
+     "net": 1
+    },
+    {
+     "t": "orchard",
+     "x": 46.8,
+     "z": -96,
+     "x2": 46.8,
+     "z2": -6,
+     "sp": 0.95,
+     "net": 1
+    },
+    {
+     "t": "orchard",
+     "x": 46.8,
+     "z": 6,
+     "x2": 46.8,
+     "z2": 96,
+     "sp": 0.95,
+     "net": 1
+    },
+    {
+     "t": "orchard",
+     "x": 50.1,
+     "z": -96,
+     "x2": 50.1,
+     "z2": -6,
+     "sp": 0.95,
+     "net": 1
+    },
+    {
+     "t": "orchard",
+     "x": 50.1,
+     "z": 6,
+     "x2": 50.1,
+     "z2": 96,
+     "sp": 0.95,
+     "net": 1
+    },
+    {
+     "t": "orchard",
+     "x": 53.4,
+     "z": -96,
+     "x2": 53.4,
+     "z2": -6,
+     "sp": 0.95,
+     "net": 1
+    },
+    {
+     "t": "orchard",
+     "x": 53.4,
+     "z": 6,
+     "x2": 53.4,
+     "z2": 96,
+     "sp": 0.95,
+     "net": 1
+    },
+    {
+     "t": "orchard",
+     "x": 56.7,
+     "z": -96,
+     "x2": 56.7,
+     "z2": -6,
+     "sp": 0.95,
+     "net": 1
+    },
+    {
+     "t": "orchard",
+     "x": 56.7,
+     "z": 6,
+     "x2": 56.7,
+     "z2": 96,
+     "sp": 0.95,
+     "net": 1
+    },
+    {
+     "t": "prop",
+     "model": "kistenstapel",
+     "x": -60.0,
+     "z": -3.2,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "kistenstapel",
+     "x": -60.0,
+     "z": 3.2,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "kistenstapel",
+     "x": -72.0,
+     "z": -30.0,
+     "ry": 90
+    },
+    {
+     "t": "prop",
+     "model": "kistenstapel",
+     "x": -72.0,
+     "z": 30.0,
+     "ry": 90
+    },
+    {
+     "t": "prop",
+     "model": "steigen",
+     "x": -75.0,
+     "z": -12.0,
+     "ry": 20
+    },
+    {
+     "t": "prop",
+     "model": "steigen",
+     "x": -75.0,
+     "z": 12.0,
+     "ry": -20
+    },
+    {
+     "t": "prop",
+     "model": "grosskiste",
+     "x": -30.0,
+     "z": -2.6,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "grosskiste",
+     "x": -30.0,
+     "z": 2.6,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "kistenstapel",
+     "x": -4.0,
+     "z": -50.0,
+     "ry": 90
+    },
+    {
+     "t": "prop",
+     "model": "kistenstapel",
+     "x": -4.0,
+     "z": 50.0,
+     "ry": 90
+    },
+    {
+     "t": "prop",
+     "model": "kistenstapel",
+     "x": 60.0,
+     "z": -3.2,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "kistenstapel",
+     "x": 60.0,
+     "z": 3.2,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "kistenstapel",
+     "x": 72.0,
+     "z": -30.0,
+     "ry": 90
+    },
+    {
+     "t": "prop",
+     "model": "kistenstapel",
+     "x": 72.0,
+     "z": 30.0,
+     "ry": 90
+    },
+    {
+     "t": "prop",
+     "model": "steigen",
+     "x": 75.0,
+     "z": -12.0,
+     "ry": 20
+    },
+    {
+     "t": "prop",
+     "model": "steigen",
+     "x": 75.0,
+     "z": 12.0,
+     "ry": -20
+    },
+    {
+     "t": "prop",
+     "model": "grosskiste",
+     "x": 30.0,
+     "z": -2.6,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "grosskiste",
+     "x": 30.0,
+     "z": 2.6,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "kistenstapel",
+     "x": 4.0,
+     "z": -50.0,
+     "ry": 90
+    },
+    {
+     "t": "prop",
+     "model": "kistenstapel",
+     "x": 4.0,
+     "z": 50.0,
+     "ry": 90
+    },
+    {
+     "t": "prop",
+     "model": "anhaenger",
+     "x": 0.0,
+     "z": -14.0,
+     "ry": 90
+    },
+    {
+     "t": "prop",
+     "model": "anhaenger",
+     "x": 0.0,
+     "z": 14.0,
+     "ry": 90
+    },
+    {
+     "t": "prop",
+     "model": "schuppen",
+     "x": 12.0,
+     "z": -97.0,
+     "ry": 0
+    },
+    {
+     "t": "prop",
+     "model": "schuppen",
+     "x": -12.0,
+     "z": 97.0,
+     "ry": 180
+    },
+    {
+     "t": "scatter",
+     "x": 0,
+     "z": -114.0,
+     "pts": [
+      [
+       0,
+       -114.0
+      ],
+      [
+       0,
+       114.0
+      ]
+     ],
+     "k": "grass",
+     "d": 0.8,
+     "a": 2.2,
+     "b": 4.5
+    },
+    {
+     "t": "scatter",
+     "x": 0,
+     "z": -114.0,
+     "pts": [
+      [
+       0,
+       -114.0
+      ],
+      [
+       0,
+       114.0
+      ]
+     ],
+     "k": "flowers",
+     "d": 0.3,
+     "a": 2.4,
+     "b": 4.5
+    },
+    {
+     "t": "scatter",
+     "x": -114.0,
+     "z": -104,
+     "pts": [
+      [
+       -114.0,
+       -104
+      ],
+      [
+       114.0,
+       -104
+      ]
+     ],
+     "k": "reed",
+     "d": 0.7,
+     "a": 0.8,
+     "b": 2.0
+    },
+    {
+     "t": "scatter",
+     "x": -102.0,
+     "z": -12.0,
+     "pts": [
+      [
+       -102.0,
+       -12.0
+      ],
+      [
+       -78.0,
+       -12.0
+      ],
+      [
+       -78.0,
+       12.0
+      ],
+      [
+       -102.0,
+       12.0
+      ],
+      [
+       -102.0,
+       -12.0
+      ]
+     ],
+     "k": "grass",
+     "d": 0.5,
+     "a": 0,
+     "b": 2.5
+    },
+    {
+     "t": "scatter",
+     "x": 78.0,
+     "z": -12.0,
+     "pts": [
+      [
+       78.0,
+       -12.0
+      ],
+      [
+       102.0,
+       -12.0
+      ],
+      [
+       102.0,
+       12.0
+      ],
+      [
+       78.0,
+       12.0
+      ],
+      [
+       78.0,
+       -12.0
+      ]
+     ],
+     "k": "grass",
+     "d": 0.5,
+     "a": 0,
+     "b": 2.5
+    },
+    {
+     "t": "spawnA",
+     "x": -85.0,
+     "z": -1.5
+    },
+    {
+     "t": "spawnA",
+     "x": -85.0,
+     "z": 1.5
+    },
+    {
+     "t": "spawnA",
+     "x": -88.0,
+     "z": -6.0
+    },
+    {
+     "t": "spawnA",
+     "x": -88.0,
+     "z": 6.0
+    },
+    {
+     "t": "spawnA",
+     "x": -91.0,
+     "z": -1.5
+    },
+    {
+     "t": "spawnA",
+     "x": -91.0,
+     "z": 1.5
+    },
+    {
+     "t": "spawnA",
+     "x": -94.0,
+     "z": -6.0
+    },
+    {
+     "t": "spawnA",
+     "x": -94.0,
+     "z": 6.0
+    },
+    {
+     "t": "spawnB",
+     "x": 85.0,
+     "z": -1.5
+    },
+    {
+     "t": "spawnB",
+     "x": 85.0,
+     "z": 1.5
+    },
+    {
+     "t": "spawnB",
+     "x": 88.0,
+     "z": -6.0
+    },
+    {
+     "t": "spawnB",
+     "x": 88.0,
+     "z": 6.0
+    },
+    {
+     "t": "spawnB",
+     "x": 91.0,
+     "z": -1.5
+    },
+    {
+     "t": "spawnB",
+     "x": 91.0,
+     "z": 1.5
+    },
+    {
+     "t": "spawnB",
+     "x": 94.0,
+     "z": -6.0
+    },
+    {
+     "t": "spawnB",
+     "x": 94.0,
+     "z": 6.0
+    },
+    {
+     "t": "flagA",
+     "x": -92.0,
+     "z": 0
+    },
+    {
+     "t": "flagB",
+     "x": 92.0,
+     "z": 0
+    },
+    {
+     "t": "spawnDM",
+     "x": -90,
+     "z": 6
+    },
+    {
+     "t": "spawnDM",
+     "x": -90,
+     "z": -6
+    },
+    {
+     "t": "spawnDM",
+     "x": -62,
+     "z": 40
+    },
+    {
+     "t": "spawnDM",
+     "x": -62,
+     "z": -40
+    },
+    {
+     "t": "spawnDM",
+     "x": -40,
+     "z": 70
+    },
+    {
+     "t": "spawnDM",
+     "x": -40,
+     "z": -70
+    },
+    {
+     "t": "spawnDM",
+     "x": -18,
+     "z": 20
+    },
+    {
+     "t": "spawnDM",
+     "x": -18,
+     "z": -20
+    },
+    {
+     "t": "spawnDM",
+     "x": -6,
+     "z": 88
+    },
+    {
+     "t": "spawnDM",
+     "x": -6,
+     "z": -88
+    },
+    {
+     "t": "spawnDM",
+     "x": 90,
+     "z": -6
+    },
+    {
+     "t": "spawnDM",
+     "x": 90,
+     "z": 6
+    },
+    {
+     "t": "spawnDM",
+     "x": 62,
+     "z": -40
+    },
+    {
+     "t": "spawnDM",
+     "x": 62,
+     "z": 40
+    },
+    {
+     "t": "spawnDM",
+     "x": 40,
+     "z": -70
+    },
+    {
+     "t": "spawnDM",
+     "x": 40,
+     "z": 70
+    },
+    {
+     "t": "spawnDM",
+     "x": 18,
+     "z": -20
+    },
+    {
+     "t": "spawnDM",
+     "x": 18,
+     "z": 20
+    },
+    {
+     "t": "spawnDM",
+     "x": 6,
+     "z": -88
+    },
+    {
+     "t": "spawnDM",
+     "x": 6,
+     "z": 88
+    }
+   ]
+  }
+ ]
+}
